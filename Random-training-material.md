@@ -32,6 +32,12 @@ https://github.com/golang/go/wiki/CodeReviewComments#initialisms
 https://stackoverflow.com/questions/52358247/what-are-golang-struct-field-naming-conventions
 https://github.com/golang/lint/blob/master/lint.go#L770
 
+### `init` functions
+
+> `init` is [automatically] called after all the variable declarations in the package have evaluated their initializers, and those are evaluated only after all the imported packages have been initialized. 
+
+https://golang.org/doc/effective_go.html#init
+https://medium.com/golangspec/init-functions-in-go-eac191b3860a
 
 ### Go modules
 [Go modules](https://medium.com/@adiach3nko/package-management-with-go-modules-the-pragmatic-guide-c831b4eaaf31)
