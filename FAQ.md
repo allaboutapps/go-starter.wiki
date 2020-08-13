@@ -120,6 +120,8 @@ See:
 
 Please still only use pointers where appropriate and if you really need them. 
 
+The following is goswagger specific:
+
 `Required` strings without a set `minLength` are represented as a pointer, as otherwise it would be impossible to distinguish `""` and `nil` (not supplied) values. Go has [zero values](https://tour.golang.org/basics/12).
 
 Here are the rules in goswagger that turn something into a pointer:
