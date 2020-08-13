@@ -225,11 +225,20 @@ See the files in [`/internal/test/test_*.go`](https://github.com/allaboutapps/go
 
 Hint: `WithTestServer` (and all other `WithTest`) are totally safe for parallel test execution. Don't forget to call `t.Parallel()`.
 
+## How do I get the current environment?
+
+We do not have a single variable that holds the information about the current environment (e.g. "development", "test", "production"). We do however provide a variety of util methods to read environment variables and store them in a config (see `server_config.go` for examples). Based on the values in the config, a different implementation or setting for unit tests (mock), production, etc. can be used.
+
+## VSCode devcontainers?!?
+
+> The Visual Studio Code Remote - Containers extension lets you use a Docker container as a full-featured development environment. It allows you to open any folder inside (or mounted into) a container and take advantage of Visual Studio Code's full feature set.
+Source: [Developing inside a Container](https://code.visualstudio.com/docs/remote/containers)
+
+After installing this extension you only need to make sure an up-to-date version of [Docker](https://docs.docker.com/install/) is running. Open this project as workspace and hit `Remote-Containers: Reopen in Container` after typing CMD+P or clicking on the yellow left corner.
+
+![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/vscode-devcontainers.png)
+
 ## Windows/MacOS: `make test` fails with no error but `go test ./...` works just fine?
 If some test cases fail with no error message but when using `go test ./...` (without `-race`) the test cases work just fine, it may be because of too little RAM in the Docker VM. Try adding RAM to avoid this problem.
 
 ![docker_vm_increase_mem](https://public.allaboutapps.at/go-starter-wiki/docker_vm_increase_mem.png)
-
-## How do I get the current environment?
-
-We do not have a single variable that holds the information about the current environment (e.g. "development", "test", "production"). We do however provide a variety of util methods to read environment variables and store them in a config (see `server_config.go` for examples). Based on the values in the config, a different implementation or setting for unit tests (mock), production, etc. can be used.
