@@ -174,6 +174,8 @@ Inside the closure you provide to `WithTestServer`, you have access to all alrea
 
 See the files in [`/internal/test/test_*.go`](https://github.com/allaboutapps/go-starter/tree/master/internal/test) to get an idea how we provide this handling.
 
+Hint: `WithTestServer` (and all other `WithTest`) are totally safe for parallel test execution. Don't forget to call `t.Parallel()`.
+
 ## Windows/MacOS: `make test` fails with no error but `go test ./...` works just fine?
 If some test cases fail with no error message but when using `go test ./...` (without `-race`) the test cases work just fine, it may be because of too little RAM in the Docker VM. Try adding RAM to avoid this problem.
 
