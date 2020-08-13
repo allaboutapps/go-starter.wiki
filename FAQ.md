@@ -20,6 +20,62 @@ If you are unsure why a certain folder exists, there are also additional `README
 * [`/scripts`](https://github.com/allaboutapps/go-starter/tree/master/scripts)
 * [`/web`](https://github.com/allaboutapps/go-starter/tree/master/web)
 
+## Your `Makefile` is massive, I don't understand.
+
+Please run `make help` to get an overview of all available make targets. This should print something like the following (as of 2020-08-13).
+
+```bash
+make help
+usage: make <target>
+note: targets flagged with '(opt)' are *internal* and executed as part of another target.
+
+all                                      Runs (pretty much) all targets: make clean, init, build, info and test.
+build                                    Default make target: make build-pre, go-format, go-build and lint.
+build-pre                                (opt) Runs prebuild related targets (sql, swagger, go-generate).
+check-gen-dirs                           (opt) Ensures internal/models|types only hold generated files.
+check-handlers                           (opt) Checks if implemented handlers match their spec (path).
+clean                                    (opt) Cleans tmp and api/tmp folder.
+get-module-name                          (opt) Prints current go module-name (pipeable).
+go-build                                 (opt) Runs go build.
+go-format                                (opt) Runs go format.
+go-generate                              (opt) Generates the internal/api/handlers/handlers.go binding.
+go-lint                                  (opt) Runs golangci-lint.
+go-test-by-name                          (opt) Run tests, output by testname.
+go-test-by-pkg                           (opt) Run tests, output by package.
+go-test-print-coverage                   (opt) Print overall test coverage (must be done after running tests).
+go-test-print-slowest                    (opt) Print slowest running tests (must be done after running tests).
+help                                     Show this help.
+info-module-name                         (opt) Prints current go module-name.
+info                                     Prints database spec, implemented vs. speced handlers, go module-name and current go version.
+init                                     Runs make modules, tools and tidy.
+lint                                     (opt) Lints and checks handler paths match swagger spec.
+modules                                  (opt) Cache packages as specified in go.mod.
+set-module-name                          Wizard to set a new go module-name.
+sql-boiler                               (opt) Runs sql-boiler introspects the spec db to generate internal/models/*.go.
+sql-check-and-generate                   (opt) Runs make sql-check-structure and sql-boiler.
+sql-check-files                          (opt) Check syntax and unneccessary use of NULL keyword.
+sql-check-migrations-unnecessary-null    (opt) Checks migrations/*.sql for unneccessary use of NULL keywords.
+sql-check-structure-default-zero-values  (opt) Ensures spec database objects default values match go zero values.
+sql-check-structure-fk-missing-index     (opt) Ensures spec database objects have FK-indices set.
+sql-check-structure                      (opt) Runs make sql-check-structure-*.
+sql-check-syntax                         (opt) Checks syntax of all *.sql files.
+sql-drop-all                             Wizard to drop ALL databases: spec, development and tracked by integresql.
+sql-format                               (opt) Formats all *.sql files.
+sql-generate                             (opt) Runs all sql related formats/checks and finally generates internal/models/*.go.
+sql-reset                                Wizard to drop and create our development database.
+sql-spec-migrate                         (opt) Applies migrations/*.sql to our spec database.
+sql-spec-reset                           (opt) Drop and creates our spec database.
+swagger-concat                           (opt) Regenerates api/swagger.yml based on api/paths/*.
+swagger                                  (opt) Runs make swagger-concat and swagger-server.
+swagger-server                           (opt) Regenerates internal/types based on api/swagger.yml.
+test-by-name                             Run tests, output by testname, print coverage.
+test                                     Run tests, output by package, print coverage.
+tidy                                     (opt) Tidy our go.sum file.
+tools                                    (opt) Install packages as specified in tools.go.
+```
+
+Unless you are debugging this `Makefile`, you won't need any command flagged as `(sub)`, as it's already executed by a more general make target like: `make`, `make all`, `make test`, `make test-by-name`, `make init`, ...
+
 ## How does your dev workflow work?
 
 After forking this project, starting docker-compose (`./docker-helper --up`) and setting the module-name (`make init-module-name`), you are ready to start.
