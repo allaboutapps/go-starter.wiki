@@ -128,3 +128,10 @@ Set x-nullable: false
 https://medium.com/@pedram.esmaeeli/generate-swagger-specification-from-go-source-code-648615f7b9d9
 
 How to add response descriptions: https://github.com/go-swagger/go-swagger/issues/738#issuecomment-273014052
+
+### Error handling in go
+
+> In Go, error handling is important. The language's design and conventions encourage you to explicitly check for errors where they occur (as distinct from the convention in other languages of throwing exceptions and sometimes catching them).
+https://blog.golang.org/error-handling-and-go
+
+> Go’s approach makes it easy to see which functions return errors and to handle them using the same language constructs employed for any other, non-error tasks. https://gobyexample.com/errors
