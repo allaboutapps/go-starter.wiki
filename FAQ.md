@@ -6,6 +6,20 @@ Projects at allaboutapps typically start on a greenfield, meaning we use this pr
 
 If we encounter new useful things while working on these project that are an often encountered requirement, we back-port this it into the [go-starter](https://github.com/allaboutapps/go-starter) project.
 
+## I don't understand the projects' directory layout!
+
+I should be a pretty default layout of a go project as we are based upon [golang-standards/project-layout](https://github.com/golang-standards/project-layout).
+
+If you are unsure why a certain folder exists, there are also additional `README.md`s in the projects' subfolders:
+* [`/api`](https://github.com/allaboutapps/go-starter/tree/master/api)
+* [`/assets`](https://github.com/allaboutapps/go-starter/tree/master/assets)
+* [`/cmd`](https://github.com/allaboutapps/go-starter/tree/master/cmd)
+* [`/docs`](https://github.com/allaboutapps/go-starter/tree/master/docs)
+* [`/internal`](https://github.com/allaboutapps/go-starter/tree/master/internal)
+* [`/migrations`](https://github.com/allaboutapps/go-starter/tree/master/migrations)
+* [`/scripts`](https://github.com/allaboutapps/go-starter/tree/master/scripts)
+* [`/web`](https://github.com/allaboutapps/go-starter/tree/master/web)
+
 ## How does your dev workflow work?
 
 After forking this project, starting docker-compose (`./docker-helper --up`) and setting the module-name (`make init-module-name`), you are ready to start.
