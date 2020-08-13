@@ -28,6 +28,14 @@ See:
 * [Goswagger Nullability](https://goswagger.io/use/models/schemas.html#nullability)
 * [Goswagger Issue 1188](https://github.com/go-swagger/go-swagger/issues/1188#issuecomment-436818934)
 
+## My final image fails with `\"CMD\": executable file not found in $PATH"` or file not found?
+
+We use a [multi-staged Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile). The final stage (called `app`) is a barebones minimal Debian image with all compiled executables and assets.
+
+Typically you either:
+* Forgot to also install the apt-get dependencies in the final stage - search for `-- START MANDADORY --` in the [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile#L35) or
+* Forgot to copy over additional assets or other files - search for `COPY` statement in the [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile#L182).
+
 ## Windows/MacOS: `make test` fails with no error but `go test ./...` works just fine?
 If some test cases fail with no error message but when using `go test ./...` (without `-race`) the test cases work just fine, it may be because of too little RAM in the Docker VM. Try adding RAM to avoid this problem.
 
