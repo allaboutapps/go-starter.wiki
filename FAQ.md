@@ -156,7 +156,7 @@ Also see our go generate [script](https://github.com/allaboutapps/go-starter/blo
 
 ## Why can't I use a PostgreSQL `boolean DEFAULT true`?
 
-Yep, we disallow that and many other potential misuses of `DEFAULT` in combination with SQLBoiler. Please read the commented section in [/scripts/sql/default_zero_values.sql](https://github.com/allaboutapps/go-starter/blob/master/scripts/sql/default_zero_values.sql)
+Yep, we disallow that and many other potential misuses of `DEFAULT` in combination with SQLBoiler (because of go zero values). Please read the commented section in [/scripts/sql/default_zero_values.sql](https://github.com/allaboutapps/go-starter/blob/master/scripts/sql/default_zero_values.sql)
 
 ## Windows/MacOS: `make test` fails with no error but `go test ./...` works just fine?
 If some test cases fail with no error message but when using `go test ./...` (without `-race`) the test cases work just fine, it may be because of too little RAM in the Docker VM. Try adding RAM to avoid this problem.
