@@ -6,7 +6,7 @@ Projects at allaboutapps typically start on a greenfield, meaning we use this pr
 
 If we encounter new useful things while working on these projects and identify them as an often encountered requirement, we back-port this functionality into this [go-starter](https://github.com/allaboutapps/go-starter) project.
 
-Of course, we cannot provide an official guarantee, that we will maintain this OSS project forever (*best effort* as part of customer project maintenances) and that all decisions that we are going to make for this project going forward are in your interest, **but** we have a strong dedicated team working with this stack in-house day-by-day as part of customer projects (and coming up with ideas to improve it) and it's our very interest to be as transparent and free (as in [MIT License](https://github.com/allaboutapps/go-starter/blob/master/LICENSE) as possible, so you can customize a fork of this project to your likings.  
+Of course, we cannot provide an official guarantee, that we will maintain this OSS project forever (*best effort* as part of customer project maintenances) and that all decisions that we are going to make for this project going forward are in your interest, **but** we have a strong dedicated team working with this stack in-house day-by-day as part of customer projects (and coming up with ideas to improve it) and it's our very interest to be as transparent and free (as in [MIT License](https://github.com/allaboutapps/go-starter/blob/master/LICENSE)) as possible, so you can customize a fork of this project to your likings.  
 
 ## Why should I use this?
 
@@ -18,13 +18,38 @@ Well, since Go 1.14, [you have preemptive green threads](https://medium.com/a-jo
 
 When it comes to web application frameworks, Go is still pretty fragmented, no full-blown web application framework (like Django, Sprint Boot, Nest.js, Rails) is stable enough in our opinion. As we have a pretty good understanding about this domain, due to our all of our previous projects including problems we encountered there, we thus set out to build our stack from scratch with Go. Some key facts that were of uttermost importance for us:
 * Don't to introduce too many dependencies: Anything within Go's [`Standard Library`](https://golang.org/pkg/) is preferred to use.  
-* SQL-First: Stay as close to SQL as possible (while still having good proper ORM) and allow us the use all features of PostgreSQL (our preferred relational database).
-* Swagger-First: Stay as close to OpenAPI v2/v3 as possible. We want to write these by hand and don't autogenerate it. Instead, it should be a src to autogenerate everything else. 
+* *SQL-first*: Stay as close to SQL as possible (while still having good proper ORM) and allow us the use all features of PostgreSQL (our preferred relational database).
+* *Swagger-first*: Stay as close to OpenAPI v2/v3 as possible. We want to write these by hand and don't autogenerate it. Instead, it should be a src to autogenerate everything else. 
 * Fast parallel integration tests with isolated PostgreSQL databases: We thus ported our previous test-strategy to [IntegreSQL](https://github.com/allaboutapps/integresql) and integrated this project with it.
 * RESTful JSON APIs: We typically write very specialized services, that are integrated native mobile Apps (Swift/Kotlin) and SPAs (TypeScript).
 * All dev workflows should be as easy and fast as possible: go's compiler is insanely fast, any other build and test related tasks should be as optimized as possible. As we use the [VSCode's devContainers](https://code.visualstudio.com/docs/remote/containers) feature, every dev has the same IDE without any manual setup.
+* Check syntax, formatting and linting: Go provides great tools for auto-formatting src-files and linting ([golangci-lint](https://github.com/golangci/golangci-lint)). We don't stop here, we also want those syntax checks for `*.sql` files and enforce a consistent style over *any* structured content in our project.
 
 We think this turned out pretty well and as of 2020-08 have several services based upon go-starter running in production in our Kubernetes clusters. Please just give it a try and see if it fits for your usecase.
+
+## 3rd party dependencies
+
+Of course, it's not possible for us to build a project like this, without using certain functionalities. So here are a few, that we think to have a big impact on this project:
+* [SQLBoiler](https://github.com/volatiletech/sqlboiler)
+  - SQLBoiler is a tool to generate a Go ORM tailored to your database schema.
+  - Please check out the [Getting Started videos on YouTube](https://github.com/volatiletech/sqlboiler#videos) to get an idea why this ORM is awesome.
+* [goswagger](https://github.com/go-swagger/go-swagger)
+  - A golang implementation of Swagger 2.0 (aka OpenAPI 2.0): it knows how to serialize and deserialize swagger specifications.
+  - With our previous Node.js-based stack [aaa-backend-stack](https://github.com/allaboutapps/aaa-backend-stack) we made the mistake to generate a Swagger-Spec from the actual implementation (though an middleware). It should be vice-versa, we want to generate the types and payload validations from our hand-made Swagger spec (*Swagger-first*).
+* [allaboutapps/integresql](https://github.com/allaboutapps/integresql)
+  - IntegreSQL manages isolated PostgreSQL databases for your integration tests.
+  - Disclaimer, we are the authors. Previously we baked our PostgreSQL testing strategy into our language specific test runner. It did not even work with parallel tests. This changed, we use this utility service to have real PostgreSQL databases while testing that are isolated from each other but still fast and won't be a bottleneck.
+* [echo](https://github.com/labstack/echo)
+  - High performance, minimalist Go web framework
+  - Well it's fast as hell and comes with very minimal abstractions. It's not leaking into the whole application service and a joy to use for our engineers.
+* [sql-migrate](https://github.com/rubenv/sql-migrate)
+  - SQL schema migration tool for Go.
+  - Well our migrations should be plain SQL (*SQL-first*), auto-wrapped by a transaction. This CLI tool provides everything we need and its migrations-handling is easy to integrate into our testing workflows and final deployment jobs.
+* [cobra](https://github.com/spf13/cobra)
+  - Cobra is both a library for creating powerful modern CLI applications as well as a program to generate applications and command files.
+  - We typically have some scripts in our services that may be manually executed. These should be first-class citizens and compiled into our main-application.
+
+A detailed overview can be found if you skim our [go.mod](https://github.com/allaboutapps/go-starter/blob/master/go.mod), our [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile) and our [docker-compose.yml](https://github.com/allaboutapps/go-starter/blob/master/docker-compose.yml).
 
 ## How does your dev workflow work?
 
