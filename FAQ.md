@@ -2,7 +2,7 @@
 
 ## Why does this project exist?
 
-Projects at allaboutapps typically start on a greenfield, meaning we use this projects as a template for our new projects and potentially also remove/adapt certain base functionalities of it.
+Projects at allaboutapps typically start on a greenfield, meaning we use this project as a template for our new projects and potentially also remove/adapt certain base functionalities of it.
 
 If we encounter new useful things while working on these project that are an often encountered requirement, we back-port this it into the [go-starter](https://github.com/allaboutapps/go-starter) project.
 
