@@ -178,3 +178,7 @@ See the files in [`/internal/test/test_*.go`](https://github.com/allaboutapps/go
 If some test cases fail with no error message but when using `go test ./...` (without `-race`) the test cases work just fine, it may be because of too little RAM in the Docker VM. Try adding RAM to avoid this problem.
 
 ![docker_vm_increase_mem](https://public.allaboutapps.at/go-starter-wiki/docker_vm_increase_mem.png)
+
+## How do I get the current environment?
+
+We do not have a single variable that holds the information about the current environment (e.g. "development", "test", "production"). We do however provide a variety of util methods to read environment variables and store them in a config (see `server_config.go` for examples). Based on the values in the config, a different implementation or setting for unit tests (mock), production, etc. can be used.
