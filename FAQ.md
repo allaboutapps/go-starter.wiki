@@ -29,7 +29,11 @@ We think this turned out pretty well and as of 2020-08 have several services bas
 
 ## 3rd party dependencies
 
-Of course, it's not possible for us to build a project like this, without using certain functionalities. So here are a few, that we think to have a big impact on this project:
+Of course, it's not possible for us to build a project like this, without reusing certain functionalities from other great projects. So here are those, that we think to have a big impact on this project:
+
+* [VSCode](https://code.visualstudio.com/)
+  - We evaluated pretty must all available possibilities for IDEs with Go. The thing that sets VSCode apart is its [DevContainers](https://code.visualstudio.com/docs/remote/containers) functionality. We rely on this feature, as we want you to work in very same environment as our CI operates (build and test) and as to be close as possible to the final production docker container. Furthermore it's very nice that the same dev-environment we use, is available to everyone else and easy to setup.
+  - The official go language server [gopls](https://github.com/golang/tools/blob/master/gopls/doc/user.md) is now a first-class citizen in VSCode, its VSCode extension [vscode-go](https://marketplace.visualstudio.com/items?itemName=golang.Go) is now also directly maintained by Google.
 * [SQLBoiler](https://github.com/volatiletech/sqlboiler)
   - SQLBoiler is a tool to generate a Go ORM tailored to your database schema.
   - Please check out the [Getting Started videos on YouTube](https://github.com/volatiletech/sqlboiler#videos) to get an idea why this ORM is awesome.
