@@ -6,6 +6,58 @@ Projects at allaboutapps typically start on a greenfield, meaning we use this pr
 
 If we encounter new useful things while working on these projects and identify them as an often encountered requirement, we back-port this functionality into this [go-starter](https://github.com/allaboutapps/go-starter) project.
 
+Of course, we cannot provide an official guarantee, that we will maintain this OSS project forever (*best effort* as part of customer project maintenances) and that all decisions that we are going to make for this project going forward are in your interest, **but** we have a strong dedicated team working with this stack in-house day-by-day as part of customer projects (and coming up with ideas to improve it) and it's our very interest to be as transparent and free (as in [MIT License](https://github.com/allaboutapps/go-starter/blob/master/LICENSE) as possible, so you can customize a fork of this project to your likings.  
+
+## Why should I use this?
+
+We at [all about apps](https://allaboutapps.at/) previously build most backend service with [Node.js](https://nodejs.org/en/). We even built and open-sourced our own [aaa-backend-stack](https://github.com/allaboutapps/aaa-backend-stack) which we still maintain for our customer projects running in production since up to 6 years.
+
+When it comes to building monolithic services (and that's still our typical approach - you don't use a microservice architecture until you really need it), you are in a bad position if you need to rely on a system that hasn't preemptive scheduling baked in at the language level. Just imagine any CPU-intensive business-logic that is blocking or being async forgetting to `yield`. 
+
+Well, since Go 1.14, [you have preemptive green threads](https://medium.com/a-journey-with-go/go-asynchronous-preemption-b5194227371c) with any goroutine by default. For further information about concurrency models see this awesome article: [Cooperative vs. Preemptive: a quest to maximize concurrency power](https://medium.com/traveloka-engineering/cooperative-vs-preemptive-a-quest-to-maximize-concurrency-power-3b10c5a920fe). Simply put, the concurrency story of Go is really strong, thus the language is a *perfect fit* for our typical applications we build at [all about apps](https://allaboutapps.at/).
+
+When it comes to web application frameworks, Go is still pretty fragmented, no full-blown web application framework (like Django, Sprint Boot, Nest.js, Rails) is stable enough in our opinion. As we have a pretty good understanding about this domain, due to our all of our previous projects including problems we encountered there, we thus set out to build our stack from scratch with Go. Some key facts that were of uttermost importance for us:
+* Don't to introduce too many dependencies: Anything within Go's [`Standard Library`](https://golang.org/pkg/) is preferred to use.  
+* SQL-First: Stay as close to SQL as possible (while still having good proper ORM) and allow us the use all features of PostgreSQL (our preferred relational database).
+* Swagger-First: Stay as close to OpenAPI v2/v3 as possible. We want to write these by hand and don't autogenerate it. Instead, it should be a src to autogenerate everything else. 
+* Fast parallel integration tests with isolated PostgreSQL databases: We thus ported our previous test-strategy to [IntegreSQL](https://github.com/allaboutapps/integresql) and integrated this project with it.
+* RESTful JSON APIs: We typically write very specialized services, that are integrated native mobile Apps (Swift/Kotlin) and SPAs (TypeScript).
+* All dev workflows should be as easy and fast as possible: go's compiler is insanely fast, any other build and test related tasks should be as optimized as possible. As we use the [VSCode's devContainers](https://code.visualstudio.com/docs/remote/containers) feature, every dev has the same IDE without any manual setup.
+
+We think this turned out pretty well and as of 2020-08 have several services based upon go-starter running in production in our Kubernetes clusters. Please just give it a try and see if it fits for your usecase.
+
+## How does your dev workflow work?
+
+After forking this project, starting docker-compose (`./docker-helper --up`) and setting the module-name (`make init-module-name`), you are ready to start.
+
+We typically had an initial specification phase prior to starting a new project. Meaning, we have a rough understanding about the general requirements, user stories and required database structure (ERM).
+
+### 1. API specification (_Swagger-First_)
+
+We then set out to specify design the initial API with Swagger by well writing plain Swagger v2 YAML directly. See [`/api`](https://github.com/allaboutapps/go-starter/tree/master/api). As we run within a VSCode devContainer, certain extensions and code-completion help us to design the request/response models/payloads (see [`/api/definitions`](https://github.com/allaboutapps/go-starter/tree/master/api/definitions)) and the actual endpoints (see [`/api/`](https://github.com/allaboutapps/go-starter/tree/master/api/paths)). We use the SwaggerUI available at [http://localhost:8081](http://localhost:8081) to get an better overview of what we are attempting to build.
+
+### 2. ERM specification and migrations (_SQL-First_)
+
+There exist various tools to help you design an ERM ([entity-relationship model](https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model)), we typically just use [Lucidchart](https://app.lucidchart.com/). Please refer to the [PostgreSQL Wiki](https://wiki.postgresql.org/wiki/Design_Tools) for other tools.
+
+Anyhow in the end we require you to specify all database related operation regarding the structure in plain SQL migrations. See [`/migrations`](https://github.com/allaboutapps/go-starter/tree/master/migrations).
+
+### 3. Types and models
+
+With your API-spec as Swagger v2 YAML files under `/api` and your PostgreSQL database as SQL files under `/migrations`, you now need to run `make`. This triggers various sub-targets including e.g. go compilation and linting, but most importantly for us it:
+* runs [`goswagger`](https://goswagger.io/) via `make swagger` to mix all definitions and paths to a single schema, flattens it into a hostable `/api/swagger.yml`, and finally validates and generates Go `structs` and `validation` methods into [`/internal/types`](https://github.com/allaboutapps/go-starter/tree/master/internal/types).
+* runs SQL validation, formatting and introspection via `make sql-generate` to finally generate a tailor-made ORM powered by [SQLBoiler](https://github.com/volatiletech/sqlboiler) available at [`/internal/models`](https://github.com/allaboutapps/go-starter/tree/master/internal/models).
+
+We call this our **Swagger-First & SQL-First** philosophy.
+
+### 4. Implement handlers / TDD
+
+You then continue to implement the business logic (the `x` in `generated database ORM <-> x <-> generated RESTful JSON API types and validations`) in Go by relying on the already those generated files. Typically you will implement and test API RESTful JSON handlers (see [`/internal/api/handlers`](https://github.com/allaboutapps/go-starter/tree/master/internal/api/handlers) that confirm to the API spec and are properly tested. 
+
+Note that the [`/internal/api/handlers/handlers.go`](https://github.com/allaboutapps/go-starter/blob/master/internal/api/handlers/handlers.go) file to attach those actual implemented routes to our server is also autogenerated and part of a `make`.
+
+In general we favor integration tests (see any test file utilizing the `WithTestServer` helper) over unit tests. Execute them by running `make test` or if you are lazy, just issue `make all` to reinitialize, install deps, generate, build, lint, test the whole service.
+
 ## I don't understand the projects' directory layout!
 
 I should be a pretty default layout of a go project as we are based upon [golang-standards/project-layout](https://github.com/golang-standards/project-layout).
@@ -75,38 +127,6 @@ tools                                    (opt) Install packages as specified in 
 ```
 
 Unless you are debugging this `Makefile`, you won't need any command flagged as `(sub)`, as it's already executed by a more general make target like: `make`, `make all`, `make test`, `make test-by-name`, `make init`, ...
-
-## How does your dev workflow work?
-
-After forking this project, starting docker-compose (`./docker-helper --up`) and setting the module-name (`make init-module-name`), you are ready to start.
-
-We typically had an initial specification phase prior to starting a new project. Meaning, we have a rough understanding about the general requirements, user stories and required database structure (ERM).
-
-### 1. API specification (_Swagger-First_)
-
-We then set out to specify design the initial API with Swagger by well writing plain Swagger v2 YAML directly. See [`/api`](https://github.com/allaboutapps/go-starter/tree/master/api). As we run within a VSCode devContainer, certain extensions and code-completion help us to design the request/response models/payloads (see [`/api/definitions`](https://github.com/allaboutapps/go-starter/tree/master/api/definitions)) and the actual endpoints (see [`/api/`](https://github.com/allaboutapps/go-starter/tree/master/api/paths)). We use the SwaggerUI available at [http://localhost:8081](http://localhost:8081) to get an better overview of what we are attempting to build.
-
-### 2. ERM specification and migrations (_SQL-First_)
-
-There exist various tools to help you design an ERM ([entity-relationship model](https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model)), we typically just use [Lucidchart](https://app.lucidchart.com/). Please refer to the [PostgreSQL Wiki](https://wiki.postgresql.org/wiki/Design_Tools) for other tools.
-
-Anyhow in the end we require you to specify all database related operation regarding the structure in plain SQL migrations. See [`/migrations`](https://github.com/allaboutapps/go-starter/tree/master/migrations).
-
-### 3. Types and models
-
-With your API-spec as Swagger v2 YAML files under `/api` and your PostgreSQL database as SQL files under `/migrations`, you now need to run `make`. This triggers various sub-targets including e.g. go compilation and linting, but most importantly for us it:
-* runs [`goswagger`](https://goswagger.io/) via `make swagger` to mix all definitions and paths to a single schema, flattens it into a hostable `/api/swagger.yml`, and finally validates and generates Go `structs` and `validation` methods into [`/internal/types`](https://github.com/allaboutapps/go-starter/tree/master/internal/types).
-* runs SQL validation, formatting and introspection via `make sql-generate` to finally generate a tailor-made ORM powered by [SQLBoiler](https://github.com/volatiletech/sqlboiler) available at [`/internal/models`](https://github.com/allaboutapps/go-starter/tree/master/internal/models).
-
-We call this our **Swagger-First & SQL-First** philosophy.
-
-### 4. Implement handlers / TDD
-
-You then continue to implement the business logic (the `x` in `generated database ORM <-> x <-> generated RESTful JSON API types and validations`) in Go by relying on the already those generated files. Typically you will implement and test API RESTful JSON handlers (see [`/internal/api/handlers`](https://github.com/allaboutapps/go-starter/tree/master/internal/api/handlers) that confirm to the API spec and are properly tested. 
-
-Note that the [`/internal/api/handlers/handlers.go`](https://github.com/allaboutapps/go-starter/blob/master/internal/api/handlers/handlers.go) file to attach those actual implemented routes to our server is also autogenerated and part of a `make`.
-
-In general we favor integration tests (see any test file utilizing the `WithTestServer` helper) over unit tests. Execute them by running `make test` or if you are lazy, just issue `make all` to reinitialize, install deps, generate, build, lint, test the whole service.
 
 ## OAuth2 JSON payloads are `snack_case`, other payloads use `camelCase`?
 
