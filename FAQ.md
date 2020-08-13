@@ -182,6 +182,17 @@ tools                                    (opt) Install packages as specified in 
 
 Unless you are debugging this `Makefile`, you won't need any command flagged as `(sub)`, as it's already executed by a more general make target like: `make`, `make all`, `make test`, `make test-by-name`, `make init`, ...
 
+## How do I install additional go modules?
+
+See [Package Management With Go Modules: The Pragmatic Guide](https://medium.com/@adiach3nko/package-management-with-go-modules-the-pragmatic-guide-c831b4eaaf31).
+
+Typically you don't need to explicitly install any go module by `go get`, just *use it by importing* it in a *.go file.
+Be aware that any installed modules that are *not used* within your project will be automatically wiped by `go mod tidy`, which is executed as part of our make pipelines (as part of `make init`, `make all` and `make tools`).
+
+## I want to install an additional go module, that i only use as CLI.
+
+As unused modules are automatically removed from the `go.mod` by `go mod tidy` you also need to import CLI-only tools *somewhere*. We provide the [`/tools.go`](https://github.com/allaboutapps/go-starter/blob/master/tools.go) for this purpose.
+
 ## OAuth2 JSON payloads are `snack_case`, other payloads use `camelCase`?
 
 TL;DR: We prefer `camelCase` for all payloads except OAuth2, where these payloads are standardized. 
