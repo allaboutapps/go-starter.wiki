@@ -4,7 +4,7 @@
 
 Projects at allaboutapps typically start on a greenfield, meaning we use this project as a template for our new projects and potentially also remove/adapt certain base functionalities of it.
 
-If we encounter new useful things while working on these project that are an often encountered requirement, we back-port this it into the [go-starter](https://github.com/allaboutapps/go-starter) project.
+If we encounter new useful things while working on these projects and identify them as an often encountered requirement, we back-port this functionality into this [go-starter](https://github.com/allaboutapps/go-starter) project.
 
 ## I don't understand the projects' directory layout!
 
