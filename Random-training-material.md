@@ -1,3 +1,23 @@
+# Random training material
+
+- [Random training material](#random-training-material)
+    - [I know how to do this with Node.js](#i-know-how-to-do-this-with-nodejs)
+    - [Learning resources](#learning-resources)
+    - [stdlib](#stdlib)
+    - [Installing global tools](#installing-global-tools)
+    - [Uppercase enforced acronyms](#uppercase-enforced-acronyms)
+    - [`init` functions](#init-functions)
+    - [Go modules](#go-modules)
+    - [pgFormatter](#pgformatter)
+    - [SQLBoiler](#sqlboiler)
+    - [Testing](#testing)
+    - [When to use `context` to store things?](#when-to-use-context-to-store-things)
+    - [Slices](#slices)
+    - [CLI](#cli)
+    - [gogenerate](#gogenerate)
+    - [goswagger](#goswagger)
+    - [Error handling in go](#error-handling-in-go)
+
 ### I know how to do this with Node.js
 https://github.com/miguelmota/golang-for-nodejs-developers
 

@@ -1,5 +1,31 @@
 # Frequently Asked Questions
 
+- [Frequently Asked Questions](#frequently-asked-questions)
+  - [Why does this project exist?](#why-does-this-project-exist)
+  - [Why should I use this?](#why-should-i-use-this)
+  - [How does our dev workflow work?](#how-does-our-dev-workflow-work)
+    - [1. API specification (_Swagger-First_)](#1-api-specification-swagger-first)
+    - [2. ERM specification and migrations (_SQL-First_)](#2-erm-specification-and-migrations-sql-first)
+    - [3. Types and models](#3-types-and-models)
+    - [4. Implement handlers / TDD](#4-implement-handlers--tdd)
+  - [General dependencies](#general-dependencies)
+  - [How does our VSCode setup work?](#how-does-our-vscode-setup-work)
+  - [I don't understand the projects' directory layout!](#i-dont-understand-the-projects-directory-layout)
+  - [Your `Makefile` is massive, I don't understand.](#your-makefile-is-massive-i-dont-understand)
+  - [How do I install additional go modules?](#how-do-i-install-additional-go-modules)
+  - [I want to install an additional go module, that I use as CLI and lib.](#i-want-to-install-an-additional-go-module-that-i-use-as-cli-and-lib)
+  - [I want to install an additional system level or CLI-only dependency.](#i-want-to-install-an-additional-system-level-or-cli-only-dependency)
+  - [I want to add an additional VSCode extension / default setting to the devContainer.](#i-want-to-add-an-additional-vscode-extension--default-setting-to-the-devcontainer)
+  - [OAuth2 JSON payloads are `snack_case`, other payloads use `camelCase`?](#oauth2-json-payloads-are-snack_case-other-payloads-use-camelcase)
+  - [`goswagger` generated types/validations use pointers everywhere, shouldn't we avoid that?](#goswagger-generated-typesvalidations-use-pointers-everywhere-shouldnt-we-avoid-that)
+  - [My final image fails with `\"CMD\": executable file not found in $PATH"` or file not found?](#my-final-image-fails-with-cmd-executable-file-not-found-in-path-or-file-not-found)
+  - [`404` Not found. But I've implemented that handler/route?!](#404-not-found-but-ive-implemented-that-handlerroute)
+  - [Why can't I use a PostgreSQL `boolean DEFAULT true`?](#why-cant-i-use-a-postgresql-boolean-default-true)
+  - [WTF is IntegreSQL, have you forked PostgreSQL?](#wtf-is-integresql-have-you-forked-postgresql)
+  - [Most tests use `WithTestServer`, whats that?](#most-tests-use-withtestserver-whats-that)
+  - [How do I get the current environment?](#how-do-i-get-the-current-environment)
+  - [Windows/MacOS: `make test` fails with no error but `go test ./...` works just fine?](#windowsmacos-make-test-fails-with-no-error-but-go-test--works-just-fine)
+
 ## Why does this project exist?
 
 Projects at allaboutapps typically start on a greenfield, meaning we use this project as a template for our new projects and potentially also remove/adapt certain base functionalities of it.
@@ -89,7 +115,7 @@ Of course, it's not possible for us to build a project like this, without reusin
 
 A detailed overview can be found if you skim our [go.mod](https://github.com/allaboutapps/go-starter/blob/master/go.mod), our [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile) and our [docker-compose.yml](https://github.com/allaboutapps/go-starter/blob/master/docker-compose.yml).
 
-## How does our VSCode setup?
+## How does our VSCode setup work?
 
 > The Visual Studio Code Remote - Containers extension lets you use a Docker container as a full-featured development environment. It allows you to open any folder inside (or mounted into) a container and take advantage of Visual Studio Code's full feature set.
 Source: [Developing inside a Container](https://code.visualstudio.com/docs/remote/containers)
@@ -269,13 +295,15 @@ Every test gets its own isolated `Server` to use within a test. As soon as want 
 
 Inside the closure you provide to `WithTestServer`, you have access to all already initialized components of your service (and an isolated PostgreSQL database provided by [IntegreSQL](https://github.com/allaboutapps/integresql).
 
-See the files in [`/internal/test/test_*.go`](https://github.com/allaboutapps/go-starter/tree/master/internal/test) to get an idea how we provide this handling.
+Please refer to the [`/internal/test/test_*.go`](https://github.com/allaboutapps/go-starter/tree/master/internal/test) files to get an idea how we provide the integration test initialization handling.
 
 Hint: `WithTestServer` (and all other `WithTest`) are totally safe for parallel test execution. Don't forget to call `t.Parallel()`.
 
 ## How do I get the current environment?
 
-We do not have a single variable that holds the information about the current environment (e.g. "development", "test", "production"). We do however provide a variety of util methods to read environment variables and store them in a config (see `server_config.go` for examples). Based on the values in the config, a different implementation or setting for unit tests (mock), production, etc. can be used.
+We do not have a single variable that holds the information about the current environment (e.g. "development", "test", "production"). We do however provide a variety of util methods to read environment variables and store them in a config (see `server_config.go` for examples).
+
+Based on the values in the config, a different implementation or setting for unit tests (mock), production, etc. can be used. Please refer to the [`/internal/test/test_*.go`](https://github.com/allaboutapps/go-starter/tree/master/internal/test) files to get an idea how we provide the integration test initialization handling (for the "test" environment).
 
 
 ## Windows/MacOS: `make test` fails with no error but `go test ./...` works just fine?
