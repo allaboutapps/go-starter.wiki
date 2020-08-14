@@ -50,10 +50,10 @@ When it comes to web application frameworks, Go is still pretty fragmented, no f
 * RESTful JSON APIs: We typically write very specialized services, that are integrated native mobile Apps (Swift/Kotlin) and SPAs (TypeScript). We won't add GraphQL to this stack (as it simply does not fit our requirements) and only add gRPC, Websockets, SOAP, etc. integrations when we explicitly need them in customer projects, never in this template.
 * All dev workflows should be as easy and fast as possible: go's compiler is insanely fast, any other build and test related tasks should be as optimized as possible. We thus tweaked our [`Makefile`](https://github.com/allaboutapps/go-starter/blob/master/Makefile) as best as we could.
 * Every dev should be able to quickly get the an IDE without any manual setup: As we use the [VSCode's devContainers](https://code.visualstudio.com/docs/remote/containers) feature, we get this feature for free.
-* The dev environment should resemble production as close as possible: Using docker-compose and solely working with docker containers in our local dev environment, we are as close as it get without having to setup a local Kubernetes cluster.
+* The dev environment should resemble production as close as possible: Using docker-compose and solely working with docker containers in our local dev environment, we are as close as it gets without having to setup a local Kubernetes cluster.
 * Check syntax, formatting and linting: Go provides great tools for auto-formatting src-files and linting ([golangci-lint](https://github.com/golangci/golangci-lint)). We don't stop here, we also want those syntax checks for `*.sql` files and enforce a consistent style over *any* structured content in our project.
 
-We think this turned out pretty well and as of 2020-08 have several services based upon go-starter running in production in our Kubernetes clusters. Please just give it a try and see if it fits for your usecase.
+We think this turned out pretty well and as of 2020-08 have several services based upon go-starter running in production in our Kubernetes clusters. Please just give it a try and see if it fits your usecase.
 
 ## How does our dev workflow work?
 
