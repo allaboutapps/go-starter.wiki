@@ -29,7 +29,7 @@ When it comes to web application frameworks, Go is still pretty fragmented, no f
 
 We think this turned out pretty well and as of 2020-08 have several services based upon go-starter running in production in our Kubernetes clusters. Please just give it a try and see if it fits for your usecase.
 
-## How does your dev workflow work?
+## How does our dev workflow work?
 
 After forking this project, starting docker-compose (`./docker-helper --up`) and setting the module-name (`make init-module-name`), you are ready to start.
 
@@ -37,7 +37,7 @@ We typically had an initial specification phase prior to starting a new project.
 
 ### 1. API specification (_Swagger-First_)
 
-We then set out to specify design the initial API with Swagger by well writing plain Swagger v2 YAML directly. See [`/api`](https://github.com/allaboutapps/go-starter/tree/master/api). As we run within a VSCode devContainer, certain extensions and code-completion help us to design the request/response models/payloads (see [`/api/definitions`](https://github.com/allaboutapps/go-starter/tree/master/api/definitions)) and the actual endpoints (see [`/api/`](https://github.com/allaboutapps/go-starter/tree/master/api/paths)). We use the SwaggerUI available at [http://localhost:8081](http://localhost:8081) to get an better overview of what we are attempting to build.
+We then set out to specify design the initial API with Swagger by well writing plain Swagger v2 YAML directly. See [`/api`](https://github.com/allaboutapps/go-starter/tree/master/api). As we run within a VSCode devContainer, certain extensions and code-completion help us to design the request/response models/payloads (see [`/api/definitions`](https://github.com/allaboutapps/go-starter/tree/master/api/definitions)) and the actual endpoints (see [`/api/paths`](https://github.com/allaboutapps/go-starter/tree/master/api/paths)). We use the SwaggerUI available at [http://localhost:8081](http://localhost:8081) to get an better overview of what we are attempting to build.
 
 ### 2. ERM specification and migrations (_SQL-First_)
 
@@ -89,7 +89,7 @@ Of course, it's not possible for us to build a project like this, without reusin
 
 A detailed overview can be found if you skim our [go.mod](https://github.com/allaboutapps/go-starter/blob/master/go.mod), our [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile) and our [docker-compose.yml](https://github.com/allaboutapps/go-starter/blob/master/docker-compose.yml).
 
-## How does your VSCode integration work?
+## How does our VSCode setup?
 
 > The Visual Studio Code Remote - Containers extension lets you use a Docker container as a full-featured development environment. It allows you to open any folder inside (or mounted into) a container and take advantage of Visual Studio Code's full feature set.
 Source: [Developing inside a Container](https://code.visualstudio.com/docs/remote/containers)
@@ -191,9 +191,19 @@ See [Package Management With Go Modules: The Pragmatic Guide](https://medium.com
 Typically you don't need to explicitly install any go module by `go get`, just *use it by importing* it in a *.go file.
 Be aware that any installed modules that are *not used* within your project will be automatically wiped by `go mod tidy`, which is executed as part of our make pipelines (as part of `make init`, `make all` and `make tools`).
 
-## I want to install an additional go module, that i only use as CLI.
+## I want to install an additional go module, that I use as CLI and lib.
 
-As unused modules are automatically removed from the `go.mod` by `go mod tidy` you also need to import CLI-only tools *somewhere*. We provide the [`/tools.go`](https://github.com/allaboutapps/go-starter/blob/master/tools.go) for this purpose.
+We provide the [`/tools.go`](https://github.com/allaboutapps/go-starter/blob/master/tools.go) file for this purpose. As unused modules are automatically removed from the `go.mod` by `go mod tidy` you also need to import CLI-only tools *somewhere*. 
+
+## I want to install an additional system level or CLI-only dependency.
+
+Look for `apt-get` installs in our [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile#L35) (especially any installs between `-- START MANDADORY --` and `-- END MANDADORY --`. Other CLI-only that are only required for development (mostly tooling related) are installed by `wget/curl` also in this [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile#L72) (e.g. [`pgFormatter`](https://github.com/darold/pgFormatter/releases), [`gotestsum`](https://github.com/gotestyourself/gotestsum/releases), [`golangci-lint`](https://github.com/golangci/golangci-lint/releases), [`goswagger`](https://github.com/go-swagger/go-swagger/releases)).
+
+## I want to add an additional VSCode extension / default setting to the devContainer.
+
+Refer to the [`/.devcontainer/devcontainer.json`](https://github.com/allaboutapps/go-starter/blob/master/.devcontainer/devcontainer.json#L72) configuration. After changing this file, you need to rebuild the image you run on (and reattach to the docker container). Either to this by executing `./docker-helper.sh --rebuild` or by using VSCodes containers features.
+
+Typically you should not change the [`/.vscode/extensions`](https://github.com/allaboutapps/go-starter/blob/master/.vscode/extensions.json) file, as these are only extension recommendations for your **hosts'** VSCode installation.
 
 ## OAuth2 JSON payloads are `snack_case`, other payloads use `camelCase`?
 
