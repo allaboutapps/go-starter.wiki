@@ -10,9 +10,9 @@ Of course, we cannot provide an official guarantee, that we will maintain this O
 
 ## Why should I use this?
 
-We at [all about apps](https://allaboutapps.at/) previously build most backend service with [Node.js](https://nodejs.org/en/). We even built and open-sourced our own [aaa-backend-stack](https://github.com/allaboutapps/aaa-backend-stack) which we still maintain for our customer projects running in production since up to 6 years.
+We at [all about apps](https://allaboutapps.at/) previously build most backend services with [Node.js](https://nodejs.org/en/). We even built and open-sourced our own [aaa-backend-stack](https://github.com/allaboutapps/aaa-backend-stack) which we still maintain for our customer projects running in production since up to 6 years.
 
-When it comes to building monolithic services (and that's still our typical approach - you don't use a microservice architecture until you really need it), you are in a bad position if you need to rely on a system that hasn't preemptive scheduling baked in at the language level. Just imagine any CPU-intensive business-logic that is blocking or being async forgetting to `yield`. 
+When it comes to building monolithic services (and that's still our typical approach - you don't use a microservice architecture until you really need it), you are in a bad position if you need to rely on a system that does not have preemptive scheduling baked in at the language level. Just imagine any CPU-intensive business-logic that is blocking or being async forgetting to `yield`. 
 
 Well, since Go 1.14, [you have preemptive green threads](https://medium.com/a-journey-with-go/go-asynchronous-preemption-b5194227371c) with any goroutine by default. For further information about concurrency models see this awesome article: [Cooperative vs. Preemptive: a quest to maximize concurrency power](https://medium.com/traveloka-engineering/cooperative-vs-preemptive-a-quest-to-maximize-concurrency-power-3b10c5a920fe). Simply put, the concurrency story of Go is really strong, thus the language is a *perfect fit* for our typical applications we build at [all about apps](https://allaboutapps.at/).
 
