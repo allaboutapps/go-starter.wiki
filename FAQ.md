@@ -12,6 +12,9 @@
   - [How does our VSCode setup work?](#how-does-our-vscode-setup-work)
   - [I don't understand the projects' directory layout!](#i-dont-understand-the-projects-directory-layout)
   - [Your `Makefile` is massive, I don't understand.](#your-makefile-is-massive-i-dont-understand)
+  - [Which `ENV` variables are possible?](#which-env-variables-are-possible)
+  - [How can I write Swagger v2 schemas?](#how-can-i-write-swagger-v2-schemas)
+  - [How can I see request/response headers / payload / query for my debugging purposes?](#how-can-i-see-requestresponse-headers--payload--query-for-my-debugging-purposes)
   - [How do I install additional go modules?](#how-do-i-install-additional-go-modules)
   - [I want to install an additional go module, that I use as CLI and lib.](#i-want-to-install-an-additional-go-module-that-i-use-as-cli-and-lib)
   - [I want to install an additional system level or CLI-only dependency.](#i-want-to-install-an-additional-system-level-or-cli-only-dependency)
@@ -209,6 +212,24 @@ tools                                    (opt) Install packages as specified in 
 ```
 
 Unless you are debugging this `Makefile`, you won't need any command flagged as `(sub)`, as it's already executed by a more general make target like: `make`, `make all`, `make test`, `make test-by-name`, `make init`, ...
+
+## Which `ENV` variables are possible?
+
+Have a look at [`DefaultServiceConfigFromEnv()`](https://github.com/allaboutapps/go-starter/blob/master/internal/config/server_config.go#L66) to get an overview of available environment variables and how these are further used throughout the codebase.
+
+Note that configuration through `ENV_VARS` is *intentionally* our sole mechanism to configure applications. We don't intend to add additional means (e.g. [viper](https://github.com/spf13/viper)), it should stay as simple as possible.
+
+## How can I write Swagger v2 schemas?
+
+Anything in the [official spec](https://swagger.io/specification/v2/) is supported. Specifically have a look at the YAML examples in [Basic Structure](https://swagger.io/docs/specification/2-0/basic-structure/) and [Paths and Operations](https://swagger.io/docs/specification/2-0/paths-and-operations/). Just ensure you are still using v2 syntax ([go-swagger](https://github.com/go-swagger/go-swagger) does not support Swagger/OpenAPI v3). 
+
+## How can I see request/response headers / payload / query for my debugging purposes?
+
+See [here](https://github.com/allaboutapps/go-starter/blob/master/internal/config/server_config.go#L122), all these related environment variables default to the boolean `false`: `SERVER_LOGGER_LOG_REQUEST_BODY`, `SERVER_LOGGER_LOG_REQUEST_HEADER`, `SERVER_LOGGER_LOG_REQUEST_QUERY`, `SERVER_LOGGER_LOG_RESPONSE_BODY`, `SERVER_LOGGER_LOG_RESPONSE_HEADER`.
+
+Testing: Run your tests with the verbose flag `-v` on (e.g. `SERVER_LOGGER_LOG_RESPONSE_BODY=true go test ./... -v -race -count=1`). Note that the `-v` flag is always activated when running in VSCode, thus, it's pretty common to interactively set the env in your container and trigger the respective test from VSCode and inspect the log output directly in its console.
+
+Running: `SERVER_LOGGER_LOG_RESPONSE_BODY=true app server`.
 
 ## How do I install additional go modules?
 
