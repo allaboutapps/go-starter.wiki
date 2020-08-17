@@ -335,9 +335,9 @@ Hint: `WithTestServer` (and all other `WithTest`) are totally safe for parallel 
 
 It depends on what you want to do. 
 
-**Whitebox testing**: If you want to unit-test otherwise **private** package functionality, you must use the **same** package name for your `*_test.go` files, as otherwise you only consume anything that's public within this package.
+**Whitebox testing**: If you want to unit-test otherwise **private** package functionality, you must use the **same** package name for your `*_test.go` files, as otherwise you *can not consume* anything that's private within this package.
 
-**Blackbox testing**: However, using `test.WithTestServer` or `test.WithTestDatabase` helpers require you to use the blackbox-testing technique by adding `_test` to the package name for your `*_test.go` files. Otherwise you will most likely encounter problems with cyclic dependencies!
+**Blackbox testing**: Using `test.WithTestServer` or `test.WithTestDatabase` helpers require you to use the blackbox-testing technique. This is done by appending `_test` to the package name for your `*_test.go` files. Otherwise you will most likely encounter problems with cyclic dependencies.
 
 As of 2020-08 we are still considering limiting most tests to blackbox-testing via the [testpackage golangci-lint](https://github.com/maratori/testpackage).
 
