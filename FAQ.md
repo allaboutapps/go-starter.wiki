@@ -27,7 +27,7 @@
   - [Why do I need to add a foreign key index?](#why-do-i-need-to-add-a-foreign-key-index)
   - [WTF is IntegreSQL, have you forked PostgreSQL?](#wtf-is-integresql-have-you-forked-postgresql)
   - [Most tests use `WithTestServer`, whats that?](#most-tests-use-withtestserver-whats-that)
-  - [Should I use the same `package pkg` for `*.test.go` file or `package `pkg_test`?](#should-i-use-the-same-package-pkg-for-testgo-file-or-package-pkg_test)
+  - [Should I use `package pkg` for my `*.test.go` files or `package pkg_test`?](#should-i-use-package-pkg-for-my-testgo-files-or-package-pkg_test)
   - [How do I get the current environment?](#how-do-i-get-the-current-environment)
   - [Windows/MacOS: `make test` fails with no error but `go test ./...` works just fine?](#windowsmacos-make-test-fails-with-no-error-but-go-test--works-just-fine)
 
@@ -331,15 +331,15 @@ Please refer to the [`/internal/test/test_*.go`](https://github.com/allaboutapps
 
 Hint: `WithTestServer` (and all other `WithTest`) are totally safe for parallel test execution. Don't forget to call `t.Parallel()`.
 
-## Should I use the same `package pkg` for `*.test.go` file or `package `pkg_test`?
+## Should I use `package pkg` for my `*.test.go` files or `package pkg_test`?
 
 It depends on what you want to do. 
 
-Whitebox testing: If you want to unit-test otherwise **private** package functionality, you must use the **same** package name for your `*_test.go` files, as otherwise you only consume anything that's public within this package.
+**Whitebox testing**: If you want to unit-test otherwise **private** package functionality, you must use the **same** package name for your `*_test.go` files, as otherwise you only consume anything that's public within this package.
 
-Blackbox testing: However, using `test.WithTestServer` or `test.WithTestDatabase` helpers require you to the blackbox-testing technique by adding `_test` to the package name for your `*_test.go` files, otherwise you will most likely encounter cyclic dependencies!
+**Blackbox testing**: However, using `test.WithTestServer` or `test.WithTestDatabase` helpers require you to use the blackbox-testing technique by adding `_test` to the package name for your `*_test.go` files. Otherwise you will most likely encounter problems with cyclic dependencies!
 
-As of 2020-08 we are still considering limiting most tests to blackbox-testing via the [testpackage linter](https://github.com/maratori/testpackage).
+As of 2020-08 we are still considering limiting most tests to blackbox-testing via the [testpackage golangci-lint](https://github.com/maratori/testpackage).
 
 See:
 * [Proper package naming for testing with the Go language](https://stackoverflow.com/questions/19998250/proper-package-naming-for-testing-with-the-go-language/31443271)
