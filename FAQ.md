@@ -14,6 +14,7 @@
   - [Your `Makefile` is massive, I don't understand.](#your-makefile-is-massive-i-dont-understand)
   - [Which `ENV` variables are possible?](#which-env-variables-are-possible)
   - [How can I write Swagger v2 schemas?](#how-can-i-write-swagger-v2-schemas)
+  - [How can I specify a field inside a model to have multiple possible types](#how-can-i-specify-a-field-inside-a-model-to-have-multiple-possible-types)
   - [How can I see request or response headers, payloads and query parameters for my debugging purposes?](#how-can-i-see-request-or-response-headers-payloads-and-query-parameters-for-my-debugging-purposes)
   - [How do I install additional go modules?](#how-do-i-install-additional-go-modules)
   - [I want to install an additional go module, that I use as CLI and lib.](#i-want-to-install-an-additional-go-module-that-i-use-as-cli-and-lib)
