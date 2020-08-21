@@ -226,6 +226,10 @@ Note that this configuration through `ENV_VARS` is *intentionally* our *sole mec
 
 Anything in the [official spec](https://swagger.io/specification/v2/) is supported. Specifically have a look at the YAML examples in [Basic Structure](https://swagger.io/docs/specification/2-0/basic-structure/) and [Paths and Operations](https://swagger.io/docs/specification/2-0/paths-and-operations/). Just ensure you are still using v2 syntax ([go-swagger](https://github.com/go-swagger/go-swagger) does not support Swagger/OpenAPI v3). 
 
+## How can I specify a field inside a model to have multiple possible types
+
+Since this project currently uses OpenAPI 2.0 it lacks the [oneOf, anyOf, allOf and not keywords](https://swagger.io/docs/specification/data-models/oneof-anyof-allof-not/). As a workaround you can use [additionalProperties](https://swagger.io/docs/specification/data-models/dictionaries/) and specify `{}` for it. This makes the type an interface{} in Go, effectively allowing any type.
+
 ## How can I see request or response headers, payloads and query parameters for my debugging purposes?
 
 See [here](https://github.com/allaboutapps/go-starter/blob/master/internal/config/server_config.go#L122), all the following related environment variables default to the boolean `false`: `SERVER_LOGGER_LOG_REQUEST_BODY`, `SERVER_LOGGER_LOG_REQUEST_HEADER`, `SERVER_LOGGER_LOG_REQUEST_QUERY`, `SERVER_LOGGER_LOG_RESPONSE_BODY`, `SERVER_LOGGER_LOG_RESPONSE_HEADER`.
