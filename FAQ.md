@@ -156,7 +156,8 @@ If you are unsure why a certain folder exists, refer to the `README.md`s in each
 * **[`/assets`](https://github.com/allaboutapps/go-starter/tree/master/assets)**: Other assets to go along with your repository (images, logos, etc).
 * **[`/cmd`](https://github.com/allaboutapps/go-starter/tree/master/cmd)**: Main applications for this project. 
 * **[`/docs`](https://github.com/allaboutapps/go-starter/tree/master/docs)**: Design and user documents (in addition to your godoc generated documentation).
-* **[`/internal`](https://github.com/allaboutapps/go-starter/tree/master/internal)**: Private application and library code. (**most of your Go code goes here**)
+* **[`/internal`](https://github.com/allaboutapps/go-starter/tree/master/internal)**: Private application and library code (**most of your Go code goes here**).
+* **[`/internal/test`](https://github.com/allaboutapps/go-starter/tree/master/internal/test)**: Private application test utilities.
 * **[`/migrations`](https://github.com/allaboutapps/go-starter/tree/master/migrations)**: Database migrations
 * **[`/scripts`](https://github.com/allaboutapps/go-starter/tree/master/scripts)**: Scripts to perform various build, install, analysis, etc operations.
 * **[`/web`](https://github.com/allaboutapps/go-starter/tree/master/web)**: Web application specific components: static web assets and server side templates.
