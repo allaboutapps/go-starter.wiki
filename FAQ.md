@@ -12,6 +12,12 @@
   - [How does our VSCode setup work?](#how-does-our-vscode-setup-work)
   - [I don't understand the projects' directory layout!](#i-dont-understand-the-projects-directory-layout)
   - [Your `Makefile` is massive, I don't understand.](#your-makefile-is-massive-i-dont-understand)
+  - [What's in your `docker-compose.yml`?](#whats-in-your-docker-composeyml)
+    - [PostgreSQL](#postgresql)
+    - [Swagger-UI](#swagger-ui)
+    - [Mailhog](#mailhog)
+    - [IntegreSQL](#integresql)
+  - [What's about those `./docker-helper.sh` commands?](#whats-about-those-docker-helpersh-commands)
   - [Which `ENV` variables are possible?](#which-env-variables-are-possible)
   - [How can I write Swagger v2 schemas?](#how-can-i-write-swagger-v2-schemas)
   - [How can I specify a field inside a model to have multiple possible types](#how-can-i-specify-a-field-inside-a-model-to-have-multiple-possible-types)
@@ -217,6 +223,48 @@ tools                                    (opt) Install packages as specified in 
 ```
 
 Unless you are debugging this `Makefile`, you won't need any command flagged as `(sub)`, as it's already executed by a more general make target like: `make`, `make all`, `make test`, `make test-by-name`, `make init`, ...
+
+## What's in your `docker-compose.yml`?
+
+> Our [`docker-compose.yml`](https://github.com/allaboutapps/go-starter/blob/master/docker-compose.yml) file is **not** meant to be used for production, it's solely defining our local and CI environments.
+> Instead you should **always** use the final build `app` image layer for production!
+
+Apart from the `development` image layer, we configure additional services, that are helpful while working on a project.
+
+### PostgreSQL
+
+A [PostgreSQL database](https://hub.docker.com/_/postgres) is automatically started and exposed on `localhost:5432`.
+Feel free to connect with your preferred database client from your host maschine for debugging purposes or just issue `psql` within our development container.
+
+### Swagger-UI
+
+A [Swagger-UI](https://hub.docker.com/r/swaggerapi/swagger-ui/) container was automatically started through our `docker-compose.yml` and is exposed on port `8081`. Please visit [http://localhost:8081](http://localhost:8081/) to access it (it does not require a running `app server` and can be used to interactively modify your `api/**.yml` swagger yamls).
+
+### Mailhog
+
+[Mailhog](https://hub.docker.com/r/mailhog/mailhog/) is available to run email sending related tests. Please visit [http://localhost:8025](http://localhost:8025/) to access it.
+
+### IntegreSQL
+
+An [IntegreSQL](https://hub.docker.com/r/allaboutapps/integresql) service is automatically started. It runs in the background to assist your integration test runs with PostgreSQL.
+
+## What's about those `./docker-helper.sh` commands?
+
+Our `docker-helper.sh` script does its best to assist our `docker-compose`-based local dev workflow: 
+
+```bash
+# you may attach to the development container through multiple shells, it's always the same command
+./docker-helper.sh --up
+
+# if you ever need to halt the docker-compose env (without deleting your projects' images & volumes)
+./docker-helper.sh --halt
+
+# if you ever change something in the Dockerfile and require a rebuild of the service image only
+./docker-helper.sh --rebuild
+
+# if you ever need to wipe ALL docker traces (will delete your projects' images & volumes)
+./docker-helper.sh --destroy
+```
 
 ## Which `ENV` variables are possible?
 
