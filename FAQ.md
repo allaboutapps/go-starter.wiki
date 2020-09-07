@@ -17,7 +17,7 @@
     - [Swagger-UI](#swagger-ui)
     - [Mailhog](#mailhog)
     - [IntegreSQL](#integresql)
-  - [What's about those `./docker-helper.sh` commands?](#whats-about-those-docker-helpersh-commands)
+  - [What's `./docker-helper.sh`?](#whats-docker-helpersh)
   - [Which `ENV` variables are possible?](#which-env-variables-are-possible)
   - [How can I write Swagger v2 schemas?](#how-can-i-write-swagger-v2-schemas)
   - [How can I specify a field inside a model to have multiple possible types](#how-can-i-specify-a-field-inside-a-model-to-have-multiple-possible-types)
@@ -248,7 +248,7 @@ A [Swagger-UI](https://hub.docker.com/r/swaggerapi/swagger-ui/) container was au
 
 An [IntegreSQL](https://hub.docker.com/r/allaboutapps/integresql) service is automatically started. It runs in the background to assist your integration test runs with PostgreSQL.
 
-## What's about those `./docker-helper.sh` commands?
+## What's `./docker-helper.sh`?
 
 Our `docker-helper.sh` script does its best to assist our `docker-compose`-based local dev workflow: 
 
