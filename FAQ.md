@@ -238,9 +238,13 @@ Feel free to connect with your preferred database client from your host maschine
 
 ### Swagger-UI
 
+![swaggerui](https://public.allaboutapps.at/go-starter-wiki/swagger_ui.png)
+
 A [Swagger-UI](https://hub.docker.com/r/swaggerapi/swagger-ui/) container was automatically started through our `docker-compose.yml` and is exposed on port `8081`. Please visit [http://localhost:8081](http://localhost:8081/) to access it (it does not require a running `app server` and can be used to interactively modify your `api/**.yml` swagger yamls).
 
 ### Mailhog
+
+![mailhog](https://public.allaboutapps.at/go-starter-wiki/mailhog.png)
 
 [Mailhog](https://hub.docker.com/r/mailhog/mailhog/) is available to run email sending related tests. Please visit [http://localhost:8025](http://localhost:8025/) to access it.
 
