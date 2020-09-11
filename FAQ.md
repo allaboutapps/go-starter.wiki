@@ -36,6 +36,9 @@
   - [Most tests use `WithTestServer`, whats that?](#most-tests-use-withtestserver-whats-that)
   - [Should I use `package pkg` for my `*.test.go` files or `package pkg_test`?](#should-i-use-package-pkg-for-my-testgo-files-or-package-pkg_test)
   - [How do I get the current environment?](#how-do-i-get-the-current-environment)
+  - [What about those Dockerfile `development -> builder -> app` build stages?](#what-about-those-dockerfile-development---builder---app-build-stages)
+  - [Should I use `distroless/base` or `debian:buster-slim` in the Dockerfile `app` stage?](#should-i-use-distrolessbase-or-debianbuster-slim-in-the-dockerfile-app-stage)
+  - [How can I `docker build` and `docker run` the final image?](#how-can-i-docker-build-and-docker-run-the-final-image)
   - [Windows/MacOS: `make test` fails with no error but `go test ./...` works just fine?](#windowsmacos-make-test-fails-with-no-error-but-go-test--works-just-fine)
 
 ## Why does this project exist?
@@ -409,6 +412,53 @@ We do not have a single variable that holds the information about the current en
 
 Based on the values in the config, a different implementation or setting for unit tests (mock), production, etc. can be used. Please refer to the [`/internal/test/test_*.go`](https://github.com/allaboutapps/go-starter/tree/master/internal/test) files to get an idea how we provide the integration test initialization handling (for the "test" environment).
 
+## What about those Dockerfile `development -> builder -> app` build stages?
+
+We heavily utilize [docker multi-stage builds](https://docs.docker.com/develop/develop-images/multistage-build/). Our [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile) defines 3 build stages:
+* `development`: The `development` stage is referenced in our [docker-compose.yml](https://github.com/allaboutapps/go-starter/blob/master/docker-compose.yml#L6) and thus also used by VSCode. We use it to get a full (local) development environment for our codebase. It defines everything needed to build our system and uses the official  [`golang`](https://hub.docker.com/_/golang) docker image as its base.
+* `builder`: This stage directly depends on the `development` stage and executes all build commands required to get the final go binaries. This stage is particulary useful in **CI** environments.
+* `app`: The final docker build stage produces an **production-ready** image that may be deployed e.g. within Kubernetes, swarm, docker-compose or simply through `docker run <img>`. This stage is fully detached from the other stages (a new base image) and should be as minimal as possible. It no longer holds a full golang development environment from any previous build stages, instead the compiled binaries from the `builder` stage are copied in. Your compiled `app` binary acts as the `ENTRYPOINT` for this image.
+
+## Should I use `distroless/base` or `debian:buster-slim` in the Dockerfile `app` stage?
+
+Both [`distroless/base-debian10`](https://github.com/GoogleContainerTools/distroless) and [`debian:buster-slim`](https://hub.docker.com/_/debian) provide a minimal Debian 10 (Buster) docker base image. Distroless base images are even slimmer images without access to `apt-get` and provide no shell by default (though `:debug` optionally provides a Busybox `/sh` executable).
+
+Our general recommendation is the following:
+
+1. Prefer `distroless/base-debian10` unless it's no longer working for you.
+2. Use `distroless/base-debian10:debug` if you really a shell in your final **production** container (e.g. to attach to it and run commands manually there). Note that the provided Busybox shell in distroless is **not** available at `/bin/sh`, only at `/sh`!
+3. If you need **any** of the following, switch to `debian:buster-slim`:
+  * `RUN` commands within the `app` stage in the `Dockerfile`: as mentioned, `/bin/sh` is not available, docker depends on that to execute commands while building an image.
+  * `RUN apt-get ...` to install OS-level dependencies.
+  * `CMD` consisting of *multiple* shell commands. As the is no `/bin/sh` provided, this is not possible.
+
+If you want to get an even higher baseline security, you may even want to switch to `distroless/static-debian10`. We **don't want to do this by default** as it means that:
+* Any go binaries **must be build** via `CGO_ENABLED=0 go build` as libc is no longer supported. If you fail to do this, you will be greeted by `standard_init_linux.go:211: exec user process caused "no such file or directory"` errors when trying to run your image.
+* No `:debug` variant of this image exists.
+* Testing is typically done in the `builder` stage within a CI. There may be missing OS-level dependencies in the `static` distroless image, that will only become visible during runtime.
+
+Further information about the differences between `distroless/static` and `distroless/base` can be found [here](https://github.com/GoogleContainerTools/distroless/blob/master/base/README.md).
+
+## How can I `docker build` and `docker run` the final image?
+
+That's quite simple, inside your working directory do the following:
+
+```bash
+docker build . -t <img-tag>
+
+# Default entrypoint and command is `/app/app server --migrate`.
+docker run <img-tag>
+
+# You may supply custom commands to the `/app/app` binary directly by passing them.
+docker run <img-tag> help
+docker run <img-tag> db migrate
+docker run <img-tag> db seed
+docker run <img-tag> env
+docker run <img-tag> server --migrate
+docker run <img-tag> server
+```
+
+Note that you may want to attach env-vars via `--env-file` or `-e`. See [`docker run`](https://docs.docker.com/engine/reference/commandline/run/).
 
 ## Windows/MacOS: `make test` fails with no error but `go test ./...` works just fine?
 
