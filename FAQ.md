@@ -1,6 +1,7 @@
 # Frequently Asked Questions
 
 - [Frequently Asked Questions](#frequently-asked-questions)
+  - [What are the limitations of your demo environment?](#what-are-the-limitations-of-your-demo-environment)
   - [Why does this project exist?](#why-does-this-project-exist)
   - [Why should I use this?](#why-should-i-use-this)
   - [How does our dev workflow work?](#how-does-our-dev-workflow-work)
@@ -27,6 +28,7 @@
   - [I want to install an additional system level or CLI-only dependency.](#i-want-to-install-an-additional-system-level-or-cli-only-dependency)
   - [I want to add an additional VSCode extension / default setting to the devContainer.](#i-want-to-add-an-additional-vscode-extension--default-setting-to-the-devcontainer)
   - [OAuth2 JSON payloads are `snake_case`, other payloads use `camelCase`?](#oauth2-json-payloads-are-snake_case-other-payloads-use-camelcase)
+  - [How can I authenticate my user though Swagger-UI?](#how-can-i-authenticate-my-user-though-swagger-ui)
   - [`goswagger` generated types/validations use pointers everywhere, shouldn't we avoid that?](#goswagger-generated-typesvalidations-use-pointers-everywhere-shouldnt-we-avoid-that)
   - [My final image fails with `\"CMD\": executable file not found in $PATH"` or file not found?](#my-final-image-fails-with-cmd-executable-file-not-found-in-path-or-file-not-found)
   - [`404` Not found. But I've implemented that handler/route?!](#404-not-found-but-ive-implemented-that-handlerroute)
@@ -40,6 +42,23 @@
   - [Should I use `distroless/base` or `debian:buster-slim` in the Dockerfile `app` stage?](#should-i-use-distrolessbase-or-debianbuster-slim-in-the-dockerfile-app-stage)
   - [How can I `docker build` and `docker run` the final image?](#how-can-i-docker-build-and-docker-run-the-final-image)
   - [Windows/MacOS: `make test` fails with no error but `go test ./...` works just fine?](#windowsmacos-make-test-fails-with-no-error-but-go-test--works-just-fine)
+
+## What are the limitations of your demo environment?
+
+A demo `app` service is deployed at **[https://go-starter.allaboutapps.at](https://go-starter.allaboutapps.at)** for you to play around with. 
+
+There are some limitations:
+* **No frontend** is available deployed, you need use the RESTful JSON API directly, either through our [Swagger-UI](https://go-starter.allaboutapps.at/documentation), `curl` or other API-clients. 
+* You are **not encouraged** to post real or plausible user data to this demo service. We will periodically delete all data!
+* Emails are not actually sent (e.g. from a `POST /api/v1/auth/forgot-password`), instead these emails are **globally** available at [https://go-starter.allaboutapps.at/mailhog/](https://go-starter.allaboutapps.at/mailhog/) for **anyone** to read!
+* We won't grant you access to the `mgmt-secret` to trigger `/-/healthy` checks. These checks actually hit our database and our filesystem mounts. A typical response would be the following:
+```
+Ready.
+Database: Ping succeeded in 243.746µs.
+Database: Next health sequence succeeded in 298.573µs, seq_health=173.
+Mount '/app/assets/mnt': Writeable check succeeded in 20.139µs.
+Healthy.
+```
 
 ## Why does this project exist?
 
@@ -323,6 +342,26 @@ TL;DR: We prefer `camelCase` for all payloads **except** OAuth2, where these pay
 See:
 * [Google JSON Style Guide](https://google.github.io/styleguide/jsoncstyleguide.xml?showone=Property_Name_Format#Property_Name_Format)
 * [Should I use camelCase for OAuth2](https://stackoverflow.com/questions/57831533/should-i-use-camelcase-for-oauth2)
+
+## How can I authenticate my user though Swagger-UI?
+
+1. Certain endpoints require authentication, those will be marked like this.
+![swagger ui require auth](https://public.allaboutapps.at/go-starter-wiki/swag_auth_01.png)
+
+2. You will first need an `access_token` through on of your endpoints (typically from `/api/v1/auth/login` or via `/api/v1/auth/register`).
+![swagger ui access_token](https://public.allaboutapps.at/go-starter-wiki/swag_auth_02.png)
+
+3. Copy the above `access_token` and click the "Authorize" button within Swagger-UI.
+![swagger ui authorize button](https://public.allaboutapps.at/go-starter-wiki/swag_auth_03.png)
+
+4. Paste the `access_token` into the input box in a format like `"Bearer <your_access_token>"`.
+![swagger ui authorize button](https://public.allaboutapps.at/go-starter-wiki/swag_auth_04.png)
+
+5. Hit "Authorize".
+![swagger ui authorize button](https://public.allaboutapps.at/go-starter-wiki/swag_auth_05.png)
+
+6. You should now be able to call all authorized endpoints.
+![swagger ui authorize button](https://public.allaboutapps.at/go-starter-wiki/swag_auth_06.png)
 
 ## `goswagger` generated types/validations use pointers everywhere, shouldn't we avoid that?
 
