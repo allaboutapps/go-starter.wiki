@@ -21,13 +21,13 @@
   - [What's `./docker-helper.sh`?](#whats-docker-helpersh)
   - [Which `ENV` variables are possible?](#which-env-variables-are-possible)
   - [How can I write Swagger v2 schemas?](#how-can-i-write-swagger-v2-schemas)
-  - [How can I specify a field inside a model to have multiple possible types](#how-can-i-specify-a-field-inside-a-model-to-have-multiple-possible-types)
+  - [How I define a field with multiple types inside a Swagger v2 model?](#how-i-define-a-field-with-multiple-types-inside-a-swagger-v2-model)
   - [How can I see request or response headers, payloads and query parameters for my debugging purposes?](#how-can-i-see-request-or-response-headers-payloads-and-query-parameters-for-my-debugging-purposes)
   - [How do I install additional go modules?](#how-do-i-install-additional-go-modules)
   - [I want to install an additional go module, that I use as CLI and lib.](#i-want-to-install-an-additional-go-module-that-i-use-as-cli-and-lib)
   - [I want to install an additional system level or CLI-only dependency.](#i-want-to-install-an-additional-system-level-or-cli-only-dependency)
   - [I want to add an additional VSCode extension / default setting to the devContainer.](#i-want-to-add-an-additional-vscode-extension--default-setting-to-the-devcontainer)
-  - [OAuth2 JSON payloads are `snake_case`, other payloads use `camelCase`?](#oauth2-json-payloads-are-snake_case-other-payloads-use-camelcase)
+  - [Most RESTful JSON payloads use `camelCase` identifiers, but OAuth2 is `snake_case`?](#most-restful-json-payloads-use-camelcase-identifiers-but-oauth2-is-snake_case)
   - [How can I authenticate my user though Swagger-UI?](#how-can-i-authenticate-my-user-though-swagger-ui)
   - [`goswagger` generated types/validations use pointers everywhere, shouldn't we avoid that?](#goswagger-generated-typesvalidations-use-pointers-everywhere-shouldnt-we-avoid-that)
   - [My final image fails with `\"CMD\": executable file not found in $PATH"` or file not found?](#my-final-image-fails-with-cmd-executable-file-not-found-in-path-or-file-not-found)
@@ -302,9 +302,11 @@ Note that this configuration through `ENV_VARS` is *intentionally* our *sole mec
 
 Anything in the [official spec](https://swagger.io/specification/v2/) is supported. Specifically have a look at the YAML examples in [Basic Structure](https://swagger.io/docs/specification/2-0/basic-structure/) and [Paths and Operations](https://swagger.io/docs/specification/2-0/paths-and-operations/). Just ensure you are still using v2 syntax ([go-swagger](https://github.com/go-swagger/go-swagger) does not support Swagger/OpenAPI v3). 
 
-## How can I specify a field inside a model to have multiple possible types
+## How I define a field with multiple types inside a Swagger v2 model?
 
-Since this project currently uses OpenAPI 2.0 it lacks the [oneOf, anyOf, allOf and not keywords](https://swagger.io/docs/specification/data-models/oneof-anyof-allof-not/). As a workaround you can use [additionalProperties](https://swagger.io/docs/specification/data-models/dictionaries/) and specify `{}` for it. This makes the type an interface{} in Go, effectively allowing any type.
+Since this project currently uses OpenAPI/Swagger 2.0 it lacks the [`oneOf`, `anyOf`, `allOf` and `not` keywords](https://swagger.io/docs/specification/data-models/oneof-anyof-allof-not/).
+
+As a workaround you can use [additionalProperties](https://swagger.io/docs/specification/data-models/dictionaries/) and specify `{}` for it. This makes final struct type an `interface{}` in Go, effectively allowing any type.
 
 ## How can I see request or response headers, payloads and query parameters for my debugging purposes?
 
@@ -335,9 +337,27 @@ Refer to the [`/.devcontainer/devcontainer.json`](https://github.com/allaboutapp
 
 Usally you should not change the [`/.vscode/extensions`](https://github.com/allaboutapps/go-starter/blob/master/.vscode/extensions.json) file, as these are only extension recommendations for your **hosts'** VSCode installation.
 
-## OAuth2 JSON payloads are `snake_case`, other payloads use `camelCase`?
+## Most RESTful JSON payloads use `camelCase` identifiers, but OAuth2 is `snake_case`?
 
-TL;DR: We prefer `camelCase` for all payloads **except** OAuth2, where these payloads are standardized. 
+TL;DR: We prefer **`camelCase`** with **a lowercase first letter** for all payloads.
+
+Via [Google JSON Style Guide](https://google.github.io/styleguide/jsoncstyleguide.xml?showone=Property_Name_Format#Property_Name_Format):
+> Choose meaningful property names.
+> Property names must conform to the following guidelines:
+> * Property names should be meaningful names with defined semantics.
+> * Property names must be camel-cased, ascii strings.
+> * The first character must be a letter, an underscore (_) or a dollar sign ($).
+> * Subsequent characters can be a letter, a digit, an underscore, or a dollar sign.
+> * Reserved JavaScript keywords should be avoided (A list of reserved JavaScript keywords can be found below).
+> * These guidelines mirror the guidelines for naming JavaScript identifiers. This allows JavaScript clients to access properties using dot notation. (for example, result.thisIsAnInstanceVariable). Here's an example of an object with one property:
+> ```json
+> {
+>   "thisPropertyIsAnIdentifier": "identifier value"
+> }
+> ```
+
+One exception from this rule is if you need to confirm to a 3rd-party specification e.g. OAuth2 identifiers / payloads are standardized and must be `snake_case`.
+
 
 See:
 * [Google JSON Style Guide](https://google.github.io/styleguide/jsoncstyleguide.xml?showone=Property_Name_Format#Property_Name_Format)
