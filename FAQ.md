@@ -115,7 +115,7 @@ We call this our **Swagger-first & SQL-first** philosophy.
 
 ### 4. Implement handlers / TDD
 
-You then continue to implement the business logic (the `x` in `generated database ORM <-> x <-> generated RESTful JSON API types and validations`) in Go by glueing those generated files together. Typically you will implement and test API RESTful JSON handlers (see [`/internal/api/handlers`](https://github.com/allaboutapps/go-starter/tree/master/internal/api/handlers)) that confirm to the API spec and are properly tested. 
+You then continue to implement the business logic (the `x` in `generated database ORM <-> x <-> generated RESTful JSON API types and validations`) in Go by glueing those generated files together. Typically you will implement and test API RESTful JSON handlers (see [`/internal/api/handlers`](https://github.com/allaboutapps/go-starter/tree/master/internal/api/handlers)) that comply to the API spec and are properly tested. 
 
 In general we favor integration tests (see any test file utilizing the `WithTestServer` helper) over unit tests. Execute them by running **`make test`** or if you are lazy, just issue **`make all`** to reinitialize, install deps, generate, build, lint, test the whole service.
 
@@ -351,18 +351,25 @@ Via [Google JSON Style Guide](https://google.github.io/styleguide/jsoncstyleguid
 > Property names must conform to the following guidelines:
 > * Property names should be meaningful names with defined semantics.
 > * Property names must be camel-cased, ascii strings.
-> * The first character must be a letter, an underscore (_) or a dollar sign ($).
+> * The first character must be a letter, an underscore (`_`) or a dollar sign (`$`).
 > * Subsequent characters can be a letter, a digit, an underscore, or a dollar sign.
 > * Reserved JavaScript keywords should be avoided (A list of reserved JavaScript keywords can be found below).
-> * These guidelines mirror the guidelines for naming JavaScript identifiers. This allows JavaScript clients to access properties using dot notation. (for example, result.thisIsAnInstanceVariable). Here's an example of an object with one property:
+> * These guidelines mirror the guidelines for naming JavaScript identifiers. This allows JavaScript clients to access properties using dot notation. (for example, `result.thisIsAnInstanceVariable`). Here's an example of an object with one property:
 > ```json
 > {
 >   "thisPropertyIsAnIdentifier": "identifier value"
 > }
 > ```
+> ###### Key Names in JSON Maps  
+> JSON maps can use any Unicode character in key names.  
+> ###### Reserved Property Names  
+> Certain property names are reserved for consistent use across services.
+> ###### Singular vs Plural Property Names  
+> Array types should have plural property names. All other property names should be singular.
+> ###### Naming Conflicts  
+> Avoid naming conflicts by choosing a new property name or versioning the API.
 
-One exception from this rule is if you need to confirm to a 3rd-party specification e.g. OAuth2 identifiers / payloads are standardized and must be `snake_case`.
-
+One exception from this rule is if you need to comply to a 3rd-party specification **e.g. OAuth2** identifiers / payloads are standardized and must be `snake_case`.
 
 See:
 * [Google JSON Style Guide](https://google.github.io/styleguide/jsoncstyleguide.xml?showone=Property_Name_Format#Property_Name_Format)
