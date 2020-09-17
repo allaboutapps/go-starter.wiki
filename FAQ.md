@@ -249,7 +249,7 @@ tidy                                     (opt) Tidy our go.sum file.
 tools                                    (opt) Install packages as specified in tools.go.
 ```
 
-Unless you are debugging this `Makefile`, you won't need any command flagged as `(sub)`, as it's already executed by a more general make target like: `make`, `make all`, `make test`, `make test-by-name`, `make init`, ...
+Unless you are debugging this `Makefile`, you won't need any command flagged as `(opt)`, as it's already executed by a more general make target like: `make`, `make all`, `make test`, `make test-by-name`, `make init`, ...
 
 ## What's in your `docker-compose.yml`?
 
