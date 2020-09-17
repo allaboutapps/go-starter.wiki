@@ -192,7 +192,7 @@ If you are unsure why a certain folder exists, refer to the `README.md`s in each
 
 ## Your `Makefile` is massive, I don't understand.
 
-Please run `make help` to get an overview of all available make targets. This should print something like the following (as of 2020-08-13).
+Please run `make help` to get an overview of all available make targets. This should print something like the following (as of 2020-09-17).
 
 ```bash
 make help
@@ -202,9 +202,14 @@ note: targets flagged with '(opt)' are *internal* and executed as part of anothe
 all                                      Runs (pretty much) all targets: make clean, init, build, info and test.
 build                                    Default make target: make build-pre, go-format, go-build and lint.
 build-pre                                (opt) Runs prebuild related targets (sql, swagger, go-generate).
+check-embedded-modules-go-not            (opt) Checks embedded modules in compiled bin/app against go.not, throws on occurance.
 check-gen-dirs                           (opt) Ensures internal/models|types only hold generated files.
 check-handlers                           (opt) Checks if implemented handlers match their spec (path).
 clean                                    (opt) Cleans tmp and api/tmp folder.
+get-embedded-modules-count               (opt) Prints count of embedded modules in the compiled bin/app.
+get-embedded-modules                     (opt) Prints embedded modules in the compiled bin/app.
+get-go-outdated-modules                  (opt) Prints outdated (direct) go modules (from go.mod).
+get-licenses                             (opt) Prints licenses of embedded modules in the compiled bin/app.
 get-module-name                          (opt) Prints current go module-name (pipeable).
 go-build                                 (opt) Runs go build.
 go-format                                (opt) Runs go format.
@@ -216,9 +221,9 @@ go-test-print-coverage                   (opt) Print overall test coverage (must
 go-test-print-slowest                    (opt) Print slowest running tests (must be done after running tests).
 help                                     Show this help.
 info-module-name                         (opt) Prints current go module-name.
-info                                     Prints database spec, implemented vs. speced handlers, go module-name and current go version.
+info                                     Prints database spec, prints handlers, go module-name and current go version.
 init                                     Runs make modules, tools and tidy.
-lint                                     (opt) Lints and checks handler paths match swagger spec.
+lint                                     (opt) Runs golangci-lint and make check-*.
 modules                                  (opt) Cache packages as specified in go.mod.
 set-module-name                          Wizard to set a new go module-name.
 sql-boiler                               (opt) Runs sql-boiler introspects the spec db to generate internal/models/*.go.
