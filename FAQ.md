@@ -1,72 +1,55 @@
 # Frequently Asked Questions
 
 - [Frequently Asked Questions](#frequently-asked-questions)
-  - [What are the limitations of your demo environment?](#what-are-the-limitations-of-your-demo-environment)
-  - [Why does this project exist?](#why-does-this-project-exist)
+- [General](#general)
   - [Why should I use this?](#why-should-i-use-this)
+  - [Why does this project exist?](#why-does-this-project-exist)
+  - [What does go-starter depend upon?](#what-does-go-starter-depend-upon)
+  - [How does our VSCode setup work?](#how-does-our-vscode-setup-work)
   - [How does our dev workflow work?](#how-does-our-dev-workflow-work)
     - [1. API specification (_Swagger-first_)](#1-api-specification-swagger-first)
     - [2. ERM specification and migrations (_SQL-first_)](#2-erm-specification-and-migrations-sql-first)
     - [3. Types and models](#3-types-and-models)
     - [4. Implement handlers / TDD](#4-implement-handlers--tdd)
-  - [What does go-starter depend upon?](#what-does-go-starter-depend-upon)
-  - [How does our VSCode setup work?](#how-does-our-vscode-setup-work)
-  - [I don't understand the projects' directory layout!](#i-dont-understand-the-projects-directory-layout)
-  - [Your `Makefile` is massive, I don't understand.](#your-makefile-is-massive-i-dont-understand)
+- [Code](#code)
   - [What's in your `docker-compose.yml`?](#whats-in-your-docker-composeyml)
     - [PostgreSQL](#postgresql)
     - [Swagger-UI](#swagger-ui)
     - [Mailhog](#mailhog)
     - [IntegreSQL](#integresql)
+  - [I don't understand the projects' directory layout!](#i-dont-understand-the-projects-directory-layout)
+  - [Your `Makefile` is massive, I don't understand.](#your-makefile-is-massive-i-dont-understand)
   - [What's `./docker-helper.sh`?](#whats-docker-helpersh)
   - [Which `ENV` variables are possible?](#which-env-variables-are-possible)
-  - [How can I write Swagger v2 schemas?](#how-can-i-write-swagger-v2-schemas)
-  - [How I define a field with multiple types inside a Swagger v2 model?](#how-i-define-a-field-with-multiple-types-inside-a-swagger-v2-model)
-  - [How can I see request or response headers, payloads and query parameters for my debugging purposes?](#how-can-i-see-request-or-response-headers-payloads-and-query-parameters-for-my-debugging-purposes)
   - [How do I install additional go modules?](#how-do-i-install-additional-go-modules)
   - [I want to install an additional go module, that I use as CLI and lib.](#i-want-to-install-an-additional-go-module-that-i-use-as-cli-and-lib)
   - [I want to install an additional system level or CLI-only dependency.](#i-want-to-install-an-additional-system-level-or-cli-only-dependency)
   - [I want to add an additional VSCode extension / default setting to the devContainer.](#i-want-to-add-an-additional-vscode-extension--default-setting-to-the-devcontainer)
-  - [Most RESTful JSON payloads use `camelCase` identifiers, but OAuth2 is `snake_case`?](#most-restful-json-payloads-use-camelcase-identifiers-but-oauth2-is-snake_case)
+- [Swagger](#swagger)
   - [How can I authenticate my user though Swagger-UI?](#how-can-i-authenticate-my-user-though-swagger-ui)
+  - [How can I write Swagger v2 schemas?](#how-can-i-write-swagger-v2-schemas)
+  - [Most RESTful JSON payloads use `camelCase` identifiers, but OAuth2 is `snake_case`?](#most-restful-json-payloads-use-camelcase-identifiers-but-oauth2-is-snake_case)
+  - [How I define a field with multiple types inside a Swagger v2 model?](#how-i-define-a-field-with-multiple-types-inside-a-swagger-v2-model)
   - [`goswagger` generated types/validations use pointers everywhere, shouldn't we avoid that?](#goswagger-generated-typesvalidations-use-pointers-everywhere-shouldnt-we-avoid-that)
-  - [My final image fails with `\"CMD\": executable file not found in $PATH"` or file not found?](#my-final-image-fails-with-cmd-executable-file-not-found-in-path-or-file-not-found)
-  - [`404` Not found. But I've implemented that handler/route?!](#404-not-found-but-ive-implemented-that-handlerroute)
+- [PostgreSQL](#postgresql-1)
+  - [WTF is IntegreSQL, have you forked PostgreSQL?](#wtf-is-integresql-have-you-forked-postgresql)
   - [Why can't I use a PostgreSQL `boolean DEFAULT true`?](#why-cant-i-use-a-postgresql-boolean-default-true)
   - [Why do I need to add a foreign key index?](#why-do-i-need-to-add-a-foreign-key-index)
-  - [WTF is IntegreSQL, have you forked PostgreSQL?](#wtf-is-integresql-have-you-forked-postgresql)
+- [Testing](#testing)
   - [Most tests use `WithTestServer`, whats that?](#most-tests-use-withtestserver-whats-that)
   - [Should I use `package pkg` for my `*.test.go` files or `package pkg_test`?](#should-i-use-package-pkg-for-my-testgo-files-or-package-pkg_test)
   - [How do I get the current environment?](#how-do-i-get-the-current-environment)
+  - [How can I see request or response headers, payloads and query parameters for my debugging purposes?](#how-can-i-see-request-or-response-headers-payloads-and-query-parameters-for-my-debugging-purposes)
+  - [`404` Not found. But I've implemented that handler/route?!](#404-not-found-but-ive-implemented-that-handlerroute)
+  - [Windows/MacOS: `make test` fails with no error but `go test ./...` works just fine?](#windowsmacos-make-test-fails-with-no-error-but-go-test--works-just-fine)
+- [Deployment](#deployment)
+  - [What are the limitations of your demo environment?](#what-are-the-limitations-of-your-demo-environment)
+  - [How can I `docker build` and `docker run` the final image?](#how-can-i-docker-build-and-docker-run-the-final-image)
   - [What about those Dockerfile `development -> builder -> app` build stages?](#what-about-those-dockerfile-development---builder---app-build-stages)
   - [Should I use `distroless/base` or `debian:buster-slim` in the Dockerfile `app` stage?](#should-i-use-distrolessbase-or-debianbuster-slim-in-the-dockerfile-app-stage)
-  - [How can I `docker build` and `docker run` the final image?](#how-can-i-docker-build-and-docker-run-the-final-image)
-  - [Windows/MacOS: `make test` fails with no error but `go test ./...` works just fine?](#windowsmacos-make-test-fails-with-no-error-but-go-test--works-just-fine)
+  - [My final image fails with `\"CMD\": executable file not found in $PATH"` or file not found?](#my-final-image-fails-with-cmd-executable-file-not-found-in-path-or-file-not-found)
 
-## What are the limitations of your demo environment?
-
-A demo `app` service is deployed at **[https://go-starter.allaboutapps.at](https://go-starter.allaboutapps.at)** for you to play around with. 
-
-There are some limitations:
-* **No frontend** is available deployed, you need use the RESTful JSON API directly, either through our [Swagger-UI](https://go-starter.allaboutapps.at/documentation), `curl` or other API-clients. 
-* You are **not encouraged** to post real or plausible user data to this demo service. We will periodically delete all data!
-* Emails are not actually sent (e.g. from a `POST /api/v1/auth/forgot-password`), instead these emails are **globally** available at [https://go-starter.allaboutapps.at/mailhog/](https://go-starter.allaboutapps.at/mailhog/) for **anyone** to read!
-* We won't grant you access to the `mgmt-secret` to trigger `/-/healthy` checks. These checks actually hit our database and our filesystem mounts. A typical response would be the following:
-```
-Ready.
-Database: Ping succeeded in 243.746µs.
-Database: Next health sequence succeeded in 298.573µs, seq_health=173.
-Mount '/app/assets/mnt': Writeable check succeeded in 20.139µs.
-Healthy.
-```
-
-## Why does this project exist?
-
-Projects at allaboutapps typically start on a greenfield, meaning we use this project as a template for our new projects and potentially also remove/adapt certain base functionalities of it.
-
-If we encounter new useful things while working on these projects and identify them as an often encountered requirement, we back-port this functionality into this [go-starter](https://github.com/allaboutapps/go-starter) project.
-
-Of course, we cannot provide an official guarantee that we will *maintain* this OSS project forever (*best effort* as part of customer project maintenances), **but** we have a strong dedicated team working with this stack in-house day-by-day as part of customer projects (and coming up with ideas to improve it) and it's our very interest to be as transparent and free as possible (as in [MIT License](https://github.com/allaboutapps/go-starter/blob/master/LICENSE)), so you can customize a fork of this project to your liking.  
+# General
 
 ## Why should I use this?
 
@@ -89,37 +72,13 @@ When it comes to web application frameworks, Go is still pretty fragmented. No f
 
 We think these goals turned out pretty well. Please just give this template a try and see if it fits for your usecase.
 
-## How does our dev workflow work?
+## Why does this project exist?
 
-After forking this project, starting docker-compose (`./docker-helper --up`) and setting the module-name (`make init-module-name`), you are ready to start.
+Projects at allaboutapps typically start on a greenfield, meaning we use this project as a template for our new projects and potentially also remove/adapt certain base functionalities of it.
 
-We typically had an initial specification phase prior to starting a new project. Meaning, we have a rough understanding about the general requirements, user stories and required database structure (ERM).
+If we encounter new useful things while working on these projects and identify them as an often encountered requirement, we back-port this functionality into this [go-starter](https://github.com/allaboutapps/go-starter) project.
 
-### 1. API specification (_Swagger-first_)
-
-We then set out to design the initial RESTful JSON API by writing plain Swagger v2 YAML files. See [`/api`](https://github.com/allaboutapps/go-starter/tree/master/api). As we run within a VSCode devContainer, the [*OpenAPI (Swagger) Editor*](https://marketplace.visualstudio.com/items?itemName=42Crunch.vscode-openapi) extension assists us to define the request/response models/payloads (see [`/api/definitions`](https://github.com/allaboutapps/go-starter/tree/master/api/definitions)) and the actual endpoints (see [`/api/paths`](https://github.com/allaboutapps/go-starter/tree/master/api/paths)). We use the SwaggerUI available at [http://localhost:8081](http://localhost:8081) to get an better overview of what we have already defined (quickly rebuild via **`make swagger`** to see the changes).
-
-### 2. ERM specification and migrations (_SQL-first_)
-
-There exist various tools to help you design an ERM ([entity-relationship model](https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model)), we typically just use [Lucidchart](https://app.lucidchart.com/). Please refer to the [PostgreSQL Wiki](https://wiki.postgresql.org/wiki/Design_Tools) for other tools.
-
-Anyhow in the end we require you to specify all database related operations regarding the structure in plain SQL migrations. See [`/migrations`](https://github.com/allaboutapps/go-starter/tree/master/migrations). You may run **`make sql-generate`** anytime to format all `*.sql` files, check for sql syntax errors and apply all migrations from the beginning (a separate `spec` database that only holds the current modelled schema is used for this purpose).
-
-### 3. Types and models
-
-With your API-spec as Swagger v2 YAML files under `/api` and your PostgreSQL database as SQL files under `/migrations`, you now need to run **`make`**. This triggers various sub-targets including go compilation and linting, but most importantly for us it:
-* runs [`goswagger`](https://goswagger.io/) via `make swagger` to mix all definitions and paths to a single schema, flattens it into a hostable `/api/swagger.yml`, and finally validates and generates Go `structs` and `validation` methods into [`/internal/types`](https://github.com/allaboutapps/go-starter/tree/master/internal/types).
-* runs SQL validation, formatting and introspection via `make sql-generate` to finally generate a tailor-made ORM powered by [SQLBoiler](https://github.com/volatiletech/sqlboiler) available at [`/internal/models`](https://github.com/allaboutapps/go-starter/tree/master/internal/models).
-
-We call this our **Swagger-first & SQL-first** philosophy.
-
-### 4. Implement handlers / TDD
-
-You then continue to implement the business logic (the `x` in `generated database ORM <-> x <-> generated RESTful JSON API types and validations`) in Go by glueing those generated files together. Typically you will implement and test API RESTful JSON handlers (see [`/internal/api/handlers`](https://github.com/allaboutapps/go-starter/tree/master/internal/api/handlers)) that comply to the API spec and are properly tested. 
-
-In general we favor integration tests (see any test file utilizing the `WithTestServer` helper) over unit tests. Execute them by running **`make test`** or if you are lazy, just issue **`make all`** to reinitialize, install deps, generate, build, lint, test the whole service.
-
-Note that the [`/internal/api/handlers/handlers.go`](https://github.com/allaboutapps/go-starter/blob/master/internal/api/handlers/handlers.go) file to attach those actual implemented routes to our server is autogenerated and part of a `make`.
+Of course, we cannot provide an official guarantee that we will *maintain* this OSS project forever (*best effort* as part of customer project maintenances), **but** we have a strong dedicated team working with this stack in-house day-by-day as part of customer projects (and coming up with ideas to improve it) and it's our very interest to be as transparent and free as possible (as in [MIT License](https://github.com/allaboutapps/go-starter/blob/master/LICENSE)), so you can customize a fork of this project to your liking.  
 
 ## What does go-starter depend upon?
 
@@ -174,6 +133,68 @@ To check if everything works, you may run a specific test directly in VSCode or 
 If you open a terminal inside VSCode, you are automatically attached to the docker container.
 
 ![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/vscode-devcontainers_05.png)
+
+## How does our dev workflow work?
+
+After forking this project, starting docker-compose (`./docker-helper --up`) and setting the module-name (`make init-module-name`), you are ready to start.
+
+We typically had an initial specification phase prior to starting a new project. Meaning, we have a rough understanding about the general requirements, user stories and required database structure (ERM).
+
+### 1. API specification (_Swagger-first_)
+
+We then set out to design the initial RESTful JSON API by writing plain Swagger v2 YAML files. See [`/api`](https://github.com/allaboutapps/go-starter/tree/master/api). As we run within a VSCode devContainer, the [*OpenAPI (Swagger) Editor*](https://marketplace.visualstudio.com/items?itemName=42Crunch.vscode-openapi) extension assists us to define the request/response models/payloads (see [`/api/definitions`](https://github.com/allaboutapps/go-starter/tree/master/api/definitions)) and the actual endpoints (see [`/api/paths`](https://github.com/allaboutapps/go-starter/tree/master/api/paths)). We use the SwaggerUI available at [http://localhost:8081](http://localhost:8081) to get an better overview of what we have already defined (quickly rebuild via **`make swagger`** to see the changes).
+
+### 2. ERM specification and migrations (_SQL-first_)
+
+There exist various tools to help you design an ERM ([entity-relationship model](https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model)), we typically just use [Lucidchart](https://app.lucidchart.com/). Please refer to the [PostgreSQL Wiki](https://wiki.postgresql.org/wiki/Design_Tools) for other tools.
+
+Anyhow in the end we require you to specify all database related operations regarding the structure in plain SQL migrations. See [`/migrations`](https://github.com/allaboutapps/go-starter/tree/master/migrations). You may run **`make sql-generate`** anytime to format all `*.sql` files, check for sql syntax errors and apply all migrations from the beginning (a separate `spec` database that only holds the current modelled schema is used for this purpose).
+
+### 3. Types and models
+
+With your API-spec as Swagger v2 YAML files under `/api` and your PostgreSQL database as SQL files under `/migrations`, you now need to run **`make`**. This triggers various sub-targets including go compilation and linting, but most importantly for us it:
+* runs [`goswagger`](https://goswagger.io/) via `make swagger` to mix all definitions and paths to a single schema, flattens it into a hostable `/api/swagger.yml`, and finally validates and generates Go `structs` and `validation` methods into [`/internal/types`](https://github.com/allaboutapps/go-starter/tree/master/internal/types).
+* runs SQL validation, formatting and introspection via `make sql-generate` to finally generate a tailor-made ORM powered by [SQLBoiler](https://github.com/volatiletech/sqlboiler) available at [`/internal/models`](https://github.com/allaboutapps/go-starter/tree/master/internal/models).
+
+We call this our **Swagger-first & SQL-first** philosophy.
+
+### 4. Implement handlers / TDD
+
+You then continue to implement the business logic (the `x` in `generated database ORM <-> x <-> generated RESTful JSON API types and validations`) in Go by glueing those generated files together. Typically you will implement and test API RESTful JSON handlers (see [`/internal/api/handlers`](https://github.com/allaboutapps/go-starter/tree/master/internal/api/handlers)) that comply to the API spec and are properly tested. 
+
+In general we favor integration tests (see any test file utilizing the `WithTestServer` helper) over unit tests. Execute them by running **`make test`** or if you are lazy, just issue **`make all`** to reinitialize, install deps, generate, build, lint, test the whole service.
+
+Note that the [`/internal/api/handlers/handlers.go`](https://github.com/allaboutapps/go-starter/blob/master/internal/api/handlers/handlers.go) file to attach those actual implemented routes to our server is autogenerated and part of a `make`.
+
+# Code
+
+## What's in your `docker-compose.yml`?
+
+> Our [`docker-compose.yml`](https://github.com/allaboutapps/go-starter/blob/master/docker-compose.yml) file is **not** meant to be used for production, it's solely defining our local and CI environments.
+> Instead you should **always** use the final build `app` image layer for production!
+
+Apart from the `development` image layer, we configure additional services, that are helpful while working on a project.
+
+### PostgreSQL
+
+A [PostgreSQL database](https://hub.docker.com/_/postgres) is automatically started and exposed on `localhost:5432`.
+Feel free to connect with your preferred database client from your host maschine for debugging purposes or just issue `psql` within our development container.
+
+### Swagger-UI
+
+![swaggerui](https://public.allaboutapps.at/go-starter-wiki/swagger_ui.png)
+
+A [Swagger-UI](https://hub.docker.com/r/swaggerapi/swagger-ui/) container was automatically started through our `docker-compose.yml` and is exposed on port `8081`. Please visit [http://localhost:8081](http://localhost:8081/) to access it (it does not require a running `app server` and can be used to interactively modify your `api/**.yml` swagger yamls).
+
+### Mailhog
+
+![mailhog](https://public.allaboutapps.at/go-starter-wiki/mailhog.png)
+
+[Mailhog](https://hub.docker.com/r/mailhog/mailhog/) is available to run email sending related tests. Please visit [http://localhost:8025](http://localhost:8025/) to access it.
+
+### IntegreSQL
+
+An [IntegreSQL](https://hub.docker.com/r/allaboutapps/integresql) service is automatically started. It runs in the background to assist your integration test runs with PostgreSQL.
 
 ## I don't understand the projects' directory layout!
 
@@ -251,34 +272,6 @@ tools                                    (opt) Install packages as specified in 
 
 Unless you are debugging this `Makefile`, you won't need any command flagged as `(opt)`, as it's already executed by a more general make target like: `make`, `make all`, `make test`, `make test-by-name`, `make init`, ...
 
-## What's in your `docker-compose.yml`?
-
-> Our [`docker-compose.yml`](https://github.com/allaboutapps/go-starter/blob/master/docker-compose.yml) file is **not** meant to be used for production, it's solely defining our local and CI environments.
-> Instead you should **always** use the final build `app` image layer for production!
-
-Apart from the `development` image layer, we configure additional services, that are helpful while working on a project.
-
-### PostgreSQL
-
-A [PostgreSQL database](https://hub.docker.com/_/postgres) is automatically started and exposed on `localhost:5432`.
-Feel free to connect with your preferred database client from your host maschine for debugging purposes or just issue `psql` within our development container.
-
-### Swagger-UI
-
-![swaggerui](https://public.allaboutapps.at/go-starter-wiki/swagger_ui.png)
-
-A [Swagger-UI](https://hub.docker.com/r/swaggerapi/swagger-ui/) container was automatically started through our `docker-compose.yml` and is exposed on port `8081`. Please visit [http://localhost:8081](http://localhost:8081/) to access it (it does not require a running `app server` and can be used to interactively modify your `api/**.yml` swagger yamls).
-
-### Mailhog
-
-![mailhog](https://public.allaboutapps.at/go-starter-wiki/mailhog.png)
-
-[Mailhog](https://hub.docker.com/r/mailhog/mailhog/) is available to run email sending related tests. Please visit [http://localhost:8025](http://localhost:8025/) to access it.
-
-### IntegreSQL
-
-An [IntegreSQL](https://hub.docker.com/r/allaboutapps/integresql) service is automatically started. It runs in the background to assist your integration test runs with PostgreSQL.
-
 ## What's `./docker-helper.sh`?
 
 Our `docker-helper.sh` script does its best to assist our `docker-compose`-based local dev workflow: 
@@ -303,30 +296,13 @@ Have a look at [`DefaultServiceConfigFromEnv()`](https://github.com/allaboutapps
 
 Note that this configuration through `ENV_VARS` is *intentionally* our *sole mechanism* to configure applications. We don't intend to add additional means (e.g. [viper](https://github.com/spf13/viper)), we want this to be as simple as possible.
 
-## How can I write Swagger v2 schemas?
-
-Anything in the [official spec](https://swagger.io/specification/v2/) is supported. Specifically have a look at the YAML examples in [Basic Structure](https://swagger.io/docs/specification/2-0/basic-structure/) and [Paths and Operations](https://swagger.io/docs/specification/2-0/paths-and-operations/). Just ensure you are still using v2 syntax ([go-swagger](https://github.com/go-swagger/go-swagger) does not support Swagger/OpenAPI v3). 
-
-## How I define a field with multiple types inside a Swagger v2 model?
-
-Since this project currently uses OpenAPI/Swagger 2.0 it lacks the [`oneOf`, `anyOf`, `allOf` and `not` keywords](https://swagger.io/docs/specification/data-models/oneof-anyof-allof-not/).
-
-As a workaround you can use [additionalProperties](https://swagger.io/docs/specification/data-models/dictionaries/) and specify `{}` for it. This makes final struct type an `interface{}` in Go, effectively allowing any type.
-
-## How can I see request or response headers, payloads and query parameters for my debugging purposes?
-
-See [here](https://github.com/allaboutapps/go-starter/blob/master/internal/config/server_config.go#L122), all the following related environment variables default to the boolean `false`: `SERVER_LOGGER_LOG_REQUEST_BODY`, `SERVER_LOGGER_LOG_REQUEST_HEADER`, `SERVER_LOGGER_LOG_REQUEST_QUERY`, `SERVER_LOGGER_LOG_RESPONSE_BODY`, `SERVER_LOGGER_LOG_RESPONSE_HEADER`.
-
-Testing: Run your tests with the verbose flag `-v` on (e.g. `SERVER_LOGGER_LOG_RESPONSE_BODY=true go test ./... -v -race -count=1`). Note that the `-v` flag is always activated when running in VSCode, thus, it's pretty common for us to first interactively set the env in your container and then trigger the respective test from VSCode to finally directly inspect the log output in VSCode's console.
-
-Running: `SERVER_LOGGER_LOG_RESPONSE_BODY=true app server`.
-
 ## How do I install additional go modules?
 
 See [Package Management With Go Modules: The Pragmatic Guide](https://medium.com/@adiach3nko/package-management-with-go-modules-the-pragmatic-guide-c831b4eaaf31).
 
 Typically you don't need to explicitly install any go module by `go get`, just *use the module by importing* it in a *.go file.
 Be aware that any installed go modules that are *not used* within your project will be automatically wiped by `go mod tidy`, which is executed as part of our make pipelines (as part of `make init`, `make all` and `make tools`).
+
 
 ## I want to install an additional go module, that I use as CLI and lib.
 
@@ -336,11 +312,38 @@ As unused modules are automatically removed from the `go.mod` by `go mod tidy` y
 
 Look for `apt-get` installs in our [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile#L35) (especially any installs between `-- START MANDADORY --` and `-- END MANDADORY --`. Other CLI-only that are only required for development (mostly tooling related) are installed by `wget/curl` also in this [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile#L72) (e.g. [`pgFormatter`](https://github.com/darold/pgFormatter/releases), [`gotestsum`](https://github.com/gotestyourself/gotestsum/releases), [`golangci-lint`](https://github.com/golangci/golangci-lint/releases), [`goswagger`](https://github.com/go-swagger/go-swagger/releases)).
 
+
 ## I want to add an additional VSCode extension / default setting to the devContainer.
 
 Refer to the [`/.devcontainer/devcontainer.json`](https://github.com/allaboutapps/go-starter/blob/master/.devcontainer/devcontainer.json#L72) configuration. After changing this file, you need to rebuild the image you run on (and reattach to the docker container). Either do this by executing `./docker-helper.sh --rebuild` or by using VSCodes containers features.
 
 Usally you should not change the [`/.vscode/extensions`](https://github.com/allaboutapps/go-starter/blob/master/.vscode/extensions.json) file, as these are only extension recommendations for your **hosts'** VSCode installation.
+
+# Swagger
+
+## How can I authenticate my user though Swagger-UI?
+
+1. Certain endpoints require authentication, those will be marked like this.
+![swagger ui require auth](https://public.allaboutapps.at/go-starter-wiki/swag_auth_01.png)
+
+2. You will first need an `access_token` through on of your endpoints (typically from `/api/v1/auth/login` or via `/api/v1/auth/register`).
+![swagger ui access_token](https://public.allaboutapps.at/go-starter-wiki/swag_auth_02.png)
+
+3. Copy the above `access_token` and click the "Authorize" button within Swagger-UI.
+![swagger ui authorize button](https://public.allaboutapps.at/go-starter-wiki/swag_auth_03.png)
+
+4. Paste the `access_token` into the input box in a format like `"Bearer <your_access_token>"`.
+![swagger ui authorize button](https://public.allaboutapps.at/go-starter-wiki/swag_auth_04.png)
+
+5. Hit "Authorize".
+![swagger ui authorize button](https://public.allaboutapps.at/go-starter-wiki/swag_auth_05.png)
+
+6. You should now be able to call all authorized endpoints.
+![swagger ui authorize button](https://public.allaboutapps.at/go-starter-wiki/swag_auth_06.png)
+
+## How can I write Swagger v2 schemas?
+
+Anything in the [official spec](https://swagger.io/specification/v2/) is supported. Specifically have a look at the YAML examples in [Basic Structure](https://swagger.io/docs/specification/2-0/basic-structure/) and [Paths and Operations](https://swagger.io/docs/specification/2-0/paths-and-operations/). Just ensure you are still using v2 syntax ([go-swagger](https://github.com/go-swagger/go-swagger) does not support Swagger/OpenAPI v3). 
 
 ## Most RESTful JSON payloads use `camelCase` identifiers, but OAuth2 is `snake_case`?
 
@@ -375,25 +378,14 @@ See:
 * [Google JSON Style Guide](https://google.github.io/styleguide/jsoncstyleguide.xml?showone=Property_Name_Format#Property_Name_Format)
 * [Should I use camelCase for OAuth2](https://stackoverflow.com/questions/57831533/should-i-use-camelcase-for-oauth2)
 
-## How can I authenticate my user though Swagger-UI?
 
-1. Certain endpoints require authentication, those will be marked like this.
-![swagger ui require auth](https://public.allaboutapps.at/go-starter-wiki/swag_auth_01.png)
 
-2. You will first need an `access_token` through on of your endpoints (typically from `/api/v1/auth/login` or via `/api/v1/auth/register`).
-![swagger ui access_token](https://public.allaboutapps.at/go-starter-wiki/swag_auth_02.png)
 
-3. Copy the above `access_token` and click the "Authorize" button within Swagger-UI.
-![swagger ui authorize button](https://public.allaboutapps.at/go-starter-wiki/swag_auth_03.png)
+## How I define a field with multiple types inside a Swagger v2 model?
 
-4. Paste the `access_token` into the input box in a format like `"Bearer <your_access_token>"`.
-![swagger ui authorize button](https://public.allaboutapps.at/go-starter-wiki/swag_auth_04.png)
+Since this project currently uses OpenAPI/Swagger 2.0 it lacks the [`oneOf`, `anyOf`, `allOf` and `not` keywords](https://swagger.io/docs/specification/data-models/oneof-anyof-allof-not/).
 
-5. Hit "Authorize".
-![swagger ui authorize button](https://public.allaboutapps.at/go-starter-wiki/swag_auth_05.png)
-
-6. You should now be able to call all authorized endpoints.
-![swagger ui authorize button](https://public.allaboutapps.at/go-starter-wiki/swag_auth_06.png)
+As a workaround you can use [additionalProperties](https://swagger.io/docs/specification/data-models/dictionaries/) and specify `{}` for it. This makes final struct type an `interface{}` in Go, effectively allowing any type.
 
 ## `goswagger` generated types/validations use pointers everywhere, shouldn't we avoid that?
 
@@ -417,21 +409,15 @@ See:
 * [Goswagger Nullability](https://goswagger.io/use/models/schemas.html#nullability)
 * [Goswagger Issue 1188](https://github.com/go-swagger/go-swagger/issues/1188#issuecomment-436818934)
 
-## My final image fails with `\"CMD\": executable file not found in $PATH"` or file not found?
+# PostgreSQL
 
-We use a [multi-staged Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile). The final stage (called `app`) is a barebones minimal Debian image with all compiled executables and assets.
+## WTF is IntegreSQL, have you forked PostgreSQL?
 
-Typically you either:
-* Forgot to also install the apt-get dependencies in the final stage - search for `-- START MANDADORY --` in the [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile#L35) or
-* Forgot to copy over additional assets or other files - search for `COPY` statements in the [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile#L182).
+Nope, it's just a tiny RESTful JSON server that runs beside a PostgreSQL database. It provides a language-independent way to work with isolated and fast PostgreSQL databases while running your (parallel) tests.
 
-## `404` Not found. But I've implemented that handler/route?!
+You'll never have to worry that one test leaks data into another test.
 
-Ensure you are running `make` (or specifically `make go-generate`) after adding a new file/handler to `/internal/api/handlers`. The `/internal/api/handlers/handlers.go` file is autogenerated and by default looking for implemented handlers to attach in `/internal/api/handlers/**/*.go`.
-
-An implemented handler to attach to `/internal/api/handlers/handlers.go` should be named like `Get|Put|Post|Delete|Options|Head|Patch*Route` and return an `*echo.Route`.
-
-Also see our go generate script [/scripts/handlers/gen_handlers.go](https://github.com/allaboutapps/go-starter/blob/master/scripts/handlers/gen_handlers.go).
+For further information see [allaboutapps/integresql](https://github.com/allaboutapps/integresql).
 
 ## Why can't I use a PostgreSQL `boolean DEFAULT true`?
 
@@ -445,13 +431,7 @@ See:
 * [Postgres and Indexes on Foreign Keys and Primary Keys](https://stackoverflow.com/questions/970562/postgres-and-indexes-on-foreign-keys-and-primary-keys)
 * [PostgreSQL: Indexes and foreign keys](https://www.cybertec-postgresql.com/en/postgresql-indexes-and-foreign-keys/)
 
-## WTF is IntegreSQL, have you forked PostgreSQL?
-
-Nope, it's just a tiny RESTful JSON server that runs beside a PostgreSQL database. It provides a language-independent way to work with isolated and fast PostgreSQL databases while running your (parallel) tests.
-
-You'll never have to worry that one test leaks data into another test.
-
-For further information see [allaboutapps/integresql](https://github.com/allaboutapps/integresql).
+# Testing
 
 ## Most tests use `WithTestServer`, whats that?
 
@@ -483,32 +463,46 @@ We do not have a single variable that holds the information about the current en
 
 Based on the values in the config, a different implementation or setting for unit tests (mock), production, etc. can be used. Please refer to the [`/internal/test/test_*.go`](https://github.com/allaboutapps/go-starter/tree/master/internal/test) files to get an idea how we provide the integration test initialization handling (for the "test" environment).
 
-## What about those Dockerfile `development -> builder -> app` build stages?
+## How can I see request or response headers, payloads and query parameters for my debugging purposes?
 
-We heavily utilize [docker multi-stage builds](https://docs.docker.com/develop/develop-images/multistage-build/). Our [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile) defines 3 build stages:
-* `development`: The `development` stage is referenced in our [docker-compose.yml](https://github.com/allaboutapps/go-starter/blob/master/docker-compose.yml#L6) and thus also used by VSCode. We use it to get a full (local) development environment for our codebase. It defines everything needed to build our system and uses the official  [`golang`](https://hub.docker.com/_/golang) docker image as its base.
-* `builder`: This stage directly depends on the `development` stage and executes all build commands required to get the final go binaries. This stage is particulary useful in **CI** environments.
-* `app`: The final docker build stage produces an **production-ready** image that may be deployed e.g. within Kubernetes, swarm, docker-compose or simply through `docker run <img>`. This stage is fully detached from the other stages (a new base image) and should be as minimal as possible. It no longer holds a full golang development environment from any previous build stages, instead the compiled binaries from the `builder` stage are copied in. Your compiled `app` binary acts as the `ENTRYPOINT` for this image.
+See [here](https://github.com/allaboutapps/go-starter/blob/master/internal/config/server_config.go#L122), all the following related environment variables default to the boolean `false`: `SERVER_LOGGER_LOG_REQUEST_BODY`, `SERVER_LOGGER_LOG_REQUEST_HEADER`, `SERVER_LOGGER_LOG_REQUEST_QUERY`, `SERVER_LOGGER_LOG_RESPONSE_BODY`, `SERVER_LOGGER_LOG_RESPONSE_HEADER`.
 
-## Should I use `distroless/base` or `debian:buster-slim` in the Dockerfile `app` stage?
+Testing: Run your tests with the verbose flag `-v` on (e.g. `SERVER_LOGGER_LOG_RESPONSE_BODY=true go test ./... -v -race -count=1`). Note that the `-v` flag is always activated when running in VSCode, thus, it's pretty common for us to first interactively set the env in your container and then trigger the respective test from VSCode to finally directly inspect the log output in VSCode's console.
 
-Both [`distroless/base-debian10`](https://github.com/GoogleContainerTools/distroless) and [`debian:buster-slim`](https://hub.docker.com/_/debian) provide a minimal Debian 10 (Buster) docker base image. Distroless base images are even slimmer images without access to `apt-get` and provide no shell by default (though `:debug` optionally provides a Busybox `/sh` executable).
+Running: `SERVER_LOGGER_LOG_RESPONSE_BODY=true app server`.
 
-Our general recommendation is the following:
+## `404` Not found. But I've implemented that handler/route?!
 
-1. Prefer `distroless/base-debian10` unless it's no longer working for you.
-2. Use `distroless/base-debian10:debug` if you really a shell in your final **production** container (e.g. to attach to it and run commands manually there). Note that the provided Busybox shell in distroless is **not** available at `/bin/sh`, only at `/sh`!
-3. If you need **any** of the following, switch to `debian:buster-slim`:
-  * `RUN` commands within the `app` stage in the `Dockerfile`: as mentioned, `/bin/sh` is not available, docker depends on that to execute commands while building an image.
-  * `RUN apt-get ...` to install OS-level dependencies.
-  * `CMD` consisting of *multiple* shell commands. As the is no `/bin/sh` provided, this is not possible.
+Ensure you are running `make` (or specifically `make go-generate`) after adding a new file/handler to `/internal/api/handlers`. The `/internal/api/handlers/handlers.go` file is autogenerated and by default looking for implemented handlers to attach in `/internal/api/handlers/**/*.go`.
 
-If you want to get an even higher baseline security, you may even want to switch to `distroless/static-debian10`. We **don't want to do this by default** as it means that:
-* Any go binaries **must be build** via `CGO_ENABLED=0 go build` as libc is no longer supported. If you fail to do this, you will be greeted by `standard_init_linux.go:211: exec user process caused "no such file or directory"` errors when trying to run your image.
-* No `:debug` variant of this image exists.
-* Testing is typically done in the `builder` stage within a CI. There may be missing OS-level dependencies in the `static` distroless image, that will only become visible during runtime.
+An implemented handler to attach to `/internal/api/handlers/handlers.go` should be named like `Get|Put|Post|Delete|Options|Head|Patch*Route` and return an `*echo.Route`.
 
-Further information about the differences between `distroless/static` and `distroless/base` can be found [here](https://github.com/GoogleContainerTools/distroless/blob/master/base/README.md).
+Also see our go generate script [/scripts/handlers/gen_handlers.go](https://github.com/allaboutapps/go-starter/blob/master/scripts/handlers/gen_handlers.go).
+
+## Windows/MacOS: `make test` fails with no error but `go test ./...` works just fine?
+
+If some test cases fail with no error message but when using `go test ./...` (without `-race`) the test cases work just fine, it may be because of too little RAM in the Docker VM. Try adding RAM to avoid this problem.
+
+![docker_vm_increase_mem](https://public.allaboutapps.at/go-starter-wiki/docker_vm_increase_mem.png)
+
+# Deployment
+
+## What are the limitations of your demo environment?
+
+A demo `app` service is deployed at **[https://go-starter.allaboutapps.at](https://go-starter.allaboutapps.at)** for you to play around with. 
+
+There are some limitations:
+* **No frontend** is available deployed, you need use the RESTful JSON API directly, either through our [Swagger-UI](https://go-starter.allaboutapps.at/documentation), `curl` or other API-clients. 
+* You are **not encouraged** to post real or plausible user data to this demo service. We will periodically delete all data!
+* Emails are not actually sent (e.g. from a `POST /api/v1/auth/forgot-password`), instead these emails are **globally** available at [https://go-starter.allaboutapps.at/mailhog/](https://go-starter.allaboutapps.at/mailhog/) for **anyone** to read!
+* We won't grant you access to the `mgmt-secret` to trigger `/-/healthy` checks. These checks actually hit our database and our filesystem mounts. A typical response would be the following:
+```
+Ready.
+Database: Ping succeeded in 243.746µs.
+Database: Next health sequence succeeded in 298.573µs, seq_health=173.
+Mount '/app/assets/mnt': Writeable check succeeded in 20.139µs.
+Healthy.
+```
 
 ## How can I `docker build` and `docker run` the final image?
 
@@ -531,8 +525,41 @@ docker run <img-tag> server
 
 Note that you may want to attach env-vars via `--env-file` or `-e`. See [`docker run`](https://docs.docker.com/engine/reference/commandline/run/).
 
-## Windows/MacOS: `make test` fails with no error but `go test ./...` works just fine?
 
-If some test cases fail with no error message but when using `go test ./...` (without `-race`) the test cases work just fine, it may be because of too little RAM in the Docker VM. Try adding RAM to avoid this problem.
+## What about those Dockerfile `development -> builder -> app` build stages?
 
-![docker_vm_increase_mem](https://public.allaboutapps.at/go-starter-wiki/docker_vm_increase_mem.png)
+We heavily utilize [docker multi-stage builds](https://docs.docker.com/develop/develop-images/multistage-build/). Our [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile) defines 3 build stages:
+* `development`: The `development` stage is referenced in our [docker-compose.yml](https://github.com/allaboutapps/go-starter/blob/master/docker-compose.yml#L6) and thus also used by VSCode. We use it to get a full (local) development environment for our codebase. It defines everything needed to build our system and uses the official  [`golang`](https://hub.docker.com/_/golang) docker image as its base.
+* `builder`: This stage directly depends on the `development` stage and executes all build commands required to get the final go binaries. This stage is particulary useful in **CI** environments.
+* `app`: The final docker build stage produces an **production-ready** image that may be deployed e.g. within Kubernetes, swarm, docker-compose or simply through `docker run <img>`. This stage is fully detached from the other stages (a new base image) and should be as minimal as possible. It no longer holds a full golang development environment from any previous build stages, instead the compiled binaries from the `builder` stage are copied in. Your compiled `app` binary acts as the `ENTRYPOINT` for this image.
+
+
+## Should I use `distroless/base` or `debian:buster-slim` in the Dockerfile `app` stage?
+
+Both [`distroless/base-debian10`](https://github.com/GoogleContainerTools/distroless) and [`debian:buster-slim`](https://hub.docker.com/_/debian) provide a minimal Debian 10 (Buster) docker base image. Distroless base images are even slimmer images without access to `apt-get` and provide no shell by default (though `:debug` optionally provides a Busybox `/sh` executable).
+
+Our general recommendation is the following:
+
+1. Prefer `distroless/base-debian10` unless it's no longer working for you.
+2. Use `distroless/base-debian10:debug` if you really a shell in your final **production** container (e.g. to attach to it and run commands manually there). Note that the provided Busybox shell in distroless is **not** available at `/bin/sh`, only at `/sh`!
+3. If you need **any** of the following, switch to `debian:buster-slim`:
+  * `RUN` commands within the `app` stage in the `Dockerfile`: as mentioned, `/bin/sh` is not available, docker depends on that to execute commands while building an image.
+  * `RUN apt-get ...` to install OS-level dependencies.
+  * `CMD` consisting of *multiple* shell commands. As the is no `/bin/sh` provided, this is not possible.
+
+If you want to get an even higher baseline security, you may even want to switch to `distroless/static-debian10`. We **don't want to do this by default** as it means that:
+* Any go binaries **must be build** via `CGO_ENABLED=0 go build` as libc is no longer supported. If you fail to do this, you will be greeted by `standard_init_linux.go:211: exec user process caused "no such file or directory"` errors when trying to run your image.
+* No `:debug` variant of this image exists.
+* Testing is typically done in the `builder` stage within a CI. There may be missing OS-level dependencies in the `static` distroless image, that will only become visible during runtime.
+
+Further information about the differences between `distroless/static` and `distroless/base` can be found [here](https://github.com/GoogleContainerTools/distroless/blob/master/base/README.md).
+
+
+## My final image fails with `\"CMD\": executable file not found in $PATH"` or file not found?
+
+We use a [multi-staged Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile). The final stage (called `app`) is a barebones minimal Debian image with all compiled executables and assets.
+
+Typically you either:
+* Forgot to also install the apt-get dependencies in the final stage - search for `-- START MANDADORY --` in the [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile#L35) or
+* Forgot to copy over additional assets or other files - search for `COPY` statements in the [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile#L182).
+
