@@ -38,6 +38,8 @@
 - [Testing](#testing)
   - [Most tests use `WithTestServer`, whats that?](#most-tests-use-withtestserver-whats-that)
   - [Should I use `package pkg` for my `*.test.go` files or `package pkg_test`?](#should-i-use-package-pkg-for-my-testgo-files-or-package-pkg_test)
+    - [Blackbox testing](#blackbox-testing)
+    - [Whitebox testing](#whitebox-testing)
   - [How do I get the current environment?](#how-do-i-get-the-current-environment)
   - [How can I see request or response headers, payloads and query parameters for my debugging purposes?](#how-can-i-see-request-or-response-headers-payloads-and-query-parameters-for-my-debugging-purposes)
   - [`404` Not found. But I've implemented that handler/route?!](#404-not-found-but-ive-implemented-that-handlerroute)
@@ -445,17 +447,19 @@ Hint: `WithTestServer` (and all other `WithTest`) are totally safe for parallel 
 
 ## Should I use `package pkg` for my `*.test.go` files or `package pkg_test`?
 
-It depends on what you want to do. 
-
-**Whitebox testing**: If you want to unit-test otherwise **private** package functionality, you must use the **same** package name for your `*_test.go` files, as otherwise you *can not consume* anything that's private within this package.
-
-**Blackbox testing**: Using `test.WithTestServer` or `test.WithTestDatabase` helpers require you to use the blackbox-testing technique. This is done by appending `_test` to the package name for your `*_test.go` files. Otherwise you will most likely encounter problems with cyclic dependencies.
-
-As of 2020-08 we are still considering limiting most tests to blackbox-testing via the [testpackage golangci-lint](https://github.com/maratori/testpackage).
+We are recommending that most tests utilize **blackbox testing** and also check this via the [testpackage golangci-lint](https://github.com/maratori/testpackage) linter, meaning you will typically have to use the `package <pkg>_test` format.
 
 See:
 * [Proper package naming for testing with the Go language](https://stackoverflow.com/questions/19998250/proper-package-naming-for-testing-with-the-go-language/31443271)
 * [Next level Go testing](https://scene-si.org/2019/04/15/next-level-go-testing/)
+
+### Blackbox testing
+
+Using `test.WithTestServer` or `test.WithTestDatabase` helpers actually **requires** you to use the blackbox-testing technique. This is done by appending `_test` to the **package** name for your `*_test.go` files. Otherwise you will most likely encounter problems with cyclic dependencies.
+
+### Whitebox testing
+
+If you want to unit-test otherwise **private** package functionality, you must use the **same** package name for your `*_test.go` files, as otherwise you *can not consume* anything that's private within this package. Your test file has to be named like `*(export|internal)_test.go` to make the [testpackage golangci-lint](https://github.com/maratori/testpackage) happy.
 
 ## How do I get the current environment?
 
