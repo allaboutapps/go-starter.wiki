@@ -35,6 +35,10 @@
   - [WTF is IntegreSQL, have you forked PostgreSQL?](#wtf-is-integresql-have-you-forked-postgresql)
   - [Why can't I use a PostgreSQL `boolean DEFAULT true`?](#why-cant-i-use-a-postgresql-boolean-default-true)
   - [Why do I need to add a foreign key index?](#why-do-i-need-to-add-a-foreign-key-index)
+  - [Why are you using separate `spec`, `integresql_*` `development` PostgreSQL databases while developing locally?](#why-are-you-using-separate-spec-integresql_-development-postgresql-databases-while-developing-locally)
+    - [The `spec` database](#the-spec-database)
+    - [The `integresql_*` databases and debugging test state](#the-integresql_-databases-and-debugging-test-state)
+    - [The `development` database](#the-development-database)
 - [Testing](#testing)
   - [Most tests use `WithTestServer`, whats that?](#most-tests-use-withtestserver-whats-that)
   - [Should I use `package pkg` for my `*.test.go` files or `package pkg_test`?](#should-i-use-package-pkg-for-my-testgo-files-or-package-pkg_test)
@@ -48,6 +52,9 @@
   - [What are the limitations of your demo environment?](#what-are-the-limitations-of-your-demo-environment)
   - [How can I `docker build` and `docker run` the final image?](#how-can-i-docker-build-and-docker-run-the-final-image)
   - [What about those Dockerfile `development -> builder -> app` build stages?](#what-about-those-dockerfile-development---builder---app-build-stages)
+  - [Should I use `sql-migrate up` or `app db migrate` or `app server --migrate`?](#should-i-use-sql-migrate-up-or-app-db-migrate-or-app-server---migrate)
+    - [Locally (stage `development` or `builder`)](#locally-stage-development-or-builder)
+    - [Remote (stage `app`)](#remote-stage-app)
   - [Should I use `distroless/base` or `debian:buster-slim` in the Dockerfile `app` stage?](#should-i-use-distrolessbase-or-debianbuster-slim-in-the-dockerfile-app-stage)
   - [My final image fails with `\"CMD\": executable file not found in $PATH"` or file not found?](#my-final-image-fails-with-cmd-executable-file-not-found-in-path-or-file-not-found)
 
@@ -433,6 +440,27 @@ See:
 * [Postgres and Indexes on Foreign Keys and Primary Keys](https://stackoverflow.com/questions/970562/postgres-and-indexes-on-foreign-keys-and-primary-keys)
 * [PostgreSQL: Indexes and foreign keys](https://www.cybertec-postgresql.com/en/postgresql-indexes-and-foreign-keys/)
 
+## Why are you using separate `spec`, `integresql_*` `development` PostgreSQL databases while developing locally?
+
+For sanity and convenience (to have better ways to debug).
+
+### The `spec` database
+The `spec` database is our introspection target for [SQLBoiler](https://github.com/volatiletech/sqlboiler) , it's always automatically wiped + migrated up + introspected when you run `make`. This is useful as you will immediately see your resulting `/internal/models` from your `/migrations` modifications (and any `*.sql` syntax errors). You won't typically **directly** interact with the `spec` database.
+
+### The `integresql_*` databases and debugging test state
+
+The `integresql_template_*` and `integresql_test_*` databases are automatically created and removed by [IntegreSQL](https://github.com/allaboutapps/integresql) and assigned to your tests. Each test execution always automatically uses the latest database `/migrations`. 
+
+It's you want to debug the database state after running a specific test, you may want to use the `-v` flag for `go test` or execute a test directly from VSCode to get the actual database name (should also be available after a test failure) and finally connect to it.
+
+![debug integresql database after test](https://public.allaboutapps.at/go-starter-wiki/integresql_test_state.png)
+
+### The `development` database
+
+The `development` database is **never** automatically migrated up. Instead you must run `sql-migrate up` or `app db migrate` to apply your migrations. This is useful as at this point (after running `make build` and `make test`), you should be fairly sure that your migrations now work. 
+
+You may also use the `development` database to import a dump from your live databases and migrate up with your new `/migrations` locally to test-drive them here.
+
 # Testing
 
 ## Most tests use `WithTestServer`, whats that?
@@ -496,16 +524,18 @@ If some test cases fail with no error message but when using `go test ./...` (wi
 A demo `app` service is deployed at **[https://go-starter.allaboutapps.at](https://go-starter.allaboutapps.at)** for you to play around with. 
 
 There are some limitations:
-* **No frontend** is available deployed, you need use the RESTful JSON API directly, either through our [Swagger-UI](https://go-starter.allaboutapps.at/documentation), `curl` or other API-clients. 
+* **No frontend** is available, you need use the RESTful JSON API directly, either through our [Swagger-UI](https://go-starter.allaboutapps.at/documentation), or directy via `curl` or other API-clients (e.g. for [Postman](https://www.postman.com/), simply import our `https://go-starter.allaboutapps.at/swagger.yml`). 
 * You are **not encouraged** to post real or plausible user data to this demo service. We will periodically delete all data!
 * Emails are not actually sent (e.g. from a `POST /api/v1/auth/forgot-password`), instead these emails are **globally** available at [https://go-starter.allaboutapps.at/mailhog/](https://go-starter.allaboutapps.at/mailhog/) for **anyone** to read!
-* We won't grant you access to the `mgmt-secret` to trigger `/-/healthy` checks. These checks actually hit our database and our filesystem mounts. A typical response would be the following:
+* Push Notifications are not actually sent (e.g. from `GET /api/v1/push/test`) as only the `mock` provider is activated.
+* We won't grant you access to the `mgmt-secret` to trigger `/-/healthy` checks (liveness). These checks actually hit our database and our filesystem mounts. A typical `200` response would be the following:
 ```
 Ready.
-Database: Ping succeeded in 243.746µs.
-Database: Next health sequence succeeded in 298.573µs, seq_health=173.
-Mount '/app/assets/mnt': Writeable check succeeded in 20.139µs.
-Healthy.
+Probe db: Ping succeeded in 451.809µs.
+Probe path '/app/assets/mnt': W_OK check succeeded in 22.907µs.
+Probe db: Next health sequence succeeded in 544.929µs, seq_health=26010.
+Probe path '/app/assets/mnt/.healthy': Touch succeeded in 3.121546ms, modTime=1600871081.
+Probes succeeded.
 ```
 
 ## How can I `docker build` and `docker run` the final image?
@@ -537,6 +567,19 @@ We heavily utilize [docker multi-stage builds](https://docs.docker.com/develop/d
 * `builder`: This stage directly depends on the `development` stage and executes all build commands required to get the final go binaries. This stage is particulary useful in **CI** environments.
 * `app`: The final docker build stage produces an **production-ready** image that may be deployed e.g. within Kubernetes, swarm, docker-compose or simply through `docker run <img>`. This stage is fully detached from the other stages (a new base image) and should be as minimal as possible. It no longer holds a full golang development environment from any previous build stages, instead the compiled binaries from the `builder` stage are copied in. Your compiled `app` binary acts as the `ENTRYPOINT` for this image.
 
+## Should I use `sql-migrate up` or `app db migrate` or `app server --migrate`?
+
+It depends in which environment you are.
+
+### Locally (stage `development` or `builder`)
+
+Use may use `sql-migrate` to migrate up the development database. This is especially useful, are you don't need to rely on your final `app` executable (you can migrate up, even if the `app` binary is not compiled).
+
+### Remote (stage `app`)
+
+`sql-migrate` is no longer available, instead the database commands are baked into the final `app` executable for you to use (refer to the `app db` subcommands).
+
+As your final image may not even provide a shell, you may want to automatically migrate up the database before the server starts. This is our default command: `app server --migrate`. 
 
 ## Should I use `distroless/base` or `debian:buster-slim` in the Dockerfile `app` stage?
 
