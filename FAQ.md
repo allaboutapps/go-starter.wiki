@@ -39,6 +39,7 @@
     - [The `spec` database](#the-spec-database)
     - [The `integresql_*` databases and debugging test state](#the-integresql_-databases-and-debugging-test-state)
     - [The `development` database](#the-development-database)
+  - [I've way too many databases! How can I reset?](#ive-way-too-many-databases-how-can-i-reset)
 - [Testing](#testing)
   - [Most tests use `WithTestServer`, whats that?](#most-tests-use-withtestserver-whats-that)
   - [Should I use `package pkg` for my `*.test.go` files or `package pkg_test`?](#should-i-use-package-pkg-for-my-testgo-files-or-package-pkg_test)
@@ -460,6 +461,25 @@ If you want to debug the database state after running a specific test, you may w
 The `development` database is **never** automatically migrated up. Instead you must run `sql-migrate up` or `app db migrate` to apply your migrations. This is useful as at this point (after running `make build` and `make test`), you should be fairly sure that your migrations now work. 
 
 You may also use the `development` database to import a dump from your live databases and migrate up with your new `/migrations` locally to test-drive them here.
+
+## I've way too many databases! How can I reset?
+
+```bash
+development@94242c61cf2b:/app$ # inside your development container...
+
+make sql-drop-all
+DROP ALL:
+ DROP DATABASE "development";
+ DROP DATABASE "spec";
+ DROP DATABASE "integresql_template_*";
+ DROP DATABASE "integresql_test_*";
+ ...
+Are you sure? [y/N] y
+Resetting integresql...
+Drop databases...
+...
+Done. Please run 'make sql-reset && make sql-spec-reset && make sql-spec-migrate' to reinitialize.
+```
 
 # Testing
 
