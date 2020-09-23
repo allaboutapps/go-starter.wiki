@@ -35,7 +35,7 @@
   - [WTF is IntegreSQL, have you forked PostgreSQL?](#wtf-is-integresql-have-you-forked-postgresql)
   - [Why can't I use a PostgreSQL `boolean DEFAULT true`?](#why-cant-i-use-a-postgresql-boolean-default-true)
   - [Why do I need to add a foreign key index?](#why-do-i-need-to-add-a-foreign-key-index)
-  - [Why are you using separate `spec`, `integresql_*` `development` PostgreSQL databases while developing locally?](#why-are-you-using-separate-spec-integresql_-development-postgresql-databases-while-developing-locally)
+  - [Why are you using separate `spec`, `integresql_*` and `development` PostgreSQL databases while developing locally?](#why-are-you-using-separate-spec-integresql_-and-development-postgresql-databases-while-developing-locally)
     - [The `spec` database](#the-spec-database)
     - [The `integresql_*` databases and debugging test state](#the-integresql_-databases-and-debugging-test-state)
     - [The `development` database](#the-development-database)
@@ -441,7 +441,7 @@ See:
 * [Postgres and Indexes on Foreign Keys and Primary Keys](https://stackoverflow.com/questions/970562/postgres-and-indexes-on-foreign-keys-and-primary-keys)
 * [PostgreSQL: Indexes and foreign keys](https://www.cybertec-postgresql.com/en/postgresql-indexes-and-foreign-keys/)
 
-## Why are you using separate `spec`, `integresql_*` `development` PostgreSQL databases while developing locally?
+## Why are you using separate `spec`, `integresql_*` and `development` PostgreSQL databases while developing locally?
 
 For sanity and convenience (to have better ways to debug).
 
