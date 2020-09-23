@@ -451,7 +451,7 @@ The `spec` database is our introspection target for [SQLBoiler](https://github.c
 
 The `integresql_template_*` and `integresql_test_*` databases are automatically created and removed by [IntegreSQL](https://github.com/allaboutapps/integresql) and assigned to your tests. Each test execution always automatically uses the latest database `/migrations`. 
 
-It's you want to debug the database state after running a specific test, you may want to use the `-v` flag for `go test` or execute a test directly from VSCode to get the actual database name (should also be available after a test failure) and finally connect to it.
+If you want to debug the database state after running a specific test, you may want to use the `-v` flag for `go test` or execute a test directly from VSCode to get the actual database name that this test has used (it should also be available after a test failure). Just connect to it using `psql` or your favourite database client.
 
 ![debug integresql database after test](https://public.allaboutapps.at/go-starter-wiki/integresql_test_state.png)
 
