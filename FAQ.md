@@ -224,7 +224,7 @@ If you are unsure why a certain folder exists, refer to the `README.md`s in each
 
 ## Your `Makefile` is massive, I don't understand.
 
-Please run `make help` to get an overview of all available make targets. This should print something like the following (as of 2020-09-17).
+Please run `make help` to get an overview of all available make targets. This should print something like the following (as of 2020-09-24).
 
 ```bash
 make help
@@ -238,11 +238,15 @@ check-embedded-modules-go-not            (opt) Checks embedded modules in compil
 check-gen-dirs                           (opt) Ensures internal/models|types only hold generated files.
 check-handlers                           (opt) Checks if implemented handlers match their spec (path).
 clean                                    (opt) Cleans tmp and api/tmp folder.
+force-module-name                        Overwrite occurences of 'allaboutapps.dev/aw/go-starter' with current go module-name.
 get-embedded-modules-count               (opt) Prints count of embedded modules in the compiled bin/app.
 get-embedded-modules                     (opt) Prints embedded modules in the compiled bin/app.
 get-go-outdated-modules                  (opt) Prints outdated (direct) go modules (from go.mod).
 get-licenses                             (opt) Prints licenses of embedded modules in the compiled bin/app.
 get-module-name                          (opt) Prints current go module-name (pipeable).
+git-compare-go-starter                   Compare upstream go-starter master to HEAD displaying commits away and git log.
+git-fetch-go-starter                     Fetches upstream go-starter master (creating git remote 'go-starter').
+git-merge-go-starter                     Merges upstream go-starter master into current HEAD.
 go-build                                 (opt) Runs go build.
 go-format                                (opt) Runs go format.
 go-generate                              (opt) Generates the internal/api/handlers/handlers.go binding.
