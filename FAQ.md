@@ -25,6 +25,7 @@
   - [I want to install an additional go module, that I use as CLI and lib.](#i-want-to-install-an-additional-go-module-that-i-use-as-cli-and-lib)
   - [I want to install an additional system level or CLI-only dependency.](#i-want-to-install-an-additional-system-level-or-cli-only-dependency)
   - [I want to add an additional VSCode extension / default setting to the devContainer.](#i-want-to-add-an-additional-vscode-extension--default-setting-to-the-devcontainer)
+  - [I want to compare or update my fork againt the latest upstream go-starter `master`.](#i-want-to-compare-or-update-my-fork-againt-the-latest-upstream-go-starter-master)
 - [Swagger](#swagger)
   - [How can I authenticate my user though Swagger-UI?](#how-can-i-authenticate-my-user-though-swagger-ui)
   - [How can I write Swagger v2 schemas?](#how-can-i-write-swagger-v2-schemas)
@@ -322,12 +323,55 @@ As unused modules are automatically removed from the `go.mod` by `go mod tidy` y
 
 Look for `apt-get` installs in our [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile#L35) (especially any installs between `-- START MANDADORY --` and `-- END MANDADORY --`. Other CLI-only that are only required for development (mostly tooling related) are installed by `wget/curl` also in this [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile#L72) (e.g. [`pgFormatter`](https://github.com/darold/pgFormatter/releases), [`gotestsum`](https://github.com/gotestyourself/gotestsum/releases), [`golangci-lint`](https://github.com/golangci/golangci-lint/releases), [`goswagger`](https://github.com/go-swagger/go-swagger/releases)).
 
-
 ## I want to add an additional VSCode extension / default setting to the devContainer.
 
 Refer to the [`/.devcontainer/devcontainer.json`](https://github.com/allaboutapps/go-starter/blob/master/.devcontainer/devcontainer.json#L72) configuration. After changing this file, you need to rebuild the image you run on (and reattach to the docker container). Either do this by executing `./docker-helper.sh --rebuild` or by using VSCodes containers features.
 
 Usally you should not change the [`/.vscode/extensions`](https://github.com/allaboutapps/go-starter/blob/master/.vscode/extensions.json) file, as these are only extension recommendations for your **hosts'** VSCode installation.
+
+## I want to compare or update my fork againt the latest upstream go-starter `master`.
+
+You may use the `make git-*` targets (see our [Makefile](https://github.com/allaboutapps/go-starter/blob/master/Makefile)) for that to easily merge the upstream go-starter git `master` into your current git `HEAD`.
+
+```bash
+# Note that you typically want to do this on your host maschine, not inside the container
+you@host:project
+
+make help | grep git
+# git-compare-go-starter                   Compare upstream go-starter master to HEAD displaying commits away and git log.
+# git-fetch-go-starter                     Fetches upstream go-starter master (creating git remote 'go-starter').
+# git-merge-go-starter                     Merges upstream go-starter master into current HEAD.
+
+make git-fetch-go-starter
+# From https://github.com/allaboutapps/go-starter
+#  * branch            master     -> FETCH_HEAD
+
+make git-compare-go-starter
+# [...]
+# Commits away from upstream go-starter master:
+# 133
+
+# Git log:
+# 6315aa3  Wed Sep 23 16:22:35 2020 +0200 (23 hours ago)	 Mario Ranftl: upgrade go.mod deps
+# 5a27598  Wed Sep 23 16:06:32 2020 +0200 (23 hours ago)	 Mario Ranftl: loosen probe internal test to context deadline err or waittime err, better fs util test which err is expected
+# [...]
+
+make git-merge-go-starter
+# [...]
+# Attempting to execute 'git merge --no-commit --no-ff go-starter/master' into your current HEAD.
+# Are you sure? [y/N]y
+# git merge --no-commit --no-ff go-starter/master
+
+```
+You may now go ahead an resolve any conflicts. If you decide to do that later instead simply run `git checkout -f` undo these merge changes, nothing is commited/pushed yet.
+
+An additional handy helper for these merges, that you typically want to do **after** resolving all *"both modified"*  conflicts:
+
+```bash
+# Overwrite occurences of 'allaboutapps.dev/aw/go-starter' with current go module-name
+development@94242c61cf2b:/app$ # inside your development container...
+make force-module-name
+```
 
 # Swagger
 
