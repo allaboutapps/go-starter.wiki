@@ -370,13 +370,15 @@ make git-merge-go-starter
 ```
 You may now go ahead and resolve any git conflicts. If you are overwhelmed simply run `git checkout -f` to undo any merge changes, nothing is commited/pushed yet.
 
-We provide an additional handy helper for these merges, that you typically want to execute **after** resolving all *"both modified"* conflicts:
+We provide an additional handy helper for these merges, that you typically already want to execute **before** resolving all *"both modified"* conflicts (to fix all import paths):
 
 ```bash
 # Overwrite occurences of 'allaboutapps.dev/aw/go-starter' with current go module-name
 development@94242c61cf2b:/app$ # inside your development container...
 make force-module-name
 ```
+
+Furthermore, keep in mind that changes to the `Dockerfile`, `docker-compose.yml` may not be automatically reflected in your container (e.g. go compiler updates, new `ENV_VAR`s). Run `./docker-helper.sh --rebuild` or `Remote-Containers: Rebuild Container` the docker container from VSCode's command palette.
 
 # Swagger
 
