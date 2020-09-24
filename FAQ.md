@@ -618,11 +618,14 @@ docker run <img-tag>
 
 # You may supply custom commands to the `/app/app` binary directly by passing them.
 docker run <img-tag> help
+docker run <img-tag> probe readiness -v
 docker run <img-tag> db migrate
 docker run <img-tag> db seed
 docker run <img-tag> env
-docker run <img-tag> server --migrate
 docker run <img-tag> server
+docker run <img-tag> server --migrate
+docker run <img-tag> server --probe --migrate --seed
+docker run <img-tag> server -pms
 ```
 
 Note that you may want to attach env-vars via `--env-file` or `-e`. See [`docker run`](https://docs.docker.com/engine/reference/commandline/run/).
