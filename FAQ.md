@@ -367,7 +367,7 @@ make git-merge-go-starter
 # git merge --no-commit --no-ff go-starter/master
 
 ```
-You may now go ahead an resolve any git conflicts. If you are overwhelmed simply run `git checkout -f` to undo any merge changes, nothing is commited/pushed yet.
+You may now go ahead and resolve any git conflicts. If you are overwhelmed simply run `git checkout -f` to undo any merge changes, nothing is commited/pushed yet.
 
 We provide an additional handy helper for these merges, that you typically want to execute **after** resolving all *"both modified"* conflicts:
 
