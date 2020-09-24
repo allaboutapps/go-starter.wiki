@@ -378,7 +378,7 @@ development@94242c61cf2b:/app$ # inside your development container...
 make force-module-name
 ```
 
-Furthermore, keep in mind that changes to the `Dockerfile`, `docker-compose.yml` may not be automatically reflected in your container (e.g. go compiler updates, new `ENV_VAR`s). Run `./docker-helper.sh --rebuild` or `Remote-Containers: Rebuild Container` the docker container from VSCode's command palette.
+Furthermore, keep in mind that changes to the `Dockerfile`, `docker-compose.yml` may not be automatically reflected in your container (e.g. go compiler updates, new `ENV_VAR`s). Run `./docker-helper.sh --rebuild` (or `Remote-Containers: Rebuild Container` from VSCode's command palette) to rebuild the `development` docker container. Use `./docker-helper.sh --up` to reattach again.
 
 # Swagger
 
