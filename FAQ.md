@@ -25,7 +25,7 @@
   - [I want to install an additional go module, that I use as CLI and lib.](#i-want-to-install-an-additional-go-module-that-i-use-as-cli-and-lib)
   - [I want to install an additional system level or CLI-only dependency.](#i-want-to-install-an-additional-system-level-or-cli-only-dependency)
   - [I want to add an additional VSCode extension / default setting to the devContainer.](#i-want-to-add-an-additional-vscode-extension--default-setting-to-the-devcontainer)
-  - [I want to compare or update my fork againt the latest upstream go-starter `master`.](#i-want-to-compare-or-update-my-fork-againt-the-latest-upstream-go-starter-master)
+  - [I want to compare or update my project/fork to the latest go-starter `master`.](#i-want-to-compare-or-update-my-projectfork-to-the-latest-go-starter-master)
 - [Swagger](#swagger)
   - [How can I authenticate my user though Swagger-UI?](#how-can-i-authenticate-my-user-though-swagger-ui)
   - [How can I write Swagger v2 schemas?](#how-can-i-write-swagger-v2-schemas)
@@ -329,9 +329,9 @@ Refer to the [`/.devcontainer/devcontainer.json`](https://github.com/allaboutapp
 
 Usally you should not change the [`/.vscode/extensions`](https://github.com/allaboutapps/go-starter/blob/master/.vscode/extensions.json) file, as these are only extension recommendations for your **hosts'** VSCode installation.
 
-## I want to compare or update my fork againt the latest upstream go-starter `master`.
+## I want to compare or update my project/fork to the latest go-starter `master`.
 
-You may use the `make git-*` targets (see our [Makefile](https://github.com/allaboutapps/go-starter/blob/master/Makefile)) for that to easily merge the upstream go-starter git `master` into your current git `HEAD`.
+You may use the `make git-*` targets (see our [Makefile](https://github.com/allaboutapps/go-starter/blob/master/Makefile)) to easily merge the upstream go-starter git `master` into your current git `HEAD`.
 
 ```bash
 # Note that you typically want to do this on your host maschine, not inside the container
@@ -363,9 +363,9 @@ make git-merge-go-starter
 # git merge --no-commit --no-ff go-starter/master
 
 ```
-You may now go ahead an resolve any conflicts. If you decide to do that later instead simply run `git checkout -f` undo these merge changes, nothing is commited/pushed yet.
+You may now go ahead an resolve any git conflicts. If you are overwhelmed simply run `git checkout -f` to undo any merge changes, nothing is commited/pushed yet.
 
-An additional handy helper for these merges, that you typically want to do **after** resolving all *"both modified"*  conflicts:
+We provide an additional handy helper for these merges, that you typically want to execute **after** resolving all *"both modified"* conflicts:
 
 ```bash
 # Overwrite occurences of 'allaboutapps.dev/aw/go-starter' with current go module-name
