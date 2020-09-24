@@ -538,11 +538,17 @@ Done. Please run 'make sql-reset && make sql-spec-reset && make sql-spec-migrate
 
 Every test gets its own isolated `Server` to use within a test. As soon as want to test an handler/router, you are actually expected to write an integration test at [allaboutapps](https://allaboutapps.at).
 
-Inside the closure you provide to `WithTestServer`, you have access to newly initialized components of your service (including an isolated PostgreSQL database provided by [IntegreSQL](https://github.com/allaboutapps/integresql).
+Inside the closure you provide to `WithTestServer`, you have access to newly initialized components of your service (including an isolated PostgreSQL database provided by [IntegreSQL](https://github.com/allaboutapps/integresql)).
 
 Please refer to the [`/internal/test/test_*.go`](https://github.com/allaboutapps/go-starter/tree/master/internal/test) files to get an idea how we provide the integration testing initialization handling.
 
-Hint: `WithTestServer` (and all other `WithTest`) are totally safe for parallel test execution. Don't forget to call `t.Parallel()`.
+> Don't forget to call **`t.Parallel()`** as first statement!
+
+`WithTestServer` and all other `WithTest*` helpers are totally safe for *parallel* test execution. 
+
+See:
+* [Does go test run unit tests concurrently?](https://stackoverflow.com/questions/24375966/does-go-test-run-unit-tests-concurrently)
+* [Parallel test execution in Go](https://eleni.blog/2019/05/11/parallel-test-execution-in-go/)
 
 ## Should I use `package pkg` for my `*.test.go` files or `package pkg_test`?
 
