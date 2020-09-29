@@ -26,6 +26,9 @@
   - [I want to install an additional system level or CLI-only dependency.](#i-want-to-install-an-additional-system-level-or-cli-only-dependency)
   - [I want to add an additional VSCode extension / default setting to the devContainer.](#i-want-to-add-an-additional-vscode-extension--default-setting-to-the-devcontainer)
   - [I want to compare or update my project/fork to the latest go-starter `master`.](#i-want-to-compare-or-update-my-projectfork-to-the-latest-go-starter-master)
+    - [`make force-module-name`](#make-force-module-name)
+    - [`./docker-helper.sh --rebuild`](#docker-helpersh---rebuild)
+    - [New PostgreSQL versions](#new-postgresql-versions)
 - [Swagger](#swagger)
   - [How can I authenticate my user though Swagger-UI?](#how-can-i-authenticate-my-user-though-swagger-ui)
   - [How can I write Swagger v2 schemas?](#how-can-i-write-swagger-v2-schemas)
@@ -370,15 +373,32 @@ make git-merge-go-starter
 ```
 You may now go ahead and resolve any git conflicts. If you are overwhelmed simply run `git checkout -f` to undo any merge changes, nothing is commited/pushed yet.
 
-We provide an additional handy helper for these merges, that you typically already want to execute **before** resolving all *"both modified"* conflicts (to fix all import paths):
+### `make force-module-name`
+
+We provide an additional helper for go-starter merges, that you typically want to execute **before** manually resolving most *"both modified"* conflicts (typically to fix the import paths again):
 
 ```bash
-# Overwrite occurences of 'allaboutapps.dev/aw/go-starter' with current go module-name
 development@94242c61cf2b:/app$ # inside your development container...
+
+# Overwrite occurences of 'allaboutapps.dev/aw/go-starter' with your current go module-name
 make force-module-name
 ```
 
-Furthermore, keep in mind that changes to the `Dockerfile`, `docker-compose.yml` may not be automatically reflected in your container (e.g. go compiler updates, new `ENV_VAR`s). Run `./docker-helper.sh --rebuild` (or `Remote-Containers: Rebuild Container` from VSCode's command palette) to rebuild the `development` docker container. Use `./docker-helper.sh --up` to reattach again.
+### `./docker-helper.sh --rebuild`
+
+Keep in mind that changes to the `Dockerfile`, `docker-compose.yml` may not be automatically reflected in your container (e.g. go compiler updates, new `ENV_VAR`s). Run `./docker-helper.sh --rebuild` (or `Remote-Containers: Rebuild Container` from VSCode's command palette) to rebuild the `development` docker container. Use `./docker-helper.sh --up` to reattach again.
+
+### New PostgreSQL versions
+
+> **Heads-up!**: Ensure to use the same PostgreSQL version in local development and live.
+
+We **will update** the used version of PostgreSQL in go-starter (minor and major versions). This means, you need to take special care when you merge changes into your project and look for changes to the postgres versions.  
+
+The easiest way to do so, is to explicitly check for changes within the `docker-compose.yml` file:
+```yaml
+postgres:
+  image: postgres:12.4-alpine # should be the same version as used in .drone.yml, .github/workflows, Dockerfile and live
+```
 
 # Swagger
 
