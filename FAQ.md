@@ -63,6 +63,8 @@
     - [Remote (stage `app`)](#remote-stage-app)
   - [Should I use `distroless/base` or `debian:buster-slim` in the Dockerfile `app` stage?](#should-i-use-distrolessbase-or-debianbuster-slim-in-the-dockerfile-app-stage)
   - [My final image fails with `\"CMD\": executable file not found in $PATH"` or file not found?](#my-final-image-fails-with-cmd-executable-file-not-found-in-path-or-file-not-found)
+  - [I need to deploy this on top of Kubernetes!](#i-need-to-deploy-this-on-top-of-kubernetes)
+  - [I need to (remotely) pprof my running service!](#i-need-to-remotely-pprof-my-running-service)
 
 # General
 
@@ -727,3 +729,143 @@ Typically you either:
 * Forgot to also install the apt-get dependencies in the final stage - search for `-- START MANDADORY --` in the [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile#L35) or
 * Forgot to copy over additional assets or other files - search for `COPY` statements in the [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile#L182).
 
+## I need to deploy this on top of Kubernetes!
+
+We currently use the following `.yml` manifest to run 1..n stateless go-starter pods (`app.deployment.yaml`):
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app
+  namespace: <NAMESPACE>
+spec:
+  replicas: # <n>
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: # <n-1> # the old replica must be kept running until new replica is fully operational
+      maxSurge: 1 # 1 old and 1 new replica can be active at the same time during deployments
+  selector:
+    matchLabels:
+      app: app
+  template:
+    metadata:
+      labels:
+        app: app
+    spec:
+      affinity:
+        podAntiAffinity:
+          # prefer to *not* schedule pods on the same *host* where we are already running again
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 1
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: app
+                  operator: In
+                  values: ["app"]
+              topologyKey: kubernetes.io/hostname
+
+      containers:
+      - image: # <YOUR IMAGE>
+        name: app
+        env:
+        - name: PGHOST
+          value: # <YOUR PG_HOST>
+        - name: PGPORT
+          value: "5432"
+        - name: PGSSLMODE
+          value: disable
+        - name: PGDATABASE
+          value: # <secret>
+        - name: PGPASSWORD
+          value: # <secret>
+        - name: PGUSER
+          value: # <secret>
+        - name: SERVER_MANAGEMENT_SECRET
+          value: # provide something random
+        ports:
+        - containerPort: 8080
+          name: app
+        # Stop servicing traffic after being unresponsive for 25sec
+        readinessProbe:
+          httpGet:
+            path: /-/ready
+            port: 8080
+          timeoutSeconds: 5
+          periodSeconds: 5
+          failureThreshold: 5
+        # Kill pod after 90sec of failed readiness + actual write checks
+        livenessProbe:
+          exec:
+            command: ["./app", "probe", "liveness"]
+          timeoutSeconds: 10
+          periodSeconds: 10
+          failureThreshold: 9
+        # Delay all other probes until the startup probe succeeds once (5*60 = 300s = 5min max.)
+        startupProbe:
+          httpGet:
+            path: /-/ready
+            port: 8080
+          timeoutSeconds: 5
+          periodSeconds: 5
+          failureThreshold: 60
+        # Our default mnt-point (e.g. we use a NFS mount here)
+        volumeMounts:
+        - name: mnt
+          mountPath: /app/assets/mnt
+
+      volumes:
+      - name: mnt
+        persistentVolumeClaim:
+          claimName: mnt
+
+```
+
+## I need to (remotely) pprof my running service!
+
+By setting `SERVER_PPROF_ENABLE` to `true`, the path `/debug/pprof/` becomes available on your server.
+
+Note that by default, everything under `/debug/*` is protected by the `mgmt-secret` (same as the liveness `/-/healthy` endpoint), you need to supply `?mgmt-secret=<secret>` (you can turn this key-auth off via `SERVER_PPROF_ENABLE_MANAGEMENT_KEY_AUTH=false`).
+
+Our defaults are:
+```bash
+SERVER_PPROF_ENABLE=false
+SERVER_PPROF_ENABLE_MANAGEMENT_KEY_AUTH=true
+SERVER_PPROF_RUNTIME_BLOCK_PROFILE_RATE=0
+SERVER_PPROF_RUNTIME_MUTEX_PROFILE_FRACTION=0
+```
+
+You will want to run `pprof` directly out of our development image, as this has all the required tools already installed (including [Graphviz](http://www.graphviz.org/)).
+
+Examples:
+
+```bash
+# The pprof tool to look at the heap profile: 
+go tool pprof "http://localhost:8080/debug/pprof/heap?mgmt-secret=mgmtpass"
+
+# Visualize (Graphviz) the above via '-png' redirecting to a file "out.png"
+go tool pprof -png "http://localhost:8080/debug/pprof/heap?mgmt-secret=mgmtpass" > out.png
+
+# Or to look at a 30-second CPU profile:
+go tool pprof "http://localhost:8080/debug/pprof/profile?seconds=30&mgmt-secret=mgmtpass"
+
+# Or to look at the goroutine blocking profile, after calling runtime.SetBlockProfileRate in your program:
+# SERVER_PPROF_RUNTIME_BLOCK_PROFILE_RATE=1 app server
+go tool pprof "http://localhost:8080/debug/pprof/block?mgmt-secret=mgmtpass"
+
+# Or to look at the holders of contended mutexes, after calling runtime.SetMutexProfileFraction in your program:
+# SERVER_PPROF_RUNTIME_MUTEX_PROFILE_FRACTION=1 app server
+go tool pprof "http://localhost:8080/debug/pprof/mutex?mgmt-secret=mgmtpass"
+
+# The package also exports a handler that serves execution trace data for the "go tool trace" command. To collect a 5-second execution trace:
+wget -O trace.out "http://localhost:8080/debug/pprof/trace?seconds=5&mgmt-secret=mgmtpass"
+go tool trace trace.out
+```
+
+See:
+* https://golang.org/pkg/net/http/pprof/
+* https://software.intel.com/content/www/us/en/develop/blogs/debugging-performance-issues-in-go-programs.html
+* https://jvns.ca/blog/2017/09/24/profiling-go-with-pprof/
+* https://blog.golang.org/pprof
