@@ -29,6 +29,7 @@
     - [`make force-module-name`](#make-force-module-name)
     - [`./docker-helper.sh --rebuild`](#docker-helpersh---rebuild)
     - [New PostgreSQL versions](#new-postgresql-versions)
+  - [Why are our generated files not part of `.gitignore`?](#why-are-our-generated-files-not-part-of-gitignore)
 - [Swagger](#swagger)
   - [How can I authenticate my user though Swagger-UI?](#how-can-i-authenticate-my-user-though-swagger-ui)
   - [How can I write Swagger v2 schemas?](#how-can-i-write-swagger-v2-schemas)
@@ -230,7 +231,9 @@ If you are unsure why a certain folder exists, refer to the `README.md`s in each
 
 ## Your `Makefile` is massive, I don't understand.
 
-Please run `make help` to get an overview of all available make targets. This should print something like the following (as of 2020-09-24).
+![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/makefile_commands.png)
+
+Please run `make help` to get an overview of all available make targets. This should print something like the following (as of 2020-11-03).
 
 ```bash
 make help
@@ -289,6 +292,7 @@ test-by-name                             Run tests, output by testname, print co
 test                                     Run tests, output by package, print coverage.
 tidy                                     (opt) Tidy our go.sum file.
 tools                                    (opt) Install packages as specified in tools.go.
+watch-tests                              Watches .go files and runs package tests on modifications.
 ```
 
 Unless you are debugging this `Makefile`, you won't need any command flagged as `(opt)`, as it's already executed by a more general make target like: `make`, `make all`, `make test`, `make test-by-name`, `make init`, ...
@@ -401,6 +405,24 @@ The easiest way to do so, is to explicitly check for changes within the `docker-
 postgres:
   image: postgres:12.4-alpine # should be the same version as used in .drone.yml, .github/workflows, Dockerfile and live
 ```
+
+## Why are our generated files not part of `.gitignore`?
+
+For convenience and better diffing. 
+* We can't regenerate `/internal/models` without having a PostgreSQL database to introspect.
+* Taking a look on the final `/api/swagger.yml` in the repo should be possible for any developer without having to build anything.
+* Having a repository where it's not possible to just execute `go build ./...` after cloning, feel wrong.
+* Diffing generated code (SQLBoiler in `/internal/models` and go-swagger in `/internal/types`) is possible, we can actually see changes after version updates.
+
+Within the Go ecosystem, this is not a controversal move, it's rather the case.
+
+> Limitations  
+> As mentioned above, the go command is not a general-purpose build tool. In particular, it does not have any facility for generating Go source files during a build, although it does provide go generate, which can automate the creation of Go files before the build. For more advanced build setups, you may need to write a makefile (or a configuration file for the build tool of your choice) to run whatever tool creates the Go files and then check those generated source files into your repository. This is more work for you, the package author, but it is significantly less work for your users, who can use "go get" without needing to obtain and build any additional tools.  
+
+See [About the `go` command](https://www.reddit.com/r/golang/comments/8mbi47/do_you_commit_all_the_generated_code_in_your/) and 
+
+One of the biggest risks with this approach is that local and remote (pre-generated) sources can [become out of sync](https://softwareengineering.stackexchange.com/questions/192113/do-i-check-generated-code-in-to-source-control-or-not). We mitigate this problem through mandadory regeneration and a subsequent [`git diff --exit-code`](https://github.com/allaboutapps/go-starter/blob/master/.github/workflows/build-test.yml#L47) in our CIs.
+
 
 # Swagger
 
