@@ -345,6 +345,8 @@ Usally you should not change the [`/.vscode/extensions`](https://github.com/alla
 
 ## I want to compare or update my project/fork to the latest go-starter `master`.
 
+> **Note**: Merging with the original go-starter repository through this workflow is only possible if you started your new repository with the full git history (cloned/forked and have not used GitHub template repositories, started with a single commit). Otherwise you need to manually merge (see [Pull changes from a template repository](hhttps://stackoverflow.com/questions/56577184/github-pull-changes-from-a-template-repository/56577320) and [Refusing to merge unrelated histories](https://www.educative.io/edpresso/the-fatal-refusing-to-merge-unrelated-histories-git-error)).
+
 You may use the `make git-*` targets (see our [Makefile](https://github.com/allaboutapps/go-starter/blob/master/Makefile)) to easily merge the upstream go-starter git `master` into your current git `HEAD`.
 
 ```bash
