@@ -160,19 +160,23 @@ We typically had an initial specification phase prior to starting a new project.
 
 ### 1. API specification (_Swagger-first_)
 
-We then set out to design the initial RESTful JSON API by writing plain Swagger v2 YAML files. See [`/api`](https://github.com/allaboutapps/go-starter/tree/master/api). As we run within a VSCode devContainer, the [*OpenAPI (Swagger) Editor*](https://marketplace.visualstudio.com/items?itemName=42Crunch.vscode-openapi) extension assists us to define the request/response models/payloads (see [`/api/definitions`](https://github.com/allaboutapps/go-starter/tree/master/api/definitions)) and the actual endpoints (see [`/api/paths`](https://github.com/allaboutapps/go-starter/tree/master/api/paths)). We use the SwaggerUI available at [http://localhost:8081](http://localhost:8081) to get an better overview of what we have already defined (quickly rebuild via **`make swagger`** to see the changes).
+We then set out to design the initial RESTful JSON API by writing plain Swagger v2 YAML files. See [`/api`](https://github.com/allaboutapps/go-starter/tree/master/api). As we run within a VSCode devContainer, the [*OpenAPI (Swagger) Editor*](https://marketplace.visualstudio.com/items?itemName=42Crunch.vscode-openapi) extension assists us to define the request/response models/payloads (see [`/api/definitions`](https://github.com/allaboutapps/go-starter/tree/master/api/definitions)) and the actual endpoints (see [`/api/paths`](https://github.com/allaboutapps/go-starter/tree/master/api/paths)). We use the SwaggerUI available at [http://localhost:8081](http://localhost:8081) to get an better overview of what we have already defined.
+
+Quickly regenerate the main `/api/swagger.yml` and all `/internal/types/*.go` bindings and validations via **`make swagger`** or auto-regenerate on modifications via `make watch-swagger`.
 
 ### 2. ERM specification and migrations (_SQL-first_)
 
 There exist various tools to help you design an ERM ([entity-relationship model](https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model)), we typically just use [Lucidchart](https://app.lucidchart.com/). Please refer to the [PostgreSQL Wiki](https://wiki.postgresql.org/wiki/Design_Tools) for other tools.
 
-Anyhow in the end we require you to specify all database related operations regarding the structure in plain SQL migrations. See [`/migrations`](https://github.com/allaboutapps/go-starter/tree/master/migrations). You may run **`make sql-generate`** anytime to format all `*.sql` files, check for sql syntax errors and apply all migrations from the beginning (a separate `spec` database that only holds the current modelled schema is used for this purpose).
+Anyhow in the end we require you to specify all database related operations regarding the structure in plain SQL migrations. See [`/migrations`](https://github.com/allaboutapps/go-starter/tree/master/migrations).
+
+You may run **`make sql`** anytime to format all `*.sql` files, check for sql syntax errors, apply all migrations from the beginning (a separate `spec` database that only holds the current modelled schema is used for this purpose) and finally write the `internal/models/*.go`. You may also use `make watch-sql` to auto-regenerate on modifications. 
 
 ### 3. Types and models
 
-With your API-spec as Swagger v2 YAML files under `/api` and your PostgreSQL database as SQL files under `/migrations`, you now need to run **`make`**. This triggers various sub-targets including go compilation and linting, but most importantly for us it:
-* runs [`goswagger`](https://goswagger.io/) via `make swagger` to mix all definitions and paths to a single schema, flattens it into a hostable `/api/swagger.yml`, and finally validates and generates Go `structs` and `validation` methods into [`/internal/types`](https://github.com/allaboutapps/go-starter/tree/master/internal/types).
-* runs SQL validation, formatting and introspection via `make sql-generate` to finally generate a tailor-made ORM powered by [SQLBoiler](https://github.com/volatiletech/sqlboiler) available at [`/internal/models`](https://github.com/allaboutapps/go-starter/tree/master/internal/models).
+With your API-spec as Swagger v2 YAML files under `/api` and your PostgreSQL database as SQL files under `/migrations`, you now need to run **`make`**. This triggers various sub-targets including **go compilation** and **linting**, but most importantly for us it starts by:
+* running [`goswagger`](https://goswagger.io/) via `make swagger` to mix all definitions and paths to a single schema, flattens it into a hostable `/api/swagger.yml`, and finally validates and generates Go `structs` and `validation` methods into [`/internal/types`](https://github.com/allaboutapps/go-starter/tree/master/internal/types).
+* running SQL formatting, validation and introspection via `make sql` to finally generate a tailor-made ORM powered by [SQLBoiler](https://github.com/volatiletech/sqlboiler) available at [`/internal/models`](https://github.com/allaboutapps/go-starter/tree/master/internal/models).
 
 We call this our **Swagger-first & SQL-first** philosophy.
 
@@ -231,9 +235,9 @@ If you are unsure why a certain folder exists, refer to the `README.md`s in each
 
 ## Your `Makefile` is massive, I don't understand.
 
-![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/makefile_commands.png)
+[![makefile visualization](https://public.allaboutapps.at/go-starter-wiki/makefile_commands.png)](https://public.allaboutapps.at/go-starter-wiki/makefile_commands.png)
 
-Please run `make help` to get an overview of all available make targets. This should print something like the following (as of 2020-11-03).
+Please run `make help` to get an overview of all available make targets. This should print something like the following (as of 2020-11-04).
 
 ```bash
 make help
@@ -281,8 +285,9 @@ sql-check-structure                      (opt) Runs make sql-check-structure-*.
 sql-check-syntax                         (opt) Checks syntax of all *.sql files.
 sql-drop-all                             Wizard to drop ALL databases: spec, development and tracked by integresql.
 sql-format                               (opt) Formats all *.sql files.
-sql-generate                             (opt) Runs all sql related formats/checks and finally generates internal/models/*.go.
+sql-regenerate                           (opt) Runs sql related checks and finally generates internal/models/*.go.
 sql-reset                                Wizard to drop and create our development database.
+sql                                      Runs sql format, all sql related checks and finally generates internal/models/*.go.
 sql-spec-migrate                         (opt) Applies migrations/*.sql to our spec database.
 sql-spec-reset                           (opt) Drop and creates our spec database.
 swagger-concat                           (opt) Regenerates api/swagger.yml based on api/paths/*.
@@ -292,7 +297,9 @@ test-by-name                             Run tests, output by testname, print co
 test                                     Run tests, output by package, print coverage.
 tidy                                     (opt) Tidy our go.sum file.
 tools                                    (opt) Install packages as specified in tools.go.
-watch-tests                              Watches .go files and runs package tests on modifications.
+watch-sql                                Watches *.sql files in /migrations and runs 'make sql-regenerate' on modifications.
+watch-swagger                            Watches *.yml|yaml|gotmpl files in /api and runs 'make swagger' on modifications.
+watch-tests                              Watches *.go files and runs package tests on modifications.
 ```
 
 Unless you are debugging this `Makefile`, you won't need any command flagged as `(opt)`, as it's already executed by a more general make target like: `make`, `make all`, `make test`, `make test-by-name`, `make init`, ...
