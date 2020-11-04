@@ -17,6 +17,7 @@
     - [Swagger-UI](#swagger-ui)
     - [Mailhog](#mailhog)
     - [IntegreSQL](#integresql)
+  - [What's in your `/migrations`?](#whats-in-your-migrations)
   - [I don't understand the projects' directory layout!](#i-dont-understand-the-projects-directory-layout)
   - [Your `Makefile` is massive, I don't understand.](#your-makefile-is-massive-i-dont-understand)
   - [What's `./docker-helper.sh`?](#whats-docker-helpersh)
@@ -217,6 +218,19 @@ A [Swagger-UI](https://hub.docker.com/r/swaggerapi/swagger-ui/) container was au
 ### IntegreSQL
 
 An [IntegreSQL](https://hub.docker.com/r/allaboutapps/integresql) service is automatically started. It runs in the background to assist your integration test runs with PostgreSQL.
+
+## What's in your `/migrations`?
+
+We already provide some database models for you to extend, we currently cover: 
+  - auth tokens (access-, refresh-, passwordreset-tokens),
+  - a generic auth-related `user` model
+  - an app-specific barebones `app_user_profile` model,
+  - push notification tokens and 
+  - a health check sequence (for performing writeable checks).
+
+The following diagram was generated via [SchemaCrawler](https://www.schemacrawler.com/) (as of 2020-11-04).
+
+[![schema](https://public.allaboutapps.at/go-starter-wiki/dbschema-go-starter.png)](https://public.allaboutapps.at/go-starter-wiki/dbschema-go-starter.png)
 
 ## I don't understand the projects' directory layout!
 
