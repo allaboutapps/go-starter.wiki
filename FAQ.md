@@ -450,6 +450,8 @@ Additional discussions specific to the golang ecosystem can be found at [Reddit]
 
 ## How can I write Swagger v2 schemas?
 
+> An detailed look into supported schema features by [go-swagger](https://github.com/go-swagger) is available here: **[Schema Generation Rules](https://github.com/go-swagger/go-swagger/blob/master/docs/use/models/schemas.md)**.
+
 Anything in the [official spec](https://swagger.io/specification/v2/) is supported. Specifically have a look at the YAML examples in [Basic Structure](https://swagger.io/docs/specification/2-0/basic-structure/) and [Paths and Operations](https://swagger.io/docs/specification/2-0/paths-and-operations/). Just ensure you are still using v2 syntax ([go-swagger](https://github.com/go-swagger/go-swagger) does not support Swagger/OpenAPI v3). 
 
 ## Most RESTful JSON payloads use `camelCase` identifiers, but OAuth2 is `snake_case`?
@@ -486,13 +488,13 @@ See:
 * [Should I use camelCase for OAuth2](https://stackoverflow.com/questions/57831533/should-i-use-camelcase-for-oauth2)
 
 
-
-
 ## How I define a field with multiple types inside a Swagger v2 model?
+
+> An detailed look into supported schema features by [go-swagger](https://github.com/go-swagger) is available here: **[Schema Generation Rules](https://github.com/go-swagger/go-swagger/blob/master/docs/use/models/schemas.md)**.
 
 Since this project currently uses OpenAPI/Swagger 2.0 it lacks the [`oneOf`, `anyOf`, `allOf` and `not` keywords](https://swagger.io/docs/specification/data-models/oneof-anyof-allof-not/).
 
-As a workaround you can use [additionalProperties](https://swagger.io/docs/specification/data-models/dictionaries/) and specify `{}` for it. This makes final struct type an `interface{}` in Go, effectively allowing any type.
+As a workaround you can use [additionalProperties](https://swagger.io/docs/specification/data-models/dictionaries/) and specify `{}` for it (`additionalProperties: {}`). This transforms the final struct type into an Go `interface{}`, effectively allowing any type.
 
 ## `goswagger` generated types/validations use pointers everywhere, shouldn't we avoid that?
 
