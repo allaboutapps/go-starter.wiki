@@ -11,6 +11,7 @@
     - [4. Implement handlers / TDD](#4-implement-handlers--tdd)
   - [What does go-starter depend upon?](#what-does-go-starter-depend-upon)
 - [Code](#code)
+  - [I don't understand the projects' directory layout!](#i-dont-understand-the-projects-directory-layout)
   - [How does our VSCode setup work?](#how-does-our-vscode-setup-work)
   - [What's in your `docker-compose.yml`?](#whats-in-your-docker-composeyml)
     - [PostgreSQL](#postgresql)
@@ -18,7 +19,6 @@
     - [Mailhog](#mailhog)
     - [IntegreSQL](#integresql)
   - [What's in your `/migrations`?](#whats-in-your-migrations)
-  - [I don't understand the projects' directory layout!](#i-dont-understand-the-projects-directory-layout)
   - [Your `Makefile` is massive, I don't understand.](#your-makefile-is-massive-i-dont-understand)
   - [What's `./docker-helper.sh`?](#whats-docker-helpersh)
   - [Which `ENV` variables are possible?](#which-env-variables-are-possible)
@@ -168,6 +168,21 @@ A detailed overview can be found if you skim our [go.mod](https://github.com/all
 
 # Code
 
+## I don't understand the projects' directory layout!
+
+I should be a pretty default layout of a go project as we are based upon [golang-standards/project-layout](https://github.com/golang-standards/project-layout).
+
+If you are unsure why a certain folder exists, refer to the `README.md`s in each subfolder:
+* **[`/api`](https://github.com/allaboutapps/go-starter/tree/master/api)**: OpenAPI/Swagger specs, JSON schema files, protocol definition files.
+* **[`/assets`](https://github.com/allaboutapps/go-starter/tree/master/assets)**: Other assets to go along with your repository (images, logos, etc).
+* **[`/cmd`](https://github.com/allaboutapps/go-starter/tree/master/cmd)**: Main applications for this project. 
+* **[`/docs`](https://github.com/allaboutapps/go-starter/tree/master/docs)**: Design and user documents (in addition to your godoc generated documentation).
+* **[`/internal`](https://github.com/allaboutapps/go-starter/tree/master/internal)**: Private application and library code (**most of your Go code goes here**).
+* **[`/internal/test`](https://github.com/allaboutapps/go-starter/tree/master/internal/test)**: Private application test utilities.
+* **[`/migrations`](https://github.com/allaboutapps/go-starter/tree/master/migrations)**: Database migrations
+* **[`/scripts`](https://github.com/allaboutapps/go-starter/tree/master/scripts)**: Scripts to perform various build, install, analysis, etc operations.
+* **[`/web`](https://github.com/allaboutapps/go-starter/tree/master/web)**: Web application specific components: static web assets and server side templates.
+
 ## How does our VSCode setup work?
 
 > The Visual Studio Code Remote - Containers extension lets you use a Docker container as a full-featured development environment. It allows you to open any folder inside (or mounted into) a container and take advantage of Visual Studio Code's full feature set.
@@ -233,21 +248,6 @@ We already provide some database models for you to extend, we currently cover:
 The following diagram was generated via [SchemaCrawler](https://www.schemacrawler.com/) (as of 2020-11-04).
 
 [![schema](https://public.allaboutapps.at/go-starter-wiki/dbschema-go-starter.png)](https://public.allaboutapps.at/go-starter-wiki/dbschema-go-starter.png)
-
-## I don't understand the projects' directory layout!
-
-I should be a pretty default layout of a go project as we are based upon [golang-standards/project-layout](https://github.com/golang-standards/project-layout).
-
-If you are unsure why a certain folder exists, refer to the `README.md`s in each subfolder:
-* **[`/api`](https://github.com/allaboutapps/go-starter/tree/master/api)**: OpenAPI/Swagger specs, JSON schema files, protocol definition files.
-* **[`/assets`](https://github.com/allaboutapps/go-starter/tree/master/assets)**: Other assets to go along with your repository (images, logos, etc).
-* **[`/cmd`](https://github.com/allaboutapps/go-starter/tree/master/cmd)**: Main applications for this project. 
-* **[`/docs`](https://github.com/allaboutapps/go-starter/tree/master/docs)**: Design and user documents (in addition to your godoc generated documentation).
-* **[`/internal`](https://github.com/allaboutapps/go-starter/tree/master/internal)**: Private application and library code (**most of your Go code goes here**).
-* **[`/internal/test`](https://github.com/allaboutapps/go-starter/tree/master/internal/test)**: Private application test utilities.
-* **[`/migrations`](https://github.com/allaboutapps/go-starter/tree/master/migrations)**: Database migrations
-* **[`/scripts`](https://github.com/allaboutapps/go-starter/tree/master/scripts)**: Scripts to perform various build, install, analysis, etc operations.
-* **[`/web`](https://github.com/allaboutapps/go-starter/tree/master/web)**: Web application specific components: static web assets and server side templates.
 
 ## Your `Makefile` is massive, I don't understand.
 
