@@ -4,14 +4,14 @@
 - [General](#general)
   - [Why should I use this?](#why-should-i-use-this)
   - [Why does this project exist?](#why-does-this-project-exist)
-  - [What does go-starter depend upon?](#what-does-go-starter-depend-upon)
-  - [How does our VSCode setup work?](#how-does-our-vscode-setup-work)
   - [How does our dev workflow work?](#how-does-our-dev-workflow-work)
     - [1. API specification (_Swagger-first_)](#1-api-specification-swagger-first)
     - [2. ERM specification and migrations (_SQL-first_)](#2-erm-specification-and-migrations-sql-first)
     - [3. Types and models](#3-types-and-models)
     - [4. Implement handlers / TDD](#4-implement-handlers--tdd)
+  - [What does go-starter depend upon?](#what-does-go-starter-depend-upon)
 - [Code](#code)
+  - [How does our VSCode setup work?](#how-does-our-vscode-setup-work)
   - [What's in your `docker-compose.yml`?](#whats-in-your-docker-composeyml)
     - [PostgreSQL](#postgresql)
     - [Swagger-UI](#swagger-ui)
@@ -99,65 +99,13 @@ If we encounter new useful things while working on these projects and identify t
 
 Of course, we cannot provide an official guarantee that we will *maintain* this OSS project forever (*best effort* as part of customer project maintenances), **but** we have a strong dedicated team working with this stack in-house day-by-day as part of customer projects (and coming up with ideas to improve it) and it's our very interest to be as transparent and free as possible (as in [MIT License](https://github.com/allaboutapps/go-starter/blob/master/LICENSE)), so you can customize a fork of this project to your liking.  
 
-## What does go-starter depend upon?
-
-Of course, it's not possible for us to build a project like this, without reusing certain functionalities from other great projects. So here are those, that have a big impact on this project:
-
-* [VSCode](https://code.visualstudio.com/)
-  - We evaluated pretty much all available Go IDEs. The thing that sets VSCode apart is its [DevContainers](https://code.visualstudio.com/docs/remote/containers) functionality. We rely on this feature. We want you to work as close as possible to the final production docker container environment. Furthermore it's very nice that the same dev-environment we use, is available to everyone else and easy to setup.
-  - The official go language server [gopls](https://github.com/golang/tools/blob/master/gopls/doc/user.md) is now a first-class citizen in VSCode, its VSCode extension [vscode-go](https://marketplace.visualstudio.com/items?itemName=golang.Go) is now also directly maintained by Google.
-* [SQLBoiler](https://github.com/volatiletech/sqlboiler)
-  - SQLBoiler is a tool to generate a Go ORM tailored to your database schema.
-  - Please check out the [Getting Started videos on YouTube](https://github.com/volatiletech/sqlboiler#videos) to get an idea why this ORM is awesome.
-* [go-swagger](https://github.com/go-swagger/go-swagger)
-  - A golang implementation of Swagger 2.0 (aka OpenAPI 2.0): it knows how to serialize and deserialize swagger specifications.
-  - With our previous Node.js-based stack [aaa-backend-stack](https://github.com/allaboutapps/aaa-backend-stack) we made the mistake to generate a swagger spec from the *actual implementation* (though a middleware). It should be **vice-versa**, we want to generate the types and payload validations **from our hand-written swagger spec** (*Swagger-first*).
-* [allaboutapps/integresql](https://github.com/allaboutapps/integresql)
-  - IntegreSQL manages isolated PostgreSQL databases for your integration tests.
-  - Disclaimer, we are the authors.
-  - We use this utility service to have real PostgreSQL databases that are isolated from each other, easy to setup and optimized for parallel testing.
-* [echo](https://github.com/labstack/echo)
-  - High performance, minimalist Go web framework
-  - Well it's fast as hell, comes with minimal abstractions, not leaking into the whole application service and a joy to use for our engineers.
-* [sql-migrate](https://github.com/rubenv/sql-migrate)
-  - SQL schema migration tool for Go.
-  - Our migrations should be plain SQL (*SQL-first*), auto-wrapped by a transaction. This CLI tool provides everything we need, its migrations-handling is easy to integrate into testing workflows and our final deployment jobs.
-* [cobra](https://github.com/spf13/cobra)
-  - Cobra is both a library for creating powerful modern CLI applications as well as a program to generate applications and command files.
-  - We typically have some scripts in our services that may be manually executed. These should be first-class citizens and compiled into our main-application.
-
-A detailed overview can be found if you skim our [go.mod](https://github.com/allaboutapps/go-starter/blob/master/go.mod), our [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile) and our [docker-compose.yml](https://github.com/allaboutapps/go-starter/blob/master/docker-compose.yml).
-
-## How does our VSCode setup work?
-
-> The Visual Studio Code Remote - Containers extension lets you use a Docker container as a full-featured development environment. It allows you to open any folder inside (or mounted into) a container and take advantage of Visual Studio Code's full feature set.
-Source: [Developing inside a Container](https://code.visualstudio.com/docs/remote/containers)
-
-After installing the extension you need to have an up-to-date version of [Docker](https://docs.docker.com/install/) running. Open the [go-starter](https://github.com/allaboutapps/go-starter) project in VSCode and hit `Remote-Containers: Reopen in Container` after typing CMD+SHIFT+P or click on the yellow button (bottom-left corner).
-
-![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/vscode-devcontainers.png)
-
-When you are finally inside the container, you should be automatically asked to install all additional go tools into the container. This will only be required after container rebuilds as extension installs are cached. If you are not explicitly asked, open the command palette (`CMD+SHIFT+P`) and choose `Go: Install/Update Tools`.
-
-![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/vscode-devcontainers_02.png)
-
-Select all tools.
-
-![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/vscode-devcontainers_03.png)
-
-To check if everything works, you may run a specific test directly in VSCode or use the debugging utils (set a breakpoint).
-
-![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/vscode-devcontainers_04.png)
-
-If you open a terminal inside VSCode, you are automatically attached to the docker container.
-
-![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/vscode-devcontainers_05.png)
-
 ## How does our dev workflow work?
 
 After forking this project, starting docker-compose (`./docker-helper --up`) and setting the module-name (`make init-module-name`), you are ready to start.
 
 We typically had an initial specification phase prior to starting a new project. Meaning, we have a rough understanding about the general requirements, user stories and required database structure (ERM).
+
+[![dev workflow](https://public.allaboutapps.at/go-starter-wiki/devworkflow.png)](https://public.allaboutapps.at/go-starter-wiki/devworkflow.png)
 
 ### 1. API specification (_Swagger-first_)
 
@@ -189,7 +137,61 @@ You then continue to implement the business logic (the `x` in `generated databas
 
 In general we favor integration tests (see any test file utilizing the `WithTestServer` helper) over unit tests. Execute them by running **`make test`** or if you are lazy, just issue **`make all`** to reinitialize, install deps, generate, build, lint, test the whole service. You may also use `make watch-tests` to automatically run package tests after modifications.
 
+## What does go-starter depend upon?
+
+Of course, it's not possible for us to build a project like this, without reusing certain functionalities from other great projects. So here are those, that have a big impact on this project:
+
+* [VSCode](https://code.visualstudio.com/)
+  - We evaluated pretty much all available Go IDEs. The thing that sets VSCode apart is its [DevContainers](https://code.visualstudio.com/docs/remote/containers) functionality. We rely on this feature. We want you to work as close as possible to the final production docker container environment. Furthermore it's very nice that the same dev-environment we use, is available to everyone else and easy to setup.
+  - The official go language server [gopls](https://github.com/golang/tools/blob/master/gopls/doc/user.md) is now a first-class citizen in VSCode, its VSCode extension [vscode-go](https://marketplace.visualstudio.com/items?itemName=golang.Go) is now also directly maintained by Google.
+* [SQLBoiler](https://github.com/volatiletech/sqlboiler)
+  - SQLBoiler is a tool to generate a Go ORM tailored to your database schema.
+  - Please check out the [Getting Started videos on YouTube](https://github.com/volatiletech/sqlboiler#videos) to get an idea why this ORM is awesome.
+* [go-swagger](https://github.com/go-swagger/go-swagger)
+  - A golang implementation of Swagger 2.0 (aka OpenAPI 2.0): it knows how to serialize and deserialize swagger specifications.
+  - With our previous Node.js-based stack [aaa-backend-stack](https://github.com/allaboutapps/aaa-backend-stack) we made the mistake to generate a swagger spec from the *actual implementation* (though a middleware). It should be **vice-versa**, we want to generate the types and payload validations **from our hand-written swagger spec** (*Swagger-first*).
+* [allaboutapps/integresql](https://github.com/allaboutapps/integresql)
+  - IntegreSQL manages isolated PostgreSQL databases for your integration tests.
+  - Disclaimer, we are the authors.
+  - We use this utility service to have real PostgreSQL databases that are isolated from each other, easy to setup and optimized for parallel testing.
+* [echo](https://github.com/labstack/echo)
+  - High performance, minimalist Go web framework
+  - Well it's fast as hell, comes with minimal abstractions, not leaking into the whole application service and a joy to use for our engineers.
+* [sql-migrate](https://github.com/rubenv/sql-migrate)
+  - SQL schema migration tool for Go.
+  - Our migrations should be plain SQL (*SQL-first*), auto-wrapped by a transaction. This CLI tool provides everything we need, its migrations-handling is easy to integrate into testing workflows and our final deployment jobs.
+* [cobra](https://github.com/spf13/cobra)
+  - Cobra is both a library for creating powerful modern CLI applications as well as a program to generate applications and command files.
+  - We typically have some scripts in our services that may be manually executed. These should be first-class citizens and compiled into our main-application.
+
+A detailed overview can be found if you skim our [go.mod](https://github.com/allaboutapps/go-starter/blob/master/go.mod), our [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile) and our [docker-compose.yml](https://github.com/allaboutapps/go-starter/blob/master/docker-compose.yml).
+
 # Code
+
+## How does our VSCode setup work?
+
+> The Visual Studio Code Remote - Containers extension lets you use a Docker container as a full-featured development environment. It allows you to open any folder inside (or mounted into) a container and take advantage of Visual Studio Code's full feature set.
+Source: [Developing inside a Container](https://code.visualstudio.com/docs/remote/containers)
+
+After installing the extension you need to have an up-to-date version of [Docker](https://docs.docker.com/install/) running. Open the [go-starter](https://github.com/allaboutapps/go-starter) project in VSCode and hit `Remote-Containers: Reopen in Container` after typing CMD+SHIFT+P or click on the yellow button (bottom-left corner).
+
+![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/vscode-devcontainers.png)
+
+When you are finally inside the container, you should be automatically asked to install all additional go tools into the container. This will only be required after container rebuilds as extension installs are cached. If you are not explicitly asked, open the command palette (`CMD+SHIFT+P`) and choose `Go: Install/Update Tools`.
+
+![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/vscode-devcontainers_02.png)
+
+Select all tools.
+
+![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/vscode-devcontainers_03.png)
+
+To check if everything works, you may run a specific test directly in VSCode or use the debugging utils (set a breakpoint).
+
+![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/vscode-devcontainers_04.png)
+
+If you open a terminal inside VSCode, you are automatically attached to the docker container.
+
+![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/vscode-devcontainers_05.png)
 
 ## What's in your `docker-compose.yml`?
 
