@@ -170,7 +170,7 @@ A detailed overview can be found if you skim our [go.mod](https://github.com/all
 
 ## I don't understand the projects' directory layout!
 
-I should be a pretty default layout of a go project as we are based upon [golang-standards/project-layout](https://github.com/golang-standards/project-layout).
+It should be a pretty default layout of a go project as we are based upon [golang-standards/project-layout](https://github.com/golang-standards/project-layout).
 
 If you are unsure why a certain folder exists, refer to the `README.md`s in each subfolder:
 * **[`/api`](https://github.com/allaboutapps/go-starter/tree/master/api)**: OpenAPI/Swagger specs, JSON schema files, protocol definition files.
@@ -782,7 +782,11 @@ Typically you either:
 
 ## I need to deploy this on top of Kubernetes!
 
-We currently use the following `.yml` manifest to run 1..n stateless go-starter pods (`app.deployment.yaml`):
+When you want to deploy the resulting `app`-stage Docker image to a k8s cluster, you will typically strive for an architecture like the following (go-starter == *"Backend Pods"*):
+
+[![go-starter on kubernetes](https://app.lucidchart.com/publicSegments/view/dac3d0f0-da97-4504-9143-ccb50c68e17a/image.png)](https://app.lucidchart.com/publicSegments/view/dac3d0f0-da97-4504-9143-ccb50c68e17a/image.png)
+
+We currently use the following `.yml` manifest to the run 1..n replicas of these stateless go-starter pods (`app.deployment.yaml`), which you may use as a template:
 
 ```yaml
 apiVersion: apps/v1
