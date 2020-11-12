@@ -172,14 +172,14 @@ A detailed overview can be found if you skim our [go.mod](https://github.com/all
 There are actually many factors/benefits involved:
 
 - It's not uncommon to work on multiple customer projects in a single month at allaboutapps (even though we try to limit these context switches to the bare minimum). Therefore, it would be a pretty bad experience if you need to manually reinstall the toolset in their specific versions required by the project each time (go versions, go tooling, PostgreSQL version, ...).
-- Developing inside directly inside a Docker container guarantees, that you use the same toolset, that our CI will use to build these images. There are no more excuses why your code builds differently locally versus in our CI.
+- Developing directly inside a Docker container guarantees that you use the very same toolset, which our CI will use to build these images. There are no more excuses why your code builds differently locally versus in our CI.
 - Project-specific upgrades to any toolset dependencies are easily propagated to all team members and just a single `./docker-helper.sh --rebuild` away.
-- With VSCode devContainers, even all IDE operation solely run within the local Docker container, all developers can expect, that their IDE will work the same without manual configuration steps.
+- With VSCode devContainers, even all IDE operation solely run within the local Docker container. All developers can expect that their IDE will work the same without manual configuration steps.
 - We can use the official [`_golang`](https://hub.docker.com/_/golang) Docker image for compilation, no local installation of go (or any other tools apart from Docker) is required.
-- [Twelve-factor apps](https://12factor.net/config) read their configuration from `ENV` variables. Most of our apps are deployed through Kubernetes or docker-compose, both support `ENV` variables as first-class citizen and we want to have the same support/mechanisms locally **without** polluting our local environment variables.
-- We want you to work as close as possible to the final production docker container environment. We can easily add additional required services to the `docker-compose.yml`, e.g. [_redis](https://hub.docker.com/_/redis), [ankane/pghero](https://hub.docker.com/r/ankane/pghero)...
+- [Twelve-factor apps](https://12factor.net/config) read their configuration from `ENV` variables. Most of our apps are deployed through Kubernetes or docker-compose and support `ENV` variables as first-class citizens. We want to have the same support/mechanisms **locally** **without** polluting our host-env.
+- We want you to work as close as possible to the final production docker container environment. We can easily add additional services to the projects' `docker-compose.yml`, e.g. [_redis](https://hub.docker.com/_/redis), [ankane/pghero](https://hub.docker.com/r/ankane/pghero)...
 - We can easily support local development in all three major OSes (MacOS, Windows, Linux) and even support developing directly in your Browser through [GitHub Codespaces](https://github.com/features/codespaces).
-- Docker is **way leaner** than virtual machines, we previously provisioned these local enviroment via [Ansible](https://www.ansible.com/) + [Vagrant](https://www.vagrantup.com/).
+- Docker is **way leaner** than spawning a virtual machine (we previously provisioned these local enviroments via [Ansible](https://www.ansible.com/) + [Vagrant](https://www.vagrantup.com/)).
 
 
 For further reading see:
