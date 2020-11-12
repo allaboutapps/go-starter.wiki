@@ -10,6 +10,7 @@
     - [3. Types and models](#3-types-and-models)
     - [4. Implement handlers / TDD](#4-implement-handlers--tdd)
   - [What does go-starter depend upon?](#what-does-go-starter-depend-upon)
+  - [Why do we need to use Docker containers / VSCode devContainers for local development?](#why-do-we-need-to-use-docker-containers--vscode-devcontainers-for-local-development)
 - [Code](#code)
   - [I don't understand the projects' directory layout!](#i-dont-understand-the-projects-directory-layout)
   - [How does our VSCode setup work?](#how-does-our-vscode-setup-work)
@@ -142,7 +143,7 @@ In general we favor integration tests (see any test file utilizing the `WithTest
 Of course, it's not possible for us to build a project like this, without reusing certain functionalities from other great projects. So here are those, that have a big impact on this project:
 
 * [VSCode](https://code.visualstudio.com/)
-  - We evaluated pretty much all available Go IDEs. The thing that sets VSCode apart is its [DevContainers](https://code.visualstudio.com/docs/remote/containers) functionality. We rely on this feature. We want you to work as close as possible to the final production docker container environment. Furthermore it's very nice that the same dev-environment we use, is available to everyone else and easy to setup.
+  - We evaluated pretty much all available Go IDEs. The thing that sets VSCode apart is its [devContainer](https://code.visualstudio.com/docs/remote/containers) functionality. We rely on this feature. We want you to work as close as possible to the final production docker container environment. Furthermore it's very nice that the same dev-environment we use, is available to everyone else and easy to setup.
   - The official go language server [gopls](https://github.com/golang/tools/blob/master/gopls/doc/user.md) is now a first-class citizen in VSCode, its VSCode extension [vscode-go](https://marketplace.visualstudio.com/items?itemName=golang.Go) is now also directly maintained by Google.
 * [SQLBoiler](https://github.com/volatiletech/sqlboiler)
   - SQLBoiler is a tool to generate a Go ORM tailored to your database schema.
@@ -165,6 +166,26 @@ Of course, it's not possible for us to build a project like this, without reusin
   - We typically have some scripts in our services that may be manually executed. These should be first-class citizens and compiled into our main-application.
 
 A detailed overview can be found if you skim our [go.mod](https://github.com/allaboutapps/go-starter/blob/master/go.mod), our [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile) and our [docker-compose.yml](https://github.com/allaboutapps/go-starter/blob/master/docker-compose.yml).
+
+## Why do we need to use Docker containers / VSCode devContainers for local development?
+
+There are actually many factors/benefits involved:
+
+- It's not uncommon to work on multiple customer projects in a single month at allaboutapps (even though we try to limit these context switches to the bare minimum). Therefore, it would be a pretty bad experience if you need to manually reinstall the toolset in their specific versions required by the project each time (go versions, go tooling, PostgreSQL version, ...).
+- Developing inside directly inside a Docker container guarantees, that you use the same toolset, that our CI will use to build these images. There are no more excuses why your code builds differently locally versus in our CI.
+- Project-specific upgrades to any toolset dependencies are easily propagated to all team members and just a single `./docker-helper.sh --rebuild` away.
+- With VSCode devContainers, even all IDE operation solely run within the local Docker container, all developers can expect, that their IDE will work the same without manual configuration steps.
+- We can use the official [`_golang`](https://hub.docker.com/_/golang) Docker image for compilation, no local installation of go (or any other tools apart from Docker) is required.
+- [Twelve-factor apps](https://12factor.net/config) read their configuration from `ENV` variables. Most of our apps are deployed through Kubernetes or docker-compose, both support `ENV` variables as first-class citizen and we want to have the same support/mechanisms locally **without** polluting our local environment variables.
+- We want you to work as close as possible to the final production docker container environment. We can easily add additional required services to the `docker-compose.yml`, e.g. [_redis](https://hub.docker.com/_/redis), [ankane/pghero](https://hub.docker.com/r/ankane/pghero)...
+- We can easily support local development in all three major OSes (MacOS, Windows, Linux) and even support developing directly in your Browser through [GitHub Codespaces](https://github.com/features/codespaces).
+- Docker is **way leaner** than virtual machines, we previously provisioned these local enviroment via [Ansible](https://www.ansible.com/) + [Vagrant](https://www.vagrantup.com/).
+
+
+For further reading see:
+- [Why I'm obsessed with dev containers](https://dev.to/mattchenderson/why-i-m-obsessed-with-dev-containers-2pf7) and [Hands-On with VSCode & "Dev Containers"](https://dev.to/mcastellin/hands-on-with-vscode-dev-containers-33bf)
+- [Getting Started With Dev Containers](https://medium.com/@stoz_das/getting-started-with-dev-containers-ad22a293037f)
+- [Try Out Development Containers: Go](https://github.com/Microsoft/vscode-remote-try-go)
 
 # Code
 
