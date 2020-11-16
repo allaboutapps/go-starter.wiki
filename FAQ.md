@@ -12,11 +12,12 @@
   - [What does go-starter depend upon?](#what-does-go-starter-depend-upon)
   - [Why do we need to use Docker containers / VSCode devContainers for local development?](#why-do-we-need-to-use-docker-containers--vscode-devcontainers-for-local-development)
 - [Local development setup](#local-development-setup)
-  - [How does our VSCode setup work?](#how-does-our-vscode-setup-work)
-  - [Docker for Desktop (Windows / MacOS)](#docker-for-desktop-windows--macos)
-  - [WSL2 (Windows)](#wsl2-windows)
+  - [WSL2 (Windows only)](#wsl2-windows-only)
     - [Use `~`, **not** `/mnt/c`!](#use--not-mntc)
     - [Provide your own `%USERPROFILE%\.wslconfig`.](#provide-your-own-userprofilewslconfig)
+    - [Use the new Windows Terminal](#use-the-new-windows-terminal)
+  - [Docker for Desktop (Windows / MacOS only)](#docker-for-desktop-windows--macos-only)
+  - [How does our VSCode setup work?](#how-does-our-vscode-setup-work)
 - [Code](#code)
   - [I don't understand the projects' directory layout!](#i-dont-understand-the-projects-directory-layout)
   - [What's in your `docker-compose.yml`?](#whats-in-your-docker-composeyml)
@@ -193,6 +194,82 @@ For further reading see:
 
 # Local development setup
 
+Working locally on Linux and MacOS is pretty straight forward, enabling WSL2 on Windows 10 is not. Therefore we provide some guides here.
+
+## WSL2 (Windows only)
+
+> How does this work? It's slow, what am I doing wrong?
+
+You may follow the [VSCode WSL2 Guide](https://code.visualstudio.com/blogs/2020/07/01/containers-wsl) directly as it's pretty straight forward.
+
+Setup [WSL2 on Windows10](https://docs.microsoft.com/en-us/windows/wsl/wsl-config#wsl-2-settings) and use the latest stable [Docker for Windows release](https://docs.docker.com/docker-for-windows/wsl/). Ensure that "Use the WSL2 based engine" in Docker Desktop for Windows is selected.
+
+![wsl2 activated in docker desktop](https://public.allaboutapps.at/go-starter-wiki/wsl2_docker_for_win.png)
+
+After that setting this up and installing the **Docker Desktop - WSL Integration** in VSCode, you should be able to check your installation by typing `wsl -l -v` into the Windows commandline.
+![wsl2 installed](https://public.allaboutapps.at/go-starter-wiki/wsl2_installed.png)
+
+Finally launch a new Ubuntu terminal from the Windows Start menu.
+
+![wsl2 launch ubuntu](https://public.allaboutapps.at/go-starter-wiki/wsl2_launch_ubuntu.png)
+
+```bash
+# wsl
+
+# ensure you are *not* within /c/mnt, instead at ~!
+pwd
+
+# clone the repo (requires apt-get install git)
+git clone git@github.com:allaboutapps/go-starter.git my-service
+cd my-service
+
+# opens VSCode in the Linux home connected through the WSL extension
+code .
+
+# Now select reopen in container in VSCode or run `./docker-helper --up` directly...
+```
+
+![wsl2 vscode](https://public.allaboutapps.at/go-starter-wiki/wsl2_vscode.png)
+
+We have some additional recommandations regarding working with WSL2 in the following paragraphs.
+
+### Use `~`, **not** `/mnt/c`!
+
+Do **not** use Docker for Windows in `/mnt/c` (the Windows host mount)! Instead run **everything** through WSL2 (`git clone` e.g. git clone from the Linux subsystem) by creating a folder inside your Linux home directory at `~`.
+
+It's possible to directly access the WSL2 Ubuntu system and your Linux volume mounted project in Windows Explorer by accessing `\\wsl$` e.g. `\\wsl$\Ubuntu-20.04\home\`.
+
+![wsl2 explorer](https://public.allaboutapps.at/go-starter-wiki/wsl2_explorer.png)
+
+See:
+* [Issue: Docker Desktop 2.3.02 host volume mount performance](https://github.com/docker/for-win/issues/6742) (includes benchmarks)
+* [Develop with Docker and WSL 2](https://docs.docker.com/docker-for-windows/wsl/#develop-with-docker-and-wsl-2)
+
+### Provide your own `%USERPROFILE%\.wslconfig`.
+
+Set assignable memory in `%USERPROFILE%\.wslconfig` to half of your total available RAM.
+
+![wsl](https://public.allaboutapps.at/go-starter-wiki/wslconfig.png)
+
+See:
+* [https://docs.microsoft.com/en-us/windows/wsl/wsl-config#wsl-2-settings](WSL2 settings)
+
+### Use the new Windows Terminal
+
+Install the new [Windows Terminal](https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701?activetab=pivot:overviewtab) from the Microsoft Store as it's way nicer to work with.
+
+## Docker for Desktop (Windows / MacOS only)
+
+> Recommended Docker settings, I'm running out of memory/disk? 
+
+If for instance: 
+* Some test cases fail with no error message but when using `go test ./...` (without `-race`) the test cases work just fine
+* You are getting strange database issues or cannot create additional databases
+
+It may be because of too little RAM in the Docker Linux VM or you no longer have disk space available. Try increasing your and disk image size to avoid this problem. We generally recommend that you assign **at least 4 vCPUs, 6GB memory and 40GB disk space**!
+
+![docker_vm_increase_mem](https://public.allaboutapps.at/go-starter-wiki/docker_vm_increase_mem.png)
+
 ## How does our VSCode setup work?
 
 > The Visual Studio Code Remote - Containers extension lets you use a Docker container as a full-featured development environment. It allows you to open any folder inside (or mounted into) a container and take advantage of Visual Studio Code's full feature set.
@@ -217,64 +294,6 @@ To check if everything works, you may run a specific test directly in VSCode or 
 If you open a terminal inside VSCode, you are automatically attached to the docker container.
 
 ![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/vscode-devcontainers_05.png)
-
-## Docker for Desktop (Windows / MacOS)
-
-> Recommended Docker settings, I'm running out of memory/disk? 
-
-If for instance: 
-* Some test cases fail with no error message but when using `go test ./...` (without `-race`) the test cases work just fine
-* You are getting strange database issues or cannot create additional databases
-
-It may be because of too little RAM in the Docker Linux VM or you no longer have disk space available. Try increasing your and disk image size to avoid this problem. We generally recommend that you assign **at least 4 vCPUs, 6GB memory and 40GB disk space**!
-
-![docker_vm_increase_mem](https://public.allaboutapps.at/go-starter-wiki/docker_vm_increase_mem.png)
-
-## WSL2 (Windows)
-
-> How does this work? It's slow, what am I doing wrong?
-
-You may follow the [VSCode WSL2 Guide](https://code.visualstudio.com/blogs/2020/07/01/containers-wsl) directly as it's pretty straight forward.
-
-Setup [WSL2 on Windows10](https://docs.microsoft.com/en-us/windows/wsl/wsl-config#wsl-2-settings) and use the latest stable [Docker for Windows release](https://docs.docker.com/docker-for-windows/wsl/).
-
-After that setting this up and installing the **Docker Desktop - WSL Integration** in VSCode, you should be able to launch a new Ubuntu terminal from Windows or by typing `wsl` into the commandline.
-
-```bash
-# wsl
-
-# ensure you are *not* within /c/mnt, instead at ~!
-pwd
-
-# clone the repo
-git clone git@github.com:allaboutapps/go-starter.git my-service
-cd my-service
-
-# opens VSCode in the Linux home connected through the WSL extension
-code .
-
-# Now select reopen in container in VSCode
-```
-
-Additionally, we have the following recommandations
-
-### Use `~`, **not** `/mnt/c`!
-
-Do **not** use Docker for Windows in with `/mnt/c` (the Windows host mount)! Instead run **everything** through WSL2 (`git clone` e.g. git clone from the Linux subsystem) by creating a folder inside your Linux home directory at `~`.
-
-See:
-* [Issue: Docker Desktop 2.3.02 host volume mount performance](https://github.com/docker/for-win/issues/6742) (includes benchmarks)
-* [Develop with Docker and WSL 2](https://docs.docker.com/docker-for-windows/wsl/#develop-with-docker-and-wsl-2)
-
-### Provide your own `%USERPROFILE%\.wslconfig`.
-
-Set assignable memory in `%USERPROFILE%\.wslconfig` to half of your total available RAM.
-
-![wsl](https://public.allaboutapps.at/go-starter-wiki/wslconfig.png)
-
-See:
-* [https://docs.microsoft.com/en-us/windows/wsl/wsl-config#wsl-2-settings](WSL2 settings)
-
 
 # Code
 
