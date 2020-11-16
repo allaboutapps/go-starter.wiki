@@ -3,6 +3,8 @@
 > *I didn't have time to write a short letter, so I wrote a long one instead.*  
 > [Blaise Pascal / Mark Twain](https://www.quora.com/Who-wrote-the-quote-If-I-had-more-time-I-would-have-written-you-a-shorter-letter)
 
+---
+
 - [Frequently Asked Questions](#frequently-asked-questions)
 - [General](#general)
   - [Why should I use this?](#why-should-i-use-this)
@@ -76,6 +78,8 @@
   - [My final image fails with `\"CMD\": executable file not found in $PATH"` or file not found?](#my-final-image-fails-with-cmd-executable-file-not-found-in-path-or-file-not-found)
   - [I need to deploy this on top of Kubernetes!](#i-need-to-deploy-this-on-top-of-kubernetes)
   - [I need to (remotely) pprof my running service!](#i-need-to-remotely-pprof-my-running-service)
+
+---
 
 # General
 
