@@ -11,9 +11,14 @@
     - [4. Implement handlers / TDD](#4-implement-handlers--tdd)
   - [What does go-starter depend upon?](#what-does-go-starter-depend-upon)
   - [Why do we need to use Docker containers / VSCode devContainers for local development?](#why-do-we-need-to-use-docker-containers--vscode-devcontainers-for-local-development)
+- [Local development setup](#local-development-setup)
+  - [How does our VSCode setup work?](#how-does-our-vscode-setup-work)
+  - [Docker for Desktop (Windows / MacOS)](#docker-for-desktop-windows--macos)
+  - [WSL2 (Windows)](#wsl2-windows)
+    - [Use `~`, **not** `/mnt/c`!](#use--not-mntc)
+    - [Provide your own `%USERPROFILE%\.wslconfig`.](#provide-your-own-userprofilewslconfig)
 - [Code](#code)
   - [I don't understand the projects' directory layout!](#i-dont-understand-the-projects-directory-layout)
-  - [How does our VSCode setup work?](#how-does-our-vscode-setup-work)
   - [What's in your `docker-compose.yml`?](#whats-in-your-docker-composeyml)
     - [PostgreSQL](#postgresql)
     - [Swagger-UI](#swagger-ui)
@@ -56,7 +61,6 @@
   - [How do I get the current environment?](#how-do-i-get-the-current-environment)
   - [How can I see request or response headers, payloads and query parameters for my debugging purposes?](#how-can-i-see-request-or-response-headers-payloads-and-query-parameters-for-my-debugging-purposes)
   - [`404` Not found. But I've implemented that handler/route?!](#404-not-found-but-ive-implemented-that-handlerroute)
-  - [Windows/MacOS: `make test` fails with no error but `go test ./...` works just fine?](#windowsmacos-make-test-fails-with-no-error-but-go-test--works-just-fine)
 - [Deployment](#deployment)
   - [What are the limitations of your demo environment?](#what-are-the-limitations-of-your-demo-environment)
   - [How can I `docker build` and `docker run` the final image?](#how-can-i-docker-build-and-docker-run-the-final-image)
@@ -187,22 +191,7 @@ For further reading see:
 - [Getting Started With Dev Containers](https://medium.com/@stoz_das/getting-started-with-dev-containers-ad22a293037f)
 - [Try Out Development Containers: Go](https://github.com/Microsoft/vscode-remote-try-go)
 
-# Code
-
-## I don't understand the projects' directory layout!
-
-It should be a pretty default layout of a go project as we are based upon [golang-standards/project-layout](https://github.com/golang-standards/project-layout).
-
-If you are unsure why a certain folder exists, refer to the `README.md`s in each subfolder:
-* **[`/api`](https://github.com/allaboutapps/go-starter/tree/master/api)**: OpenAPI/Swagger specs, JSON schema files, protocol definition files.
-* **[`/assets`](https://github.com/allaboutapps/go-starter/tree/master/assets)**: Other assets to go along with your repository (images, logos, etc).
-* **[`/cmd`](https://github.com/allaboutapps/go-starter/tree/master/cmd)**: Main applications for this project. 
-* **[`/docs`](https://github.com/allaboutapps/go-starter/tree/master/docs)**: Design and user documents (in addition to your godoc generated documentation).
-* **[`/internal`](https://github.com/allaboutapps/go-starter/tree/master/internal)**: Private application and library code (**most of your Go code goes here**).
-* **[`/internal/test`](https://github.com/allaboutapps/go-starter/tree/master/internal/test)**: Private application test utilities.
-* **[`/migrations`](https://github.com/allaboutapps/go-starter/tree/master/migrations)**: Database migrations
-* **[`/scripts`](https://github.com/allaboutapps/go-starter/tree/master/scripts)**: Scripts to perform various build, install, analysis, etc operations.
-* **[`/web`](https://github.com/allaboutapps/go-starter/tree/master/web)**: Web application specific components: static web assets and server side templates.
+# Local development setup
 
 ## How does our VSCode setup work?
 
@@ -228,6 +217,81 @@ To check if everything works, you may run a specific test directly in VSCode or 
 If you open a terminal inside VSCode, you are automatically attached to the docker container.
 
 ![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/vscode-devcontainers_05.png)
+
+## Docker for Desktop (Windows / MacOS)
+
+> Recommended Docker settings, I'm running out of memory/disk? 
+
+If for instance: 
+* Some test cases fail with no error message but when using `go test ./...` (without `-race`) the test cases work just fine
+* You are getting strange database issues or cannot create additional databases
+
+It may be because of too little RAM in the Docker Linux VM or you no longer have disk space available. Try increasing your and disk image size to avoid this problem. We generally recommend that you assign **at least 4 vCPUs, 6GB memory and 40GB disk space**!
+
+![docker_vm_increase_mem](https://public.allaboutapps.at/go-starter-wiki/docker_vm_increase_mem.png)
+
+## WSL2 (Windows)
+
+> How does this work? It's slow, what am I doing wrong?
+
+You may follow the [VSCode WSL2 Guide](https://code.visualstudio.com/blogs/2020/07/01/containers-wsl) directly as it's pretty straight forward.
+
+Setup [WSL2 on Windows10](https://docs.microsoft.com/en-us/windows/wsl/wsl-config#wsl-2-settings) and use the latest stable [Docker for Windows release](https://docs.docker.com/docker-for-windows/wsl/).
+
+After that setting this up and installing the **Docker Desktop - WSL Integration** in VSCode, you should be able to launch a new Ubuntu terminal from Windows or by typing `wsl` into the commandline.
+
+```bash
+# wsl
+
+# ensure you are *not* within /c/mnt, instead at ~!
+pwd
+
+# clone the repo
+git clone git@github.com:allaboutapps/go-starter.git my-service
+cd my-service
+
+# opens VSCode in the Linux home connected through the WSL extension
+code .
+
+# Now select reopen in container in VSCode
+```
+
+Additionally, we have the following recommandations
+
+### Use `~`, **not** `/mnt/c`!
+
+Do **not** use Docker for Windows in with `/mnt/c` (the Windows host mount)! Instead run **everything** through WSL2 (`git clone` e.g. git clone from the Linux subsystem) by creating a folder inside your Linux home directory at `~`.
+
+See:
+* [Issue: Docker Desktop 2.3.02 host volume mount performance](https://github.com/docker/for-win/issues/6742) (includes benchmarks)
+* [Develop with Docker and WSL 2](https://docs.docker.com/docker-for-windows/wsl/#develop-with-docker-and-wsl-2)
+
+### Provide your own `%USERPROFILE%\.wslconfig`.
+
+Set assignable memory in `%USERPROFILE%\.wslconfig` to half of your total available RAM.
+
+![wsl](https://public.allaboutapps.at/go-starter-wiki/wslconfig.png)
+
+See:
+* [https://docs.microsoft.com/en-us/windows/wsl/wsl-config#wsl-2-settings](WSL2 settings)
+
+
+# Code
+
+## I don't understand the projects' directory layout!
+
+It should be a pretty default layout of a go project as we are based upon [golang-standards/project-layout](https://github.com/golang-standards/project-layout).
+
+If you are unsure why a certain folder exists, refer to the `README.md`s in each subfolder:
+* **[`/api`](https://github.com/allaboutapps/go-starter/tree/master/api)**: OpenAPI/Swagger specs, JSON schema files, protocol definition files.
+* **[`/assets`](https://github.com/allaboutapps/go-starter/tree/master/assets)**: Other assets to go along with your repository (images, logos, etc).
+* **[`/cmd`](https://github.com/allaboutapps/go-starter/tree/master/cmd)**: Main applications for this project. 
+* **[`/docs`](https://github.com/allaboutapps/go-starter/tree/master/docs)**: Design and user documents (in addition to your godoc generated documentation).
+* **[`/internal`](https://github.com/allaboutapps/go-starter/tree/master/internal)**: Private application and library code (**most of your Go code goes here**).
+* **[`/internal/test`](https://github.com/allaboutapps/go-starter/tree/master/internal/test)**: Private application test utilities.
+* **[`/migrations`](https://github.com/allaboutapps/go-starter/tree/master/migrations)**: Database migrations
+* **[`/scripts`](https://github.com/allaboutapps/go-starter/tree/master/scripts)**: Scripts to perform various build, install, analysis, etc operations.
+* **[`/web`](https://github.com/allaboutapps/go-starter/tree/master/web)**: Web application specific components: static web assets and server side templates.
 
 ## What's in your `docker-compose.yml`?
 
@@ -701,11 +765,6 @@ An implemented handler to attach to `/internal/api/handlers/handlers.go` should 
 
 Also see our go generate script [/scripts/handlers/gen_handlers.go](https://github.com/allaboutapps/go-starter/blob/master/scripts/handlers/gen_handlers.go).
 
-## Windows/MacOS: `make test` fails with no error but `go test ./...` works just fine?
-
-If some test cases fail with no error message but when using `go test ./...` (without `-race`) the test cases work just fine, it may be because of too little RAM in the Docker VM. Try adding RAM to avoid this problem.
-
-![docker_vm_increase_mem](https://public.allaboutapps.at/go-starter-wiki/docker_vm_increase_mem.png)
 
 # Deployment
 
