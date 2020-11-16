@@ -203,7 +203,9 @@ For further reading see:
 
 # Local development setup
 
-Working locally on Linux and MacOS is pretty straight forward, enabling WSL2 on Windows 10 is not. Therefore we provide some guides here.
+Opening our project through [VSCode devContainers](https://code.visualstudio.com/docs/remote/containers) gets explained step-by-step in this section and is relevant for **all host platforms** (Linux, MacOS, Windows).
+
+Setuping a local development environment with Docker containers especially should typically be straight forward (at least on Linux and MacOS). Enabling [WSL2 on Windows](https://code.visualstudio.com/blogs/2020/07/01/containers-wsl) is not, therefore we provide some guidance here first.
 
 ## WSL2 (Windows only)
 
@@ -211,7 +213,7 @@ Working locally on Linux and MacOS is pretty straight forward, enabling WSL2 on 
 
 You may follow the [VSCode WSL2 Guide](https://code.visualstudio.com/blogs/2020/07/01/containers-wsl) directly as it's pretty straight forward.
 
-Setup [WSL2 on Windows10](https://docs.microsoft.com/en-us/windows/wsl/wsl-config#wsl-2-settings) and use the latest stable [Docker Desktop for Windows release](https://docs.docker.com/docker-for-windows/wsl/). Ensure that "Use the WSL2 based engine" in Docker Desktop for Windows is applied.
+Setup [WSL2 on Windows 10](https://docs.microsoft.com/en-us/windows/wsl/wsl-config#wsl-2-settings) and use the latest stable [Docker Desktop for Windows release](https://docs.docker.com/docker-for-windows/wsl/). Ensure that "Use the WSL2 based engine" in Docker Desktop for Windows is applied.
 
 ![wsl2 activated in docker desktop](https://public.allaboutapps.at/go-starter-wiki/wsl2_docker_for_win.png)
 
