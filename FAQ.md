@@ -270,6 +270,8 @@ The following diagram was generated via [SchemaCrawler](https://www.schemacrawle
 
 [![schema](https://public.allaboutapps.at/go-starter-wiki/dbschema-go-starter.png)](https://public.allaboutapps.at/go-starter-wiki/dbschema-go-starter.png)
 
+To easily (re-)generate such a pdf/png diagramm on your local host machine, please visit *[`/docs/schemacrawler`](https://github.com/allaboutapps/go-starter/tree/master/docs/schemacrawler)* for the specific `docker run` commands.
+
 ## Your `Makefile` is massive, I don't understand.
 
 [![makefile visualization](https://public.allaboutapps.at/go-starter-wiki/makefile_commands.png)](https://public.allaboutapps.at/go-starter-wiki/makefile_commands.png)
