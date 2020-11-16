@@ -202,12 +202,14 @@ Working locally on Linux and MacOS is pretty straight forward, enabling WSL2 on 
 
 You may follow the [VSCode WSL2 Guide](https://code.visualstudio.com/blogs/2020/07/01/containers-wsl) directly as it's pretty straight forward.
 
-Setup [WSL2 on Windows10](https://docs.microsoft.com/en-us/windows/wsl/wsl-config#wsl-2-settings) and use the latest stable [Docker for Windows release](https://docs.docker.com/docker-for-windows/wsl/). Ensure that "Use the WSL2 based engine" in Docker Desktop for Windows is selected.
+Setup [WSL2 on Windows10](https://docs.microsoft.com/en-us/windows/wsl/wsl-config#wsl-2-settings) and use the latest stable [Docker Desktop for Windows release](https://docs.docker.com/docker-for-windows/wsl/). Ensure that "Use the WSL2 based engine" in Docker Desktop for Windows is applied.
 
 ![wsl2 activated in docker desktop](https://public.allaboutapps.at/go-starter-wiki/wsl2_docker_for_win.png)
 
-After that setting this up and installing the **Docker Desktop - WSL Integration** in VSCode, you should be able to check your installation by typing `wsl -l -v` into the Windows commandline.
+After setting this up you should be able to check your installation by typing `wsl -l -v` into the Windows commandline.
 ![wsl2 installed](https://public.allaboutapps.at/go-starter-wiki/wsl2_installed.png)
+
+If you now open VSCode it should furthermore recommend you to install **Docker Desktop - WSL Integration**.
 
 Finally launch a new Ubuntu terminal from the Windows Start menu.
 
@@ -235,11 +237,13 @@ We have some additional recommandations regarding working with WSL2 in the follo
 
 ### Use `~`, **not** `/mnt/c`!
 
-Do **not** use Docker for Windows in `/mnt/c` (the Windows host mount)! Instead run **everything** through WSL2 (`git clone` e.g. git clone from the Linux subsystem) by creating a folder inside your Linux home directory at `~`.
+Do **not** use anything that's related to Docker in `/mnt/c` (the Windows host mount)! Instead run **everything** through WSL2 (e.g. always git clone from the Linux/WSL2 subsystem) by creating a subfolder inside your Linux home directory at `~`.
 
-It's possible to directly access the WSL2 Ubuntu system and your Linux volume mounted project in Windows Explorer by accessing `\\wsl$` e.g. `\\wsl$\Ubuntu-20.04\home\`.
+It's still possible to directly access the WSL2 Ubuntu system and your Linux volume mounted project through Windows Explorer by accessing `\\wsl$` e.g. `\\wsl$\Ubuntu-20.04\home\`.
 
 ![wsl2 explorer](https://public.allaboutapps.at/go-starter-wiki/wsl2_explorer.png)
+
+If you don't to this, your performance will suffer!
 
 See:
 * [Issue: Docker Desktop 2.3.02 host volume mount performance](https://github.com/docker/for-win/issues/6742) (includes benchmarks)
@@ -247,7 +251,7 @@ See:
 
 ### Provide your own `%USERPROFILE%\.wslconfig`.
 
-Set assignable memory in `%USERPROFILE%\.wslconfig` to half of your total available RAM.
+Set assignable memory in `%USERPROFILE%\.wslconfig` to half of your total available RAM (otherwise it's 80% of your total memory by default).
 
 ![wsl](https://public.allaboutapps.at/go-starter-wiki/wslconfig.png)
 
@@ -263,10 +267,10 @@ Install the new [Windows Terminal](https://www.microsoft.com/en-us/p/windows-ter
 > Recommended Docker settings, I'm running out of memory/disk? 
 
 If for instance: 
-* Some test cases fail with no error message but when using `go test ./...` (without `-race`) the test cases work just fine
-* You are getting strange database issues or cannot create additional databases
+* Some test cases fail with no error message but when using `go test ./...` (without `-race`) the test cases work just fine...
+* You are getting strange database issues or cannot create additional databases...
 
-It may be because of too little RAM in the Docker Linux VM or you no longer have disk space available. Try increasing your and disk image size to avoid this problem. We generally recommend that you assign **at least 4 vCPUs, 6GB memory and 40GB disk space**!
+It may be because of too little RAM in the Docker Linux VM or you no longer have disk space available. Try increasing your memory and disk image size to avoid this problem. We generally recommend that you assign **at least 4 vCPUs, 6GB memory and 40GB disk space** to Docker Desktop!
 
 ![docker_vm_increase_mem](https://public.allaboutapps.at/go-starter-wiki/docker_vm_increase_mem.png)
 
@@ -275,7 +279,7 @@ It may be because of too little RAM in the Docker Linux VM or you no longer have
 > The Visual Studio Code Remote - Containers extension lets you use a Docker container as a full-featured development environment. It allows you to open any folder inside (or mounted into) a container and take advantage of Visual Studio Code's full feature set.
 Source: [Developing inside a Container](https://code.visualstudio.com/docs/remote/containers)
 
-After installing the extension you need to have an up-to-date version of [Docker](https://docs.docker.com/install/) running. Open the [go-starter](https://github.com/allaboutapps/go-starter) project in VSCode and hit `Remote-Containers: Reopen in Container` after typing CMD+SHIFT+P or click on the yellow button (bottom-left corner).
+After installing the extension you need to have an up-to-date version of [Docker](https://docs.docker.com/install/) running. Open the [go-starter](https://github.com/allaboutapps/go-starter) project in VSCode (on Windows by running `code .` in the project root in your WSL2 connected terminal) and hit `Remote-Containers: Reopen in Container` after typing CMD+SHIFT+P or click on the yellow button (bottom-left corner).
 
 ![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/vscode-devcontainers.png)
 
