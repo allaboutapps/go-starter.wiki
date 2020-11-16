@@ -19,8 +19,8 @@
 - [Local development setup](#local-development-setup)
   - [WSL2 (Windows only)](#wsl2-windows-only)
     - [Use `~`, **not** `/mnt/c`!](#use--not-mntc)
-    - [Use the new Windows Terminal](#use-the-new-windows-terminal)
-    - [Provide your own `%USERPROFILE%\.wslconfig`.](#provide-your-own-userprofilewslconfig)
+    - [(Optional) Use the new Windows Terminal](#optional-use-the-new-windows-terminal)
+    - [(Optional) Provide your own `%USERPROFILE%\.wslconfig`.](#optional-provide-your-own-userprofilewslconfig)
   - [Docker for Desktop (Windows / MacOS only)](#docker-for-desktop-windows--macos-only)
   - [How does our VSCode setup work?](#how-does-our-vscode-setup-work)
 - [Code](#code)
@@ -246,23 +246,23 @@ We have some additional recommendations regarding working with WSL2 in the follo
 
 ### Use `~`, **not** `/mnt/c`!
 
-Do **not** store anything that's related to Docker in `/mnt/c` (the Windows host mount)! Instead store **everything** in the WSL2 Ubuntu subsystem and run all your host-related commands from there (e.g. always `git clone` from the Linux/WSL2 subsystem, run `./docker-helper --up` from there). To this creating a subfolder inside your Linux home directory at `~`.
+Do **not** store anything that's related to Docker in `/mnt/c` (the Windows host mount)! Instead store **everything** in the WSL2 Ubuntu subsystem and run all your host-related commands from within WSL2 (e.g. always `git clone` from the Linux/WSL2 subsystem, run `./docker-helper --up` from within it). Do this by creating a subfolder inside your **Linux home directory** at `~/**`.
 
-It's still possible to directly access the full WSL2 Ubuntu subsystem and your Linux volume mounted project through Windows Explorer by accessing `\\wsl$` e.g. `\\wsl$\Ubuntu-20.04\home\`.
+It's still possible to directly access the full WSL2 Ubuntu subsystem and your (Linux volume mounted) project through Windows Explorer by accessing `\\wsl$` e.g. `\\wsl$\Ubuntu-20.04\home\<YOUR_PROJECT>`.
 
 ![wsl2 explorer](https://public.allaboutapps.at/go-starter-wiki/wsl2_explorer.png)
 
-If you don't to this, your performance will suffer!
+If you don't to this (and instead work from `/mnt/c/**`), **performance will suffer**.
 
 See:
 * [Issue: Docker Desktop 2.3.02 host volume mount performance](https://github.com/docker/for-win/issues/6742) (includes benchmarks)
 * [Develop with Docker and WSL 2](https://docs.docker.com/docker-for-windows/wsl/#develop-with-docker-and-wsl-2)
 
-### Use the new Windows Terminal
+### (Optional) Use the new Windows Terminal
 
-Install the new [Windows Terminal](https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701?activetab=pivot:overviewtab) from the Microsoft Store as it's way nicer to work with.
+Install the new [Windows Terminal](https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701?activetab=pivot:overviewtab) from the Microsoft Store, it's way userfriendlier to work with.
 
-### Provide your own `%USERPROFILE%\.wslconfig`.
+### (Optional) Provide your own `%USERPROFILE%\.wslconfig`.
 
 Set assignable memory in `%USERPROFILE%\.wslconfig` to half of your total available RAM (otherwise it's 80% of your total memory by default).
 
@@ -288,11 +288,17 @@ It may be because of too little RAM in the Docker Linux VM or you no longer have
 > The Visual Studio Code Remote - Containers extension lets you use a Docker container as a full-featured development environment. It allows you to open any folder inside (or mounted into) a container and take advantage of Visual Studio Code's full feature set.
 Source: [Developing inside a Container](https://code.visualstudio.com/docs/remote/containers)
 
-After installing the extension you need to have an up-to-date version of [Docker](https://docs.docker.com/install/) running. Open the [go-starter](https://github.com/allaboutapps/go-starter) project in VSCode (on Windows by running `code .` in the project root in your WSL2 connected terminal) and hit `Remote-Containers: Reopen in Container` after typing CMD+SHIFT+P or click on the yellow button (bottom-left corner).
+So you have an up-to-date version of [Docker](https://docs.docker.com/install/) (stable) running and installed the *VSCode Remote - Containers* extension. 
+
+Open the [go-starter](https://github.com/allaboutapps/go-starter) project (or your go-starter fork) in VSCode (by running `code .` in the project root - on Windows do this in your WSL2 connected terminal) and either:
+* hit `Remote-Containers: Reopen in Container` through the command palette (`CMD+SHIFT+P`)
+* **or** click on the yellow button (bottom-left corner).
 
 ![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/vscode-devcontainers.png)
 
-When you are finally inside the container, you should be automatically asked to install all additional go tools into the container. This will only be required after container rebuilds as extension installs are cached. If you are not explicitly asked, open the command palette (`CMD+SHIFT+P`) and choose `Go: Install/Update Tools`.
+The containers now spin up (if you previously already started by via `./docker-helper.sh --up`, you are immediately attached to it).
+
+When you are finally inside the container, you should be automatically asked to install all additional go tools into the container. This will only be required after container rebuilds (extension installs are cached). If you are not explicitly asked, open the command palette (`CMD+SHIFT+P`) and choose `Go: Install/Update Tools`.
 
 ![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/vscode-devcontainers_02.png)
 
@@ -304,7 +310,7 @@ To check if everything works, you may run a specific test directly in VSCode or 
 
 ![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/vscode-devcontainers_04.png)
 
-If you open a terminal inside VSCode, you are automatically attached to the docker container.
+Try to open a terminal inside VSCode, you are automatically attached to the docker container.
 
 ![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/vscode-devcontainers_05.png)
 
