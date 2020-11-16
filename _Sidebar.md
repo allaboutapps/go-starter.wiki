@@ -1,5 +1,6 @@
 * [FAQ](https://github.com/allaboutapps/go-starter/wiki/FAQ)
   * [General](https://github.com/allaboutapps/go-starter/wiki/FAQ#general)
+  * [Local development setup](https://github.com/allaboutapps/go-starter/wiki/FAQ#local-development-setup)
   * [Code](https://github.com/allaboutapps/go-starter/wiki/FAQ#code)
   * [Swagger](https://github.com/allaboutapps/go-starter/wiki/FAQ#swagger)
   * [PostgreSQL](https://github.com/allaboutapps/go-starter/wiki/FAQ#postgresql-1)
