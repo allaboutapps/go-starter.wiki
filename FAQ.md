@@ -278,7 +278,7 @@ Set assignable memory in `%USERPROFILE%\.wslconfig` to half of your total availa
 ![wsl](https://public.allaboutapps.at/go-starter-wiki/wslconfig.png)
 
 See:
-* [https://docs.microsoft.com/en-us/windows/wsl/wsl-config#wsl-2-settings](WSL2 settings)
+* [WSL2 settings](https://docs.microsoft.com/en-us/windows/wsl/wsl-config#wsl-2-settings)
 
 ## Docker for Desktop (Windows / MacOS only)
 
