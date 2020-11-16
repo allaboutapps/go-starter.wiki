@@ -14,8 +14,8 @@
 - [Local development setup](#local-development-setup)
   - [WSL2 (Windows only)](#wsl2-windows-only)
     - [Use `~`, **not** `/mnt/c`!](#use--not-mntc)
-    - [Provide your own `%USERPROFILE%\.wslconfig`.](#provide-your-own-userprofilewslconfig)
     - [Use the new Windows Terminal](#use-the-new-windows-terminal)
+    - [Provide your own `%USERPROFILE%\.wslconfig`.](#provide-your-own-userprofilewslconfig)
   - [Docker for Desktop (Windows / MacOS only)](#docker-for-desktop-windows--macos-only)
   - [How does our VSCode setup work?](#how-does-our-vscode-setup-work)
 - [Code](#code)
@@ -237,9 +237,9 @@ We have some additional recommendations regarding working with WSL2 in the follo
 
 ### Use `~`, **not** `/mnt/c`!
 
-Do **not** use anything that's related to Docker in `/mnt/c` (the Windows host mount)! Instead run **everything** through WSL2 (e.g. always git clone from the Linux/WSL2 subsystem) by creating a subfolder inside your Linux home directory at `~`.
+Do **not** store anything that's related to Docker in `/mnt/c` (the Windows host mount)! Instead store **everything** in the WSL2 Ubuntu subsystem and run all your host-related commands from there (e.g. always `git clone` from the Linux/WSL2 subsystem, run `./docker-helper --up` from there). To this creating a subfolder inside your Linux home directory at `~`.
 
-It's still possible to directly access the WSL2 Ubuntu system and your Linux volume mounted project through Windows Explorer by accessing `\\wsl$` e.g. `\\wsl$\Ubuntu-20.04\home\`.
+It's still possible to directly access the full WSL2 Ubuntu subsystem and your Linux volume mounted project through Windows Explorer by accessing `\\wsl$` e.g. `\\wsl$\Ubuntu-20.04\home\`.
 
 ![wsl2 explorer](https://public.allaboutapps.at/go-starter-wiki/wsl2_explorer.png)
 
@@ -249,6 +249,10 @@ See:
 * [Issue: Docker Desktop 2.3.02 host volume mount performance](https://github.com/docker/for-win/issues/6742) (includes benchmarks)
 * [Develop with Docker and WSL 2](https://docs.docker.com/docker-for-windows/wsl/#develop-with-docker-and-wsl-2)
 
+### Use the new Windows Terminal
+
+Install the new [Windows Terminal](https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701?activetab=pivot:overviewtab) from the Microsoft Store as it's way nicer to work with.
+
 ### Provide your own `%USERPROFILE%\.wslconfig`.
 
 Set assignable memory in `%USERPROFILE%\.wslconfig` to half of your total available RAM (otherwise it's 80% of your total memory by default).
@@ -257,10 +261,6 @@ Set assignable memory in `%USERPROFILE%\.wslconfig` to half of your total availa
 
 See:
 * [https://docs.microsoft.com/en-us/windows/wsl/wsl-config#wsl-2-settings](WSL2 settings)
-
-### Use the new Windows Terminal
-
-Install the new [Windows Terminal](https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701?activetab=pivot:overviewtab) from the Microsoft Store as it's way nicer to work with.
 
 ## Docker for Desktop (Windows / MacOS only)
 
