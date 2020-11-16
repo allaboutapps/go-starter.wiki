@@ -41,11 +41,11 @@
   - [I want to install an additional go module, that I use as CLI and lib.](#i-want-to-install-an-additional-go-module-that-i-use-as-cli-and-lib)
   - [I want to install an additional system level or CLI-only dependency.](#i-want-to-install-an-additional-system-level-or-cli-only-dependency)
   - [I want to add an additional VSCode extension / default setting to the devContainer.](#i-want-to-add-an-additional-vscode-extension--default-setting-to-the-devcontainer)
+  - [Why are our generated files not part of `.gitignore`?](#why-are-our-generated-files-not-part-of-gitignore)
   - [I want to compare or update my project/fork to the latest go-starter `master`.](#i-want-to-compare-or-update-my-projectfork-to-the-latest-go-starter-master)
     - [`make force-module-name`](#make-force-module-name)
     - [`./docker-helper.sh --rebuild`](#docker-helpersh---rebuild)
     - [New PostgreSQL versions](#new-postgresql-versions)
-  - [Why are our generated files not part of `.gitignore`?](#why-are-our-generated-files-not-part-of-gitignore)
 - [Swagger](#swagger)
   - [How can I authenticate my user though Swagger-UI?](#how-can-i-authenticate-my-user-though-swagger-ui)
   - [How can I write Swagger v2 schemas?](#how-can-i-write-swagger-v2-schemas)
@@ -505,6 +505,25 @@ Refer to the [`/.devcontainer/devcontainer.json`](https://github.com/allaboutapp
 
 Usally you should not change the [`/.vscode/extensions`](https://github.com/allaboutapps/go-starter/blob/master/.vscode/extensions.json) file, as these are only extension recommendations for your **hosts'** VSCode installation.
 
+## Why are our generated files not part of `.gitignore`?
+
+For convenience and better diffing. 
+* We can't regenerate `/internal/models` without having a PostgreSQL database to introspect.
+* Taking a look on the final `/api/swagger.yml` in the repo should be possible for any developer without having to build anything.
+* Having a repository where it's not possible to just execute `go build ./...` after cloning feels wrong.
+* Diffing generated code (SQLBoiler in `/internal/models` and go-swagger in `/internal/types`) is possible, we can actually see changes after go module version updates.
+
+Within the Go ecosystem, this is not a controversal move, it's rather the case.
+
+> Limitations  
+> As mentioned above, the go command is not a general-purpose build tool. In particular, it does not have any facility for generating Go source files during a build, although it does provide go generate, which can automate the creation of Go files before the build. For more advanced build setups, you may need to write a makefile (or a configuration file for the build tool of your choice) to run whatever tool creates the Go files and then check those generated source files into your repository. This is more work for you, the package author, but it is significantly less work for your users, who can use "go get" without needing to obtain and build any additional tools.  
+
+See [About the `go` command](https://www.reddit.com/r/golang/comments/8mbi47/do_you_commit_all_the_generated_code_in_your/). 
+
+One of the biggest risks with this approach is that local and remote (pre-generated) sources can [become out of sync](https://softwareengineering.stackexchange.com/questions/192113/do-i-check-generated-code-in-to-source-control-or-not). We mitigate this problem through mandadory regeneration and a subsequent [`git diff --exit-code`](https://github.com/allaboutapps/go-starter/blob/master/.github/workflows/build-test.yml#L47) in our CIs.
+
+Additional discussions specific to the golang ecosystem can be found at [Reddit](https://www.reddit.com/r/golang/comments/8mbi47/do_you_commit_all_the_generated_code_in_your/).
+
 ## I want to compare or update my project/fork to the latest go-starter `master`.
 
 > **Note**: Merging with the original go-starter repository through this workflow is only possible if you started your new repository with the full git history (cloned/forked and have not used GitHub template repositories, started with a single commit). Otherwise you need to manually merge (see [Pull changes from a template repository](https://stackoverflow.com/questions/56577184/github-pull-changes-from-a-template-repository/56577320) and [Refusing to merge unrelated histories](https://www.educative.io/edpresso/the-fatal-refusing-to-merge-unrelated-histories-git-error)).
@@ -569,25 +588,6 @@ The easiest way to do so, is to explicitly check for changes within the `docker-
 postgres:
   image: postgres:12.4-alpine # should be the same version as used in .drone.yml, .github/workflows, Dockerfile and live
 ```
-
-## Why are our generated files not part of `.gitignore`?
-
-For convenience and better diffing. 
-* We can't regenerate `/internal/models` without having a PostgreSQL database to introspect.
-* Taking a look on the final `/api/swagger.yml` in the repo should be possible for any developer without having to build anything.
-* Having a repository where it's not possible to just execute `go build ./...` after cloning feels wrong.
-* Diffing generated code (SQLBoiler in `/internal/models` and go-swagger in `/internal/types`) is possible, we can actually see changes after go module version updates.
-
-Within the Go ecosystem, this is not a controversal move, it's rather the case.
-
-> Limitations  
-> As mentioned above, the go command is not a general-purpose build tool. In particular, it does not have any facility for generating Go source files during a build, although it does provide go generate, which can automate the creation of Go files before the build. For more advanced build setups, you may need to write a makefile (or a configuration file for the build tool of your choice) to run whatever tool creates the Go files and then check those generated source files into your repository. This is more work for you, the package author, but it is significantly less work for your users, who can use "go get" without needing to obtain and build any additional tools.  
-
-See [About the `go` command](https://www.reddit.com/r/golang/comments/8mbi47/do_you_commit_all_the_generated_code_in_your/). 
-
-One of the biggest risks with this approach is that local and remote (pre-generated) sources can [become out of sync](https://softwareengineering.stackexchange.com/questions/192113/do-i-check-generated-code-in-to-source-control-or-not). We mitigate this problem through mandadory regeneration and a subsequent [`git diff --exit-code`](https://github.com/allaboutapps/go-starter/blob/master/.github/workflows/build-test.yml#L47) in our CIs.
-
-Additional discussions specific to the golang ecosystem can be found at [Reddit](https://www.reddit.com/r/golang/comments/8mbi47/do_you_commit_all_the_generated_code_in_your/).
 
 
 ---
