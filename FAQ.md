@@ -4,6 +4,9 @@
 > [Blaise Pascal / Mark Twain](https://www.quora.com/Who-wrote-the-quote-If-I-had-more-time-I-would-have-written-you-a-shorter-letter)
 
 ---
+---
+
+***Table of Contents***
 
 - [Frequently Asked Questions](#frequently-asked-questions)
 - [General](#general)
@@ -79,6 +82,7 @@
   - [I need to deploy this on top of Kubernetes!](#i-need-to-deploy-this-on-top-of-kubernetes)
   - [I need to (remotely) pprof my running service!](#i-need-to-remotely-pprof-my-running-service)
 
+---
 ---
 
 # General
@@ -202,6 +206,7 @@ For further reading see:
 - [Try Out Development Containers: Go](https://github.com/Microsoft/vscode-remote-try-go)
 
 ---
+---
 
 # Local development setup
 
@@ -318,6 +323,7 @@ Try to open a terminal inside VSCode, you are automatically attached to the dock
 
 ![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/vscode-devcontainers_05.png)
 
+---
 ---
 
 # Code
@@ -585,6 +591,7 @@ Additional discussions specific to the golang ecosystem can be found at [Reddit]
 
 
 ---
+---
 
 # Swagger
 
@@ -681,10 +688,11 @@ See:
 * [Goswagger Issue 1188](https://github.com/go-swagger/go-swagger/issues/1188#issuecomment-436818934)
 
 ---
+---
 
 # PostgreSQL
 
-We ❤️ PostgreSQL at all about apps. This section provides some tips how you may want to interact with it and hopefully answers some design choices in our setup.
+We ❤️ PostgreSQL at all about apps. This section provides some tips how you may want to interact with it and hopefully answers some design choices of our setup.
 
 ## WTF is IntegreSQL, have you forked PostgreSQL?
 
@@ -747,14 +755,15 @@ Done. Please run 'make sql-reset && make sql-spec-reset && make sql-spec-migrate
 ```
 
 ---
+---
 
 # Testing
 
-> Without tests, your project will be (or probably already is) **doomed** 😭. *(period)*
+Without tests, your project will be (or already is) **doomed** 😭. *[period!]*
 
-No feature is done at all about apps without having **automated** tests in place. We strive for ~80% code coverage, but are not that strict about [TDD](https://en.wikipedia.org/wiki/Test-driven_development) (you don't have to write your tests first, you can if you want/need).  
+No feature is done at all about apps without having **automated** tests in place. We strive for ~80% code coverage, but are not that strict about [TDD](https://en.wikipedia.org/wiki/Test-driven_development) procedure (you don't have to write your tests first, free free to prototype first).  
 
-We are mostly focusing on **integration testing**, already provide a fast (isolated) PostgreSQL testing strategy and have several helpers already set up to make writing tests a breeze.
+We are mostly focusing on **integration testing**. For this we provide a fast (isolated) PostgreSQL testing strategy and have several helpers already set up to make writing tests a breeze.
 
 This section covers some typical things you will encounter while testing the hell out of your code.
 
@@ -831,10 +840,11 @@ Also see our go generate script [/scripts/handlers/gen_handlers.go](https://gith
 
 
 ---
+---
 
 # Deployment
 
-In the end, it's not enough that your service runs locally, you will deploy it to somewhere, hopefully via a Docker image. This section covers everything related to actually running *`go-starter`-like* services.
+In the end, it's not enough that your service runs locally, you will want to deploy it to *somewhere*, hopefully via a Docker image. This section covers everything related to actually hosting *`go-starter`-like* services.
 
 ## What are the limitations of your demo environment?
 
