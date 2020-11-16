@@ -199,6 +199,8 @@ For further reading see:
 - [Getting Started With Dev Containers](https://medium.com/@stoz_das/getting-started-with-dev-containers-ad22a293037f)
 - [Try Out Development Containers: Go](https://github.com/Microsoft/vscode-remote-try-go)
 
+---
+
 # Local development setup
 
 Working locally on Linux and MacOS is pretty straight forward, enabling WSL2 on Windows 10 is not. Therefore we provide some guides here.
@@ -305,6 +307,8 @@ To check if everything works, you may run a specific test directly in VSCode or 
 If you open a terminal inside VSCode, you are automatically attached to the docker container.
 
 ![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/vscode-devcontainers_05.png)
+
+---
 
 # Code
 
@@ -568,6 +572,8 @@ One of the biggest risks with this approach is that local and remote (pre-genera
 Additional discussions specific to the golang ecosystem can be found at [Reddit](https://www.reddit.com/r/golang/comments/8mbi47/do_you_commit_all_the_generated_code_in_your/).
 
 
+---
+
 # Swagger
 
 ## How can I authenticate my user though Swagger-UI?
@@ -660,6 +666,8 @@ See:
 * [Goswagger Nullability](https://goswagger.io/use/models/schemas.html#nullability)
 * [Goswagger Issue 1188](https://github.com/go-swagger/go-swagger/issues/1188#issuecomment-436818934)
 
+---
+
 # PostgreSQL
 
 ## WTF is IntegreSQL, have you forked PostgreSQL?
@@ -721,6 +729,8 @@ Drop databases...
 ...
 Done. Please run 'make sql-reset && make sql-spec-reset && make sql-spec-migrate' to reinitialize.
 ```
+
+---
 
 # Testing
 
@@ -795,6 +805,8 @@ An implemented handler to attach to `/internal/api/handlers/handlers.go` should 
 
 Also see our go generate script [/scripts/handlers/gen_handlers.go](https://github.com/allaboutapps/go-starter/blob/master/scripts/handlers/gen_handlers.go).
 
+
+---
 
 # Deployment
 
