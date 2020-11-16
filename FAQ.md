@@ -209,7 +209,7 @@ Setup [WSL2 on Windows10](https://docs.microsoft.com/en-us/windows/wsl/wsl-confi
 After setting this up you should be able to check your installation by typing `wsl -l -v` into the Windows commandline.
 ![wsl2 installed](https://public.allaboutapps.at/go-starter-wiki/wsl2_installed.png)
 
-If you now open VSCode it should furthermore recommend you to install **Docker Desktop - WSL Integration**.
+If you now open VSCode it should furthermore recommend you to install the **Docker Desktop - WSL Integration** (which provides the `code` executable for the WSL2 Linux sub system).
 
 Finally launch a new Ubuntu terminal from the Windows Start menu.
 
@@ -233,7 +233,7 @@ code .
 
 ![wsl2 vscode](https://public.allaboutapps.at/go-starter-wiki/wsl2_vscode.png)
 
-We have some additional recommandations regarding working with WSL2 in the following paragraphs.
+We have some additional recommendations regarding working with WSL2 in the following paragraphs.
 
 ### Use `~`, **not** `/mnt/c`!
 
