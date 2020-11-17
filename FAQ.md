@@ -91,7 +91,9 @@
 
 # General
 
-In this section you'll get an introduction to our problem domain, the big picture of our typical development workflow, general key facts about this project and how we use Docker locally.
+> We use "📖" to mark a main section in this FAQ.
+
+📖 In this section you'll get an introduction to our problem domain, the big picture of our typical development workflow, general key facts about this project and how we use Docker locally.
 
 ## Why should I use this?
 
@@ -214,7 +216,7 @@ For further reading see:
 
 # Local development setup
 
-Opening our project through [VSCode devContainers](https://code.visualstudio.com/docs/remote/containers) gets explained step-by-step in this section and is relevant for **all host platforms** (Linux, MacOS, Windows).
+📖 Opening our project through [VSCode devContainers](https://code.visualstudio.com/docs/remote/containers) gets explained step-by-step in this section and is relevant for **all host platforms** (Linux, MacOS, Windows).
 
 Setuping a local development environment with Docker containers should typically be straight forward (at least on Linux and MacOS). Enabling [WSL2 on Windows](https://code.visualstudio.com/blogs/2020/07/01/containers-wsl) is not, therefore we provide some guidance here first.
 
@@ -352,7 +354,7 @@ Try to open a terminal inside VSCode, you are automatically attached to the dock
 
 # Code
 
-This section is all about the structure of our source code and how you will actually work with it.
+📖 This section is all about the structure of our source code and how you will actually work with it.
 
 ## I don't understand the projects' directory layout!
 
@@ -619,7 +621,7 @@ postgres:
 
 # Swagger
 
-Swagger (OpenAPI v2) plays a big role in our dev workflow (see [FAQ: How does our dev workflow work?](https://github.com/allaboutapps/go-starter/wiki/FAQ#how-does-our-dev-workflow-work)). This section provides some tips to use it wisely.
+📖 Swagger (OpenAPI v2) plays a big role in our dev workflow (see [FAQ: How does our dev workflow work?](https://github.com/allaboutapps/go-starter/wiki/FAQ#how-does-our-dev-workflow-work)). This section provides some tips to use it wisely.
 
 ## How can I authenticate my user though Swagger-UI?
 
@@ -716,7 +718,7 @@ See:
 
 # PostgreSQL
 
-We ❤️ PostgreSQL at all about apps. This section provides some tips how you may want to interact with it and hopefully answers some design choices of our setup.
+📖 We ❤️ PostgreSQL at all about apps. This section provides some tips how you may want to interact with it and hopefully answers some design choices of our setup.
 
 ## WTF is IntegreSQL, have you forked PostgreSQL?
 
@@ -783,7 +785,7 @@ Done. Please run 'make sql-reset && make sql-spec-reset && make sql-spec-migrate
 
 # Testing
 
-Without tests, your project will be (or already is) **doomed** 😭. *[period!]*
+📖 Without tests, your project will be (or already is) **doomed** 😭. *[period!]*
 
 No feature is done at all about apps without having **automated** tests in place. We strive for ~80% code coverage, but are not that strict about [TDD](https://en.wikipedia.org/wiki/Test-driven_development) procedure (you don't have to write your tests first, free free to prototype first).  
 
@@ -920,7 +922,7 @@ How this PostgreSQL template caching and recreation is done internally and which
 
 # Deployment
 
-In the end, it's not enough that your service runs locally, you will want to deploy it to *somewhere*, hopefully via a Docker image. This section covers everything related to actually hosting *`go-starter`-like* services.
+📖 In the end, it's not enough that your service runs locally, you will want to deploy it to *somewhere*, hopefully via a Docker image. This section covers everything related to actually hosting *`go-starter`-like* services.
 
 ## What are the limitations of your demo environment?
 
