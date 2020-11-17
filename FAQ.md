@@ -83,6 +83,7 @@
   - [Should I use `distroless/base` or `debian:buster-slim` in the Dockerfile `app` stage?](#should-i-use-distrolessbase-or-debianbuster-slim-in-the-dockerfile-app-stage)
   - [My final image fails with `\"CMD\": executable file not found in $PATH"` or file not found?](#my-final-image-fails-with-cmd-executable-file-not-found-in-path-or-file-not-found)
   - [I need to deploy this on top of Kubernetes!](#i-need-to-deploy-this-on-top-of-kubernetes)
+  - [What does your deployment flow look like?](#what-does-your-deployment-flow-look-like)
   - [I need to (remotely) pprof my running service!](#i-need-to-remotely-pprof-my-running-service)
 
 ---
@@ -1112,6 +1113,14 @@ spec:
           claimName: mnt
 
 ```
+
+## What does your deployment flow look like?
+
+This will be very different depending on what infrastructure your are planning or already have available. Generally at all about apps our deployment flow looks like this:
+
+[![go-starter recommended deployment flow](https://public.allaboutapps.at/go-starter-wiki/go-starter_deployment_flow.png)](https://public.allaboutapps.at/go-starter-wiki/go-starter_deployment_flow.png)
+
+It's of course possible to also host go-starter through a single static binary, via [docker-compose](https://docs.docker.com/compose/) or other tools like [podman](https://podman.io/) and [dokku](https://github.com/dokku/dokku).
 
 ## I need to (remotely) pprof my running service!
 
