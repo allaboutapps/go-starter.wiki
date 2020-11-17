@@ -72,6 +72,7 @@
   - [How do I get the current environment?](#how-do-i-get-the-current-environment)
   - [How can I see request or response headers, payloads and query parameters for my debugging purposes?](#how-can-i-see-request-or-response-headers-payloads-and-query-parameters-for-my-debugging-purposes)
   - [`404` Not found. But I've implemented that handler/route?!](#404-not-found-but-ive-implemented-that-handlerroute)
+  - [How does IntegreSQL assign test-databases? How does it know about changes to my migrations / fixtures?](#how-does-integresql-assign-test-databases-how-does-it-know-about-changes-to-my-migrations--fixtures)
 - [Deployment](#deployment)
   - [What are the limitations of your demo environment?](#what-are-the-limitations-of-your-demo-environment)
   - [How can I `docker build` and `docker run` the final image?](#how-can-i-docker-build-and-docker-run-the-final-image)
@@ -860,6 +861,58 @@ An implemented handler to attach to `/internal/api/handlers/handlers.go` should 
 
 Also see our go generate script [/scripts/handlers/gen_handlers.go](https://github.com/allaboutapps/go-starter/blob/master/scripts/handlers/gen_handlers.go).
 
+## How does [IntegreSQL](https://github.com/allaboutapps/integresql) assign test-databases? How does it know about changes to my migrations / fixtures?
+
+IntegreSQL does not know anything by itself!
+
+Our [test utilities in `/internal/test`](https://github.com/allaboutapps/go-starter/blob/master/internal/test) control this behaviour. Multiple/Concurrent PostgreSQL template databases creation attempts are itself cached in IntegreSQL, but you need to have some *ID* to uniquely identify them in the first place. We compute a `hash` over all db migrations/fixtures related directories/files for this behaviour.
+
+The flow is something like the following, see [`/internal/test/test_database.go`](https://github.com/allaboutapps/go-starter/blob/master/internal/test/test_database.go):
+
+```go
+
+  // ---
+  // PUBLIC: This is the test helper you will use, maybe via WithTestServer
+  // ---
+
+  // Simply get and use a new PostgreSQL database based on the template database
+  WithTestDatabase(t *testing.T, closure func(db *sql.DB)){ 
+    // use the db (test database)...
+  }
+
+  // --------------------------------------------------------------------------
+
+  // ---
+  // PRIVATE: This is what (high level) happens internally in the test_database.go file
+  // ---
+
+  // 1. 
+  // We will compute a hash over the following dirs/files
+  migDir   = filepath.Join(pUtil.GetProjectRootDir(), "/migrations")
+  fixFile  = filepath.Join(pUtil.GetProjectRootDir(), "/internal/test/fixtures.go")
+  selfFile = filepath.Join(pUtil.GetProjectRootDir(), "/internal/test/test_database.go")
+  h, err := util.GetTemplateHash(migDir, fixFile, selfFile)
+  
+  // 2. 
+  // A new PostgreSQL template database is created (via the IntegreSQL client)
+  // OR we will reuse the previous if we already have that exact same hash cached.
+  client.SetupTemplateWithDBClient(ctx, hash, func(db *sql.DB) { /**/ })
+
+  // 2.1 
+  // We have a new PostgreSQL template database?! We need to migrate and seed it with our fixtures!
+  err := applyMigrations(t, db)
+  err = insertFixtures(ctx, t, db)
+  
+  // 3. 
+  // A new test database is created from the template (speedy) and passed in the closure from WithTestDatabase 
+  // (yes, you get a new database each time you call WithTestDatabase, any modifications will stay in the assigned database in isolation)
+  testDatabase, err := client.GetTestDatabase(ctx, hash)
+  connectionString := testDatabase.Config.ConnectionString()
+  db, err := sql.Open("postgres", connectionString)
+  closure(db)
+```
+
+How this PostgreSQL template caching and recreation is done internally and which endpoints are actually triggered through the IntegreSQL client, is best viewed in the IntegreSQL `README.md` section [Final approach: IntegreSQL](https://github.com/allaboutapps/integresql#final-approach-integresql).
 
 ---
 ---
