@@ -246,7 +246,7 @@ Finally launch a new Ubuntu terminal from the Windows Start menu.
 pwd
 
 # clone the repo (requires apt-get install git)
-git clone git@github.com:allaboutapps/go-starter.git my-service
+git clone https://github.com/allaboutapps/go-starter.git my-service
 cd my-service
 
 # opens VSCode in the Linux home connected through the WSL extension
