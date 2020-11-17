@@ -22,6 +22,8 @@
 - [Local development setup](#local-development-setup)
   - [WSL2 (Windows only)](#wsl2-windows-only)
     - [Use `~`, **not** `/mnt/c`!](#use--not-mntc)
+    - [Share SSH keys between Windows and WSL2](#share-ssh-keys-between-windows-and-wsl2)
+    - [Git and WSL2](#git-and-wsl2)
     - [(Optional) Use the new Windows Terminal](#optional-use-the-new-windows-terminal)
     - [(Optional) Provide your own `%USERPROFILE%\.wslconfig`.](#optional-provide-your-own-userprofilewslconfig)
   - [Docker for Desktop (Windows / MacOS only)](#docker-for-desktop-windows--macos-only)
@@ -266,6 +268,26 @@ If you don't to this (and instead work from `/mnt/c/**`), **performance will suf
 See:
 * [Issue: Docker Desktop 2.3.02 host volume mount performance](https://github.com/docker/for-win/issues/6742) (includes benchmarks)
 * [Develop with Docker and WSL 2](https://docs.docker.com/docker-for-windows/wsl/#develop-with-docker-and-wsl-2)
+
+### Share SSH keys between Windows and WSL2
+
+Execute the following command to copy the keys from Windows to WSL.
+`cp -r /mnt/c/Users/<username>/.ssh ~/.ssh`
+
+See:
+* [MS Devblogs: Sharing SSH keys between Windows and WSL 2](https://devblogs.microsoft.com/commandline/sharing-ssh-keys-between-windows-and-wsl-2/)
+
+### Git and WSL2
+
+Typically you will need to configure the `git` cli client in the Linux subsystem again by:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "youremail@domain.com"
+```
+
+However, there may be ways to use other authentication options, see:
+* [Quick trick to use Windows Credential Manager as the credential manager for WSL2](https://gist.github.com/evillgenius75/613a44aa407300a08d0e3faea4c9df6b)
 
 ### (Optional) Use the new Windows Terminal
 
