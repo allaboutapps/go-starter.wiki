@@ -272,7 +272,7 @@ See:
 
 ### Share SSH keys between Windows and WSL2
 
-Execute the following command to copy the keys from Windows to WSL.
+Execute the following command to copy your SSH keys from Windows to WSL.
 `cp -r /mnt/c/Users/<username>/.ssh ~/.ssh`
 
 See:
@@ -865,7 +865,7 @@ Also see our go generate script [/scripts/handlers/gen_handlers.go](https://gith
 
 IntegreSQL does not know anything by itself!
 
-Our [test utilities in `/internal/test`](https://github.com/allaboutapps/go-starter/blob/master/internal/test) control this behaviour. Multiple/Concurrent PostgreSQL template databases creation attempts are itself cached in IntegreSQL, but you need to have some *ID* to uniquely identify them in the first place. We compute a `hash` over all db migrations/fixtures related directories/files for this behaviour.
+Our [test utilities in `/internal/test`](https://github.com/allaboutapps/go-starter/blob/master/internal/test) control this behaviour. Multiple / concurrent IntegreSQL template databases creation attempts (which are translated to PostgreSQL) are itself cached / mutex locked in IntegreSQL. However, you need to have some *ID* to uniquely identify a template database in the first place (and recreate it if this *ID* changes). We compute a `hash` over all db migrations/fixtures related directories/files for this behaviour.
 
 The flow is something like the following, see [`/internal/test/test_database.go`](https://github.com/allaboutapps/go-starter/blob/master/internal/test/test_database.go):
 
