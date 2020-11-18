@@ -12,6 +12,7 @@
 - [General](#general)
   - [Why should I use this?](#why-should-i-use-this)
   - [Why does this project exist?](#why-does-this-project-exist)
+  - [Where should I start? Do you provide a tutorial?](#where-should-i-start-do-you-provide-a-tutorial)
   - [How does our dev workflow work?](#how-does-our-dev-workflow-work)
     - [1. API specification (_Swagger-first_)](#1-api-specification-swagger-first)
     - [2. ERM specification and migrations (_SQL-first_)](#2-erm-specification-and-migrations-sql-first)
@@ -124,6 +125,12 @@ Projects at allaboutapps typically start on a greenfield, meaning we use this pr
 If we encounter new useful things while working on these projects and identify them as an often encountered requirement, we back-port this functionality into this [go-starter](https://github.com/allaboutapps/go-starter) project.
 
 Of course, we cannot provide an official guarantee that we will *maintain* this OSS project forever (*best effort* as part of customer project maintenances), **but** we have a strong dedicated team working with this stack in-house day-by-day as part of customer projects (and coming up with ideas to improve it) and it's our very interest to be as transparent and free as possible (as in [MIT License](https://github.com/allaboutapps/go-starter/blob/master/LICENSE)), so you can customize a fork of this project to your liking.  
+
+## Where should I start? Do you provide a tutorial?
+
+You may want to visit **[majodev/go-beer-punk-proxy](https://github.com/majodev/go-beer-punk-proxy)**.
+
+In the project wiki we guide you though the reimplemention of an API with our typical dev workflow: **[WIKI: majodev/go-beer-punk-proxy](https://github.com/majodev/go-beer-punk-proxy/wiki)**.
 
 ## How does our dev workflow work?
 
