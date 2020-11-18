@@ -69,6 +69,7 @@
     - [Blackbox testing](#blackbox-testing)
     - [Whitebox testing](#whitebox-testing)
   - [What are `.golden` files? What is snapshot testing?](#what-are-golden-files-what-is-snapshot-testing)
+    - [`test.Snapshoter.Save()` caveats](#testsnapshotersave-caveats)
   - [How do I get the current environment?](#how-do-i-get-the-current-environment)
   - [How can I see request or response headers, payloads and query parameters for my debugging purposes?](#how-can-i-see-request-or-response-headers-payloads-and-query-parameters-for-my-debugging-purposes)
   - [`404` Not found. But I've implemented that handler/route?!](#404-not-found-but-ive-implemented-that-handlerroute)
@@ -829,7 +830,7 @@ If you want to unit-test otherwise **private** package functionality, you must u
 
 Golden files can be created by using the `Snapshoter.Save(t TestingT, data ...interface{})` method and should be solely used within tests. Subsequent test runs will compare the new `data` against the previously saved snapshot of `data` within the `.golden` file and fail automatically if there is a diff.
 
-Our `Snapshoter` can be configured to force an update, use a different replacer function or to set a different file location and suffix for the snaphot.
+Our [`Snapshoter`](https://github.com/allaboutapps/go-starter/blob/master/internal/test/helper_snapshot.go) can be configured to force an update, use a different replacer function or to set a different file location and suffix for the snaphot.
 It can be updated by either:
 * calling the `Update(true)` method or
 * by using the global override by setting the environment variable **`TEST_UPDATE_GOLDEN`** to `true`.
@@ -838,9 +839,19 @@ To update **all** snapshots the call might look like this: `TEST_UPDATE_GOLDEN=t
 
 Snapshots / `.golden` files should **always** be checked into your git repository!
 
+### `test.Snapshoter.Save()` caveats
+Our snapshoter's `.Save(t TestingT, data ...interface{})` method will **`t.Fatal`** if:
+* it is the initial (auto-) **creation** of the snapshot's `.golden` file or
+* an **update** (via `.Update(update bool)` or `TEST_UPDATE_GOLDEN=true`) of the snapshot's `.golden` file.  
+
+**This is expected.** We want you to know, that *something has happened* to the `.golden` file, that the snapshoter has used. Subsequent test runs will then automatically pass if there is no diff to the snapshot.
+
+If the snapshot is different to before, `.Save(t TestingT, data ...interface{})` always will `t.Error(diff)`.
+
 For further information about snapshot testing see:
 * [Golden Files — Why you should use them](https://medium.com/@jarifibrahim/golden-files-why-you-should-use-them-47087ec994bf)
 * [The Untold Story of Golang Testing](https://blog.gojekengineering.com/the-untold-story-of-golang-testing-29832bfe0e19)
+* [`/internal/test/helper_snapshot.go`](https://github.com/allaboutapps/go-starter/blob/master/internal/test/helper_snapshot.go#L53)
 
 ## How do I get the current environment?
 
