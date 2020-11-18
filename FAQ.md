@@ -55,13 +55,13 @@
   - [How I define a field with multiple types inside a Swagger v2 model?](#how-i-define-a-field-with-multiple-types-inside-a-swagger-v2-model)
   - [`goswagger` generated types/validations use pointers everywhere, shouldn't we avoid that?](#goswagger-generated-typesvalidations-use-pointers-everywhere-shouldnt-we-avoid-that)
 - [PostgreSQL](#postgresql-1)
-  - [WTF is IntegreSQL, have you forked PostgreSQL?](#wtf-is-integresql-have-you-forked-postgresql)
-  - [Why can't I use a PostgreSQL `boolean DEFAULT true`?](#why-cant-i-use-a-postgresql-boolean-default-true)
-  - [Why do I need to add a foreign key index?](#why-do-i-need-to-add-a-foreign-key-index)
   - [Why are you using separate `spec`, `integresql_*` and `development` PostgreSQL databases while developing locally?](#why-are-you-using-separate-spec-integresql_-and-development-postgresql-databases-while-developing-locally)
     - [The `spec` database](#the-spec-database)
     - [The `integresql_*` databases and debugging test state](#the-integresql_-databases-and-debugging-test-state)
     - [The `development` database](#the-development-database)
+  - [WTF is IntegreSQL, have you forked PostgreSQL?](#wtf-is-integresql-have-you-forked-postgresql)
+  - [Why can't I use a PostgreSQL `boolean DEFAULT true`?](#why-cant-i-use-a-postgresql-boolean-default-true)
+  - [Why do I need to add a foreign key index?](#why-do-i-need-to-add-a-foreign-key-index)
   - [I've way too many databases! How can I reset?](#ive-way-too-many-databases-how-can-i-reset)
 - [Testing](#testing)
   - [Most tests use `WithTestServer`, whats that?](#most-tests-use-withtestserver-whats-that)
@@ -721,26 +721,6 @@ See:
 
 📖 We ❤️ PostgreSQL at all about apps. This section provides some tips how you may want to interact with it and hopefully answers some design choices of our setup.
 
-## WTF is IntegreSQL, have you forked PostgreSQL?
-
-Nope, it's just a tiny RESTful JSON server that runs beside a PostgreSQL database. It provides a language-independent way to work with isolated and fast PostgreSQL databases while running your (parallel) tests.
-
-You'll never have to worry that one test leaks data into another test.
-
-For further information see [allaboutapps/integresql](https://github.com/allaboutapps/integresql).
-
-## Why can't I use a PostgreSQL `boolean DEFAULT true`?
-
-We disallow that and many other potential misuses of `DEFAULT` in combination with SQLBoiler (because of go zero values). Please read the commented section in [/scripts/sql/default_zero_values.sql](https://github.com/allaboutapps/go-starter/blob/master/scripts/sql/default_zero_values.sql)
-
-## Why do I need to add a foreign key index?
-
-Because most of the time, they are simply forgotten otherwise and lead to performance problems later as soon as your database starts getting bigger. We check for missing FK indices through [/scripts/sql/fk_missing_index.sql](https://github.com/allaboutapps/go-starter/blob/master/scripts/sql/fk_missing_index.sql).
-
-See:
-* [Postgres and Indexes on Foreign Keys and Primary Keys](https://stackoverflow.com/questions/970562/postgres-and-indexes-on-foreign-keys-and-primary-keys)
-* [PostgreSQL: Indexes and foreign keys](https://www.cybertec-postgresql.com/en/postgresql-indexes-and-foreign-keys/)
-
 ## Why are you using separate `spec`, `integresql_*` and `development` PostgreSQL databases while developing locally?
 
 For sanity and convenience (to have better ways to debug).
@@ -761,6 +741,26 @@ If you want to debug the database state after running a specific test, you may w
 The `development` database is **never** automatically migrated up. Instead you must run `sql-migrate up` or `app db migrate` to apply your migrations. This is useful as at this point (after running `make build` and `make test`), you should be fairly sure that your migrations now work. 
 
 You may also use the `development` database to import a dump from your live databases and migrate up with your new `/migrations` locally to test-drive them here.
+
+## WTF is IntegreSQL, have you forked PostgreSQL?
+
+Nope, it's just a tiny RESTful JSON server that runs beside a PostgreSQL database. It provides a language-independent way to work with isolated and fast PostgreSQL databases while running your (parallel) tests.
+
+You'll never have to worry that one test leaks data into another test.
+
+For further information see [allaboutapps/integresql](https://github.com/allaboutapps/integresql).
+
+## Why can't I use a PostgreSQL `boolean DEFAULT true`?
+
+We disallow that and many other potential misuses of `DEFAULT` in combination with SQLBoiler (because of go zero values). Please read the commented section in [/scripts/sql/default_zero_values.sql](https://github.com/allaboutapps/go-starter/blob/master/scripts/sql/default_zero_values.sql)
+
+## Why do I need to add a foreign key index?
+
+Because most of the time, they are simply forgotten otherwise and lead to performance problems later as soon as your database starts getting bigger. We check for missing FK indices through [/scripts/sql/fk_missing_index.sql](https://github.com/allaboutapps/go-starter/blob/master/scripts/sql/fk_missing_index.sql).
+
+See:
+* [Postgres and Indexes on Foreign Keys and Primary Keys](https://stackoverflow.com/questions/970562/postgres-and-indexes-on-foreign-keys-and-primary-keys)
+* [PostgreSQL: Indexes and foreign keys](https://www.cybertec-postgresql.com/en/postgresql-indexes-and-foreign-keys/)
 
 ## I've way too many databases! How can I reset?
 
