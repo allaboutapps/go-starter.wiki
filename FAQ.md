@@ -809,6 +809,7 @@ Please refer to the [`/internal/test/test_*.go`](https://github.com/allaboutapps
 See:
 * [Does go test run unit tests concurrently?](https://stackoverflow.com/questions/24375966/does-go-test-run-unit-tests-concurrently)
 * [Parallel test execution in Go](https://eleni.blog/2019/05/11/parallel-test-execution-in-go/)
+* [`/internal/test/test_server.go`](https://github.com/allaboutapps/go-starter/blob/master/internal/test/test_server.go)
 
 ## Should I use `package pkg` for my `*.test.go` files or `package pkg_test`?
 
@@ -844,7 +845,7 @@ Our snapshoter's `.Save(t TestingT, data ...interface{})` method will **`t.Fatal
 * it is the initial (auto-) **creation** of the snapshot's `.golden` file or
 * an **update** (via `.Update(update bool)` or `TEST_UPDATE_GOLDEN=true`) of the snapshot's `.golden` file.  
 
-**This is expected.** We want you to know, that *something has happened* to the `.golden` file, that the snapshoter has used. Subsequent test runs will then automatically pass if there is no diff to the snapshot.
+**This is expected.** We want you to know, that *something has happened* to the `.golden` file (which the snapshoter has created / modified). Subsequent test runs will then automatically pass if there is no diff to the snapshot.
 
 If the snapshot is different to before, `.Save(t TestingT, data ...interface{})` always will `t.Error(diff)`.
 
