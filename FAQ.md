@@ -884,7 +884,7 @@ There are 3 layers (SQLBoiler -> lib/pg -> PostgreSQL service) where logging may
 
 You may annotate your handler code with `ctx = boil.WithDebug(ctx, true)` and use this `ctx` (context) directly in your queries.
 
-> TODO: We need to provide a way to set this through `ENV` / server config and easily enable generated SQL query debugging in testing scenarios (verbose mode). Let use provide these logs at the `trace` LVL via our zerolog instance.
+> TODO: We need to provide a way to set this through `ENV` / `server_config.go` and easily enable generated SQL query debugging in testing scenarios (verbose mode). Let's automatically provide these logs at the `trace` LVL via our `zerolog` instance.
 
 See:
 * [Printing out SQL queries](https://www.reddit.com/r/golang/comments/it0wq5/printing_out_sql_queries/)
