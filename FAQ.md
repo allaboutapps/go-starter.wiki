@@ -73,6 +73,7 @@
     - [`test.Snapshoter.Save()` caveats](#testsnapshotersave-caveats)
   - [How do I get the current environment?](#how-do-i-get-the-current-environment)
   - [How can I see request or response headers, payloads and query parameters for my debugging purposes?](#how-can-i-see-request-or-response-headers-payloads-and-query-parameters-for-my-debugging-purposes)
+  - [How can I see my generated SQL queries?](#how-can-i-see-my-generated-sql-queries)
   - [`404` Not found. But I've implemented that handler/route?!](#404-not-found-but-ive-implemented-that-handlerroute)
   - [How does IntegreSQL assign test-databases? How does it know about changes to my migrations / fixtures?](#how-does-integresql-assign-test-databases-how-does-it-know-about-changes-to-my-migrations--fixtures)
 - [Deployment](#deployment)
@@ -874,6 +875,35 @@ See [here](https://github.com/allaboutapps/go-starter/blob/master/internal/confi
 Testing: Run your tests with the verbose flag `-v` on (e.g. `SERVER_LOGGER_LOG_RESPONSE_BODY=true go test ./... -v -race -count=1`). Note that the `-v` flag is always activated when running in VSCode, thus, it's pretty common for us to first interactively set the env in your container and then trigger the respective test from VSCode to finally directly inspect the log output in VSCode's console.
 
 Running: `SERVER_LOGGER_LOG_RESPONSE_BODY=true app server`.
+
+## How can I see my generated SQL queries?
+
+There are 3 layers (SQLBoiler -> lib/pg -> PostgreSQL service) where logging may make sense, let's review them...
+
+**SQLBoiler:**
+
+You may annotate your handler code with `ctx = boil.WithDebug(ctx, true)` and use this `ctx` (context) directly in your queries.
+
+> TODO: We need to provide a way to set this through `ENV` / server config and easily enable generated SQL query debugging in testing scenarios (verbose mode). Let use provide these logs at the `trace` LVL via our zerolog instance.
+
+See:
+* [Printing out SQL queries](https://www.reddit.com/r/golang/comments/it0wq5/printing_out_sql_queries/)
+* [PR #597: Add per-context debugging configuration](https://github.com/volatiletech/sqlboiler/pull/597)
+* [Issue #390: Feature Request: Log sql execution duration in debug mode (closed)](https://github.com/volatiletech/sqlboiler/issues/390)
+
+**`lib/pg`:**
+
+Unfortuately `lib/pg` does not support any special logging facility out of the box and `SQLBoiler` does not further inject anything into the database adapter.
+
+See: 
+* [How to log queries to database drivers?](https://stackoverflow.com/questions/29270501/how-to-log-queries-to-database-drivers)
+
+**PostgreSQL:**
+
+Set `log_statement` to `all` (you may want to set this in your `docker-compose.yml`). This option is typically not preferred, as you now need to inspect 2 separate log streams (go-starter and postgresql services).
+
+See:
+[How to log PostgreSQL queries?](https://stackoverflow.com/questions/722221/how-to-log-postgresql-queries)
 
 ## `404` Not found. But I've implemented that handler/route?!
 
