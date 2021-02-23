@@ -85,6 +85,7 @@
     - [Remote (stage `app`)](#remote-stage-app)
   - [Should I use `distroless/base` or `debian:buster-slim` in the Dockerfile `app` stage?](#should-i-use-distrolessbase-or-debianbuster-slim-in-the-dockerfile-app-stage)
   - [My final image fails with `\"CMD\": executable file not found in $PATH"` or file not found?](#my-final-image-fails-with-cmd-executable-file-not-found-in-path-or-file-not-found)
+  - [I need to deploy this on top of docker-compose!](#i-need-to-deploy-this-on-top-of-docker-compose)
   - [I need to deploy this on top of Kubernetes!](#i-need-to-deploy-this-on-top-of-kubernetes)
   - [What does your deployment flow look like?](#what-does-your-deployment-flow-look-like)
   - [I need to (remotely) pprof my running service!](#i-need-to-remotely-pprof-my-running-service)
@@ -1066,6 +1067,71 @@ We use a [multi-staged Dockerfile](https://github.com/allaboutapps/go-starter/bl
 Typically you either:
 * Forgot to also install the apt-get dependencies in the final stage - search for `-- START MANDADORY --` in the [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile#L35) or
 * Forgot to copy over additional assets or other files - search for `COPY` statements in the [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile#L182).
+
+## I need to deploy this on top of docker-compose!
+
+We do not include a final `docker-compose.prod.yml` file on purpose as we want you to manually create one for your desired usecase. Here is a starting point (you may want to name this something like `docker-compose.prod.yml`):
+
+```yaml
+version: "3.4"
+services:
+  service-prod:
+    # image: <your built Docker image>
+    # or use the following to build inline until the final docker stage.
+    build:
+      context: .
+      target: app # we build the final app image (final stage)
+    ports:
+      - "8080:8080"
+    volumes:
+      # only mount the uploads directory
+      - assets-mnt:/app/assets/mnt
+    depends_on:
+      - postgres-prod
+    restart: on-failure
+    environment:
+      # required: env for production database, service
+      PGDATABASE: &PGDATABASE "production"
+      PGUSER: &PGUSER "dbuser" # TODO: change me if you are running this live!
+      PGPASSWORD: &PGPASSWORD "dbpass" # TODO: change me if you are running this live!
+      PGHOST: &PGHOST "postgres-prod"
+      PGPORT: &PGPORT "5432"
+      PGSSLMODE: &PGSSLMODE "disable"
+
+  postgres-prod:
+    image: postgres:12.4-alpine # should be the same version as used in .drone.yml, .github/workflows, Dockerfile and live
+    expose:
+      - "5432"
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: *PGDATABASE
+      POSTGRES_USER: *PGUSER
+      POSTGRES_PASSWORD: *PGPASSWORD
+    volumes:
+      - pgvolume-prod:/var/lib/postgresql/data
+
+  swaggerui-prod:
+    image: swaggerapi/swagger-ui:v3.28.0
+    ports:
+      - "8081:8080"
+    depends_on:
+      - service-prod
+    environment:
+      URL: "http://127.0.0.1:8080/swagger.yml"
+      VALIDATOR_URL: ""
+
+volumes:
+  # postgresql: declare a named volume to persist DB data
+  pgvolume-prod:
+
+  # assets: declare a named volume to persist uploads (at /app/assets/mnt/*)
+  assets-mnt:
+```
+
+You can test this locally via `docker-compose -f docker-compose.prod.yml up`, just ensure to call `./docker-helper --halt` when running this beside our main `docker-compose.yml`.
+
+To attach to this running minimal container use `docker-compose -f docker-compose.prod.yml exec service-prod sh` (no `bash` available in distroless).
 
 ## I need to deploy this on top of Kubernetes!
 
