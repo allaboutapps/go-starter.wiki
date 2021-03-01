@@ -28,6 +28,7 @@
     - [(Optional) Use the new Windows Terminal](#optional-use-the-new-windows-terminal)
     - [(Optional) Provide your own `%USERPROFILE%\.wslconfig`.](#optional-provide-your-own-userprofilewslconfig)
   - [Docker for Desktop (Windows / MacOS only)](#docker-for-desktop-windows--macos-only)
+  - [File ownership issues (Linux only)](#file-ownership-issues-linux-only)
   - [How does our VSCode setup work?](#how-does-our-vscode-setup-work)
 - [Code](#code)
   - [I don't understand the projects' directory layout!](#i-dont-understand-the-projects-directory-layout)
@@ -55,6 +56,7 @@
   - [Most RESTful JSON payloads use `camelCase` identifiers, but OAuth2 is `snake_case`?](#most-restful-json-payloads-use-camelcase-identifiers-but-oauth2-is-snake_case)
   - [How I define a field with multiple types inside a Swagger v2 model?](#how-i-define-a-field-with-multiple-types-inside-a-swagger-v2-model)
   - [`goswagger` generated types/validations use pointers everywhere, shouldn't we avoid that?](#goswagger-generated-typesvalidations-use-pointers-everywhere-shouldnt-we-avoid-that)
+  - [I need an optional Swagger payload property that is nullable!](#i-need-an-optional-swagger-payload-property-that-is-nullable)
 - [PostgreSQL](#postgresql-1)
   - [Why are you using separate `spec`, `integresql_*` and `development` PostgreSQL databases while developing locally?](#why-are-you-using-separate-spec-integresql_-and-development-postgresql-databases-while-developing-locally)
     - [The `spec` database](#the-spec-database)
@@ -174,7 +176,7 @@ In general we favor integration tests (see any test file utilizing the `WithTest
 
 ## What does go-starter depend upon?
 
-Of course, it's not possible for us to build a project like this, without reusing certain functionalities from other great projects. So here are those, that have a big impact on this project:
+Of course, it's not possible for us to build a project like this, without reusing certain functionalities from other great projects. So here are those, that have a big impact on this project incl. resources to get started working with them:
 
 * [VSCode](https://code.visualstudio.com/)
   - We evaluated pretty much all available Go IDEs. The thing that sets VSCode apart is its [devContainer](https://code.visualstudio.com/docs/remote/containers) functionality. We rely on this feature. We want you to work as close as possible to the final production docker container environment. Furthermore it's very nice that the same dev-environment we use, is available to everyone else and easy to setup.
@@ -182,22 +184,34 @@ Of course, it's not possible for us to build a project like this, without reusin
 * [SQLBoiler](https://github.com/volatiletech/sqlboiler)
   - SQLBoiler is a tool to generate a Go ORM tailored to your database schema.
   - Please check out the [Getting Started videos on YouTube](https://github.com/volatiletech/sqlboiler#videos) to get an idea why this ORM is awesome.
+  - For documentation purposes, refer to:
+    - [SQLBoiler README](https://github.com/volatiletech/sqlboiler)
+    - [SQLBoiler: Getting Started (youtube)](https://www.youtube.com/watch?v=y5utRS9axfg)
+    - [SQLBoiler: What's New in v3 (youtube)](https://www.youtube.com/watch?v=-B-OPsYRZJA)
+    - [SQLBoiler: Advanced Queries and Relationships (youtube)](https://www.youtube.com/watch?v=iiJuM9NR8No)
+    - [Old (v2): SQLBoiler Screencast #1: How to get started (youtube)](https://www.youtube.com/watch?v=fKmRemtmi0Y)
 * [go-swagger](https://github.com/go-swagger/go-swagger)
   - A golang implementation of Swagger 2.0 (aka OpenAPI 2.0): it knows how to serialize and deserialize swagger specifications.
   - With our previous Node.js-based stack [aaa-backend-stack](https://github.com/allaboutapps/aaa-backend-stack) we made the mistake to generate a swagger spec from the *actual implementation* (though a middleware). It should be **vice-versa**, we want to generate the types and payload validations **from our hand-written swagger spec** (*Swagger-first*).
-* [allaboutapps/integresql](https://github.com/allaboutapps/integresql)
-  - IntegreSQL manages isolated PostgreSQL databases for your integration tests.
-  - Disclaimer, we are the authors.
-  - We use this utility service to have real PostgreSQL databases that are isolated from each other, easy to setup and optimized for parallel testing.
+  - Note that go-swagger does only support Swagger v2 (not v3)! 
+  - For documentation purposes, refer to:
+    - [Official Swagger v2 spec](https://swagger.io/specification/v2/)
+    - [go-swagger: Schema Generation Rules](https://github.com/go-swagger/go-swagger/blob/master/docs/use/models/schemas.md)
 * [echo](https://github.com/labstack/echo)
   - High performance, minimalist Go web framework
   - Well it's fast as hell, comes with minimal abstractions, not leaking into the whole application service and a joy to use for our engineers.
+  - For documentation purposes, refer to:
+    - [Echo Guide](https://echo.labstack.com/guide)
 * [sql-migrate](https://github.com/rubenv/sql-migrate)
   - SQL schema migration tool for Go.
   - Our migrations should be plain SQL (*SQL-first*), auto-wrapped by a transaction. This CLI tool provides everything we need, its migrations-handling is easy to integrate into testing workflows and our final deployment jobs.
 * [cobra](https://github.com/spf13/cobra)
   - Cobra is both a library for creating powerful modern CLI applications as well as a program to generate applications and command files.
   - We typically have some scripts in our services that may be manually executed. These should be first-class citizens and compiled into our main-application.
+* [allaboutapps/integresql](https://github.com/allaboutapps/integresql)
+  - IntegreSQL manages isolated PostgreSQL databases for your integration tests.
+  - Disclaimer, we are the authors.
+  - We use this utility service to have real PostgreSQL databases that are isolated from each other, easy to setup and optimized for parallel testing.
 
 A detailed overview can be found if you skim our [go.mod](https://github.com/allaboutapps/go-starter/blob/master/go.mod), our [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile) and our [docker-compose.yml](https://github.com/allaboutapps/go-starter/blob/master/docker-compose.yml).
 
@@ -327,6 +341,19 @@ If for instance:
 It may be because of too little RAM in the Docker Linux VM or you no longer have disk space available. Try increasing your memory and disk image size to avoid this problem. We generally recommend that you assign **at least 4 vCPUs, 6GB memory and 40GB disk space** to Docker Desktop!
 
 ![docker_vm_increase_mem](https://public.allaboutapps.at/go-starter-wiki/docker_vm_increase_mem.png)
+
+## File ownership issues (Linux only)
+
+We currently expect that you use your first main Linux user account for development. This is typically uid/gid `1000:1000`. See [Dockerfile](https://github.com/allaboutapps/go-starter/blob/master/Dockerfile#L126). 
+
+The `development` user used within the `development` docker image receives the above uid/gid, which is typically unproblematic for most system setups. If you encounter problems while sharing files between your host and the Docker container, check the following:
+
+```bash
+id -u
+id -g
+```
+
+If these uids/gids do not match up, you currently need do manually adapt the uid/gid in the `Dockerfile`. docker-compose does not yet support passing `id -u / id -g` as part of its config, therefore we can only assume uid `1000` is the most used default.
 
 ## How does our VSCode setup work?
 
@@ -723,6 +750,12 @@ See:
 * [Goswagger Nullability](https://goswagger.io/use/models/schemas.html#nullability)
 * [Goswagger Issue 1188](https://github.com/go-swagger/go-swagger/issues/1188#issuecomment-436818934)
 
+## I need an optional Swagger payload property that is nullable!
+
+You may use the [allaboutapps/nullable](https://github.com/allaboutapps/nullable) pkg in combination with [go-swaggers' `x-go-type`](https://github.com/go-swagger/go-swagger/blob/master/docs/faq/faq_model.md#custom-validation) for that. The [`api/definitions/nullable.yml`](https://github.com/allaboutapps/go-starter/blob/ee76b4758ca1c87b8a2b1a26e39a56f92661cefc/api/definitions/nullable.yml) should give you a good starting point.
+
+These data definitions are especially useful for building `PATCH` endpoints, e.g. to explicity patch an *optional* field through a payload to `null`|`nil`.
+
 ---
 ---
 
@@ -923,7 +956,6 @@ Our [test utilities in `/internal/test`](https://github.com/allaboutapps/go-star
 The flow is something like the following, see [`/internal/test/test_database.go`](https://github.com/allaboutapps/go-starter/blob/master/internal/test/test_database.go):
 
 ```go
-
   // ---
   // PUBLIC: This is the test helper you will use, maybe via WithTestServer
   // ---
