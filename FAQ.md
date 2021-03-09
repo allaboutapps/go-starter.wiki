@@ -752,7 +752,7 @@ See:
 
 ## I need an optional Swagger payload property that is nullable!
 
-You may use the [allaboutapps/nullable](https://github.com/allaboutapps/nullable) pkg in combination with [go-swaggers' `x-go-type`](https://github.com/go-swagger/go-swagger/blob/master/docs/faq/faq_model.md#custom-validation) for that. The [`api/definitions/nullable.yml`](https://github.com/allaboutapps/go-starter/blob/ee76b4758ca1c87b8a2b1a26e39a56f92661cefc/api/definitions/nullable.yml) should give you a good starting point.
+You may use the [allaboutapps/nullable](https://github.com/allaboutapps/nullable) pkg in combination with [go-swaggers' `x-go-type`](https://github.com/go-swagger/go-swagger/blob/master/docs/faq/faq_model.md#custom-validation) for that. The [`api/definitions/nullable.yml`](https://github.com/allaboutapps/go-starter/blob/master/api/definitions/nullable.yml) should give you a good starting point.
 
 These data definitions are especially useful for building `PATCH` endpoints, e.g. to explicity patch an *optional* field through a payload to `null`|`nil`.
 
