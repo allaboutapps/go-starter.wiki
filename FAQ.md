@@ -105,22 +105,22 @@
 
 We at [all about apps](https://allaboutapps.at/) previously built most backend services with [Node.js](https://nodejs.org/en/). We even built and open-sourced our own [aaa-backend-stack](https://github.com/allaboutapps/aaa-backend-stack), which we still maintain for our customer projects running in production since up to 6 years.
 
-When it comes to building monolithic services - and that's still our typical approach, you don't use a microservice architecture until you really need it - you are in a bad position if you need to rely on a system, that does **not** have *preemptive scheduling* baked in at the *language level*. Just imagine any CPU-intensive business-logic that is blocking or being async forgetting to `yield`. 
+When it comes to building monolithic services - and that's still our typical approach, you don't use a micro-service architecture until you really need it - you are in a bad position if you need to rely on a system, that does **not** have *preemptive scheduling* baked in at the *language level*. Just imagine any CPU-intensive business-logic that is blocking or being async forgetting to `yield`. 
 
 Well, since Go 1.14, [you have preemptive green threads](https://medium.com/a-journey-with-go/go-asynchronous-preemption-b5194227371c) with goroutines by default. Simply put, the concurrency story of Go is really strong, thus the language is a *perfect fit* for our typical applications we build at [all about apps](https://allaboutapps.at/). For further information about concurrency models see this awesome article: [Cooperative vs. Preemptive: a quest to maximize concurrency power](https://medium.com/traveloka-engineering/cooperative-vs-preemptive-a-quest-to-maximize-concurrency-power-3b10c5a920fe).
 
 When it comes to web application frameworks, Go is still pretty fragmented. No full-blown web application framework (like Django, Sprint Boot, Nest.js, Rails in other languages) is stable enough in our opinion. As we have a pretty good understanding about this domain, due to all of our previous projects (including problems we encountered there), we thus set out to build our stack from scratch with Go. Some key facts that were of uttermost importance for us:
 * Don't to introduce too many dependencies: Anything within Go's [`Standard Library`](https://golang.org/pkg/) is preferred to use.  
 * *SQL-first*: Stay as close to SQL as possible (while still having good proper ORM) and allow us to use all features of PostgreSQL (our preferred relational database).
-* *Swagger-first*: Stay as close to OpenAPI v2/v3 as possible. We *do want* to write these by hand and *do not want* to autogenerate it. Instead, these specifications should be the single-source-of-truth to autogenerate the server (structs and validations) and clients that consume it. 
+* *Swagger-first*: Stay as close to OpenAPI v2/v3 as possible. We *do want* to write these by hand and *do not want* to auto-generate it. Instead, these specifications should be the single-source-of-truth to auto-generate the server (structs and validations) and clients that consume it. 
 * Fast parallel integration tests with isolated PostgreSQL databases: We thus ported our previous test-strategy to [IntegreSQL](https://github.com/allaboutapps/integresql) and integrated this project with it.
-* RESTful JSON APIs: We write very specialized services, that are tightly integrated with native mobile Apps (Swift/Kotlin) and SPAs (TypeScript). We won't use GraphQL (does not fit our requirements) and only add gRPC, Websockets, SOAP, etc. integrations when we explicitly need them in customer projects, never in this template. Make it easy for other teams to integrate with us.
+* RESTful JSON APIs: We write very specialized services, that are tightly integrated with native mobile Apps (Swift/Kotlin) and SPAs (TypeScript). We won't use GraphQL (does not fit our requirements) and only add gRPC, web sockets, SOAP, etc. integrations when we explicitly need them in customer projects, never in this template. Make it easy for other teams to integrate with us.
 * Dev workflows should be easy and fast: go's compiler is insanely fast. Any other build and test related tasks should be as optimized as possible. We thus tweaked our [`Makefile`](https://github.com/allaboutapps/go-starter/blob/master/Makefile) as best as we could.
 * Every dev should be able to quickly get an IDE without any manual setup: As we use the [VSCode's devContainers](https://code.visualstudio.com/docs/remote/containers) feature, to get this feature for free.
 * The dev environment should resemble production as close as possible: Using docker-compose and solely working with docker containers in our local dev environment, we are as close as it gets without having to setup a local Kubernetes cluster.
 * Check syntax, formatting and linting: Go provides great tools for auto-formatting src-files and linting ([golangci-lint](https://github.com/golangci/golangci-lint)). Don't stop here, we also want  syntax checks for `*.sql` files and enforce a consistent style over *any* structured content in our project.
 
-We think these goals turned out pretty well. Please just give this template a try and see if it fits for your usecase.
+We think these goals turned out pretty well. Please just give this template a try and see if it fits for your use-case.
 
 ## Why does this project exist?
 
@@ -134,7 +134,7 @@ Of course, we cannot provide an official guarantee that we will *maintain* this 
 
 You may want to visit **[majodev/go-beer-punk-proxy](https://github.com/majodev/go-beer-punk-proxy)**.
 
-In the project wiki we guide you though the reimplemention of an API with our typical dev workflow: **[WIKI: majodev/go-beer-punk-proxy](https://github.com/majodev/go-beer-punk-proxy/wiki)**.
+In the project wiki we guide you though the re-implementation of an API with our typical dev workflow: **[WIKI: majodev/go-beer-punk-proxy](https://github.com/majodev/go-beer-punk-proxy/wiki)**.
 
 ## How does our dev workflow work?
 
@@ -161,7 +161,7 @@ You may run **`make sql`** anytime to format all `*.sql` files, check for sql sy
 ### 3. Types and models
 
 With your API-spec as Swagger v2 YAML files under `/api` and your PostgreSQL database as SQL files under `/migrations`, you now need to run **`make`**. This triggers various sub-targets including **go compilation** and **linting**, but most importantly for us it starts by:
-* running [`goswagger`](https://goswagger.io/) via `make swagger` to mix all definitions and paths to a single schema, flattens it into a hostable `/api/swagger.yml`, and finally validates and generates Go `structs` and `validation` methods into [`/internal/types`](https://github.com/allaboutapps/go-starter/tree/master/internal/types).
+* running [`goswagger`](https://goswagger.io/) via `make swagger` to mix all definitions and paths to a single schema (flattens it into  `/api/swagger.yml`), and finally validates and generates Go `structs` and `validation` methods into [`/internal/types`](https://github.com/allaboutapps/go-starter/tree/master/internal/types).
 * running SQL formatting, validation and introspection via `make sql` to finally generate a tailor-made ORM powered by [SQLBoiler](https://github.com/volatiletech/sqlboiler) available at [`/internal/models`](https://github.com/allaboutapps/go-starter/tree/master/internal/models).
 
 We call this our **Swagger-first & SQL-first** philosophy.
@@ -170,7 +170,7 @@ We call this our **Swagger-first & SQL-first** philosophy.
 
 You then continue to implement the business logic (the `x` in `generated database ORM <-> x <-> generated RESTful JSON API types and validations`) in Go by glueing those generated files together. Typically you will implement and test API RESTful JSON handlers (see [`/internal/api/handlers`](https://github.com/allaboutapps/go-starter/tree/master/internal/api/handlers)) that comply to the API spec and are properly tested. 
 
-> Note that the [`/internal/api/handlers/handlers.go`](https://github.com/allaboutapps/go-starter/blob/master/internal/api/handlers/handlers.go) file to attach the actual implemented routes to our server is autogenerated and part of a `make`.
+> Note that the [`/internal/api/handlers/handlers.go`](https://github.com/allaboutapps/go-starter/blob/master/internal/api/handlers/handlers.go) file to attach the actual implemented routes to our server is auto-generated and part of a `make`.
 
 In general we favor integration tests (see any test file utilizing the `WithTestServer` helper) over unit tests. Execute them by running **`make test`** or if you are lazy, just issue **`make all`** to reinitialize, install deps, generate, build, lint, test the whole service. You may also use `make watch-tests` to automatically run package tests after modifications.
 
@@ -219,15 +219,15 @@ A detailed overview can be found if you skim our [go.mod](https://github.com/all
 
 There are actually many factors/benefits involved:
 
-- It's not uncommon to work on multiple customer projects in a single month at allaboutapps (even though we try to limit these context switches to the bare minimum). Therefore, it would be a pretty bad experience if you need to manually reinstall the toolset in their specific versions required by the project each time (go versions, go tooling, PostgreSQL version, ...).
-- Developing directly inside a Docker container guarantees that you use the very same toolset, which our CI will use to build these images. There are no more excuses why your code builds differently locally versus in our CI.
-- Project-specific upgrades to any toolset dependencies are easily propagated to all team members and just a single `./docker-helper.sh --rebuild` away.
+- It's not uncommon to work on multiple customer projects in a single month at allaboutapps (even though we try to limit these context switches to the bare minimum). Therefore, it would be a pretty bad experience if you need to manually reinstall the tool-set in their specific versions required by the project each time (go versions, go tooling, PostgreSQL version, ...).
+- Developing directly inside a Docker container guarantees that you use the very same tool-set, which our CI will use to build these images. There are no more excuses why your code builds differently locally versus in our CI.
+- Project-specific upgrades to any tool-set dependencies are easily propagated to all team members and just a single `./docker-helper.sh --rebuild` away.
 - With VSCode devContainers, even all IDE operation solely run within the local Docker container. All developers can expect that their IDE will work the same without manual configuration steps.
 - We can use the official [`_golang`](https://hub.docker.com/_/golang) Docker image for compilation, no local installation of go (or any other tools apart from Docker) is required.
 - [Twelve-factor apps](https://12factor.net/config) read their configuration from `ENV` variables. Most of our apps are deployed through Kubernetes or docker-compose and support `ENV` variables as first-class citizens. We want to have the same support/mechanisms **locally** **without** polluting our host-env.
 - We want you to work as close as possible to the final production docker container environment. We can easily add additional services to the projects' `docker-compose.yml`, e.g. [_redis](https://hub.docker.com/_/redis), [ankane/pghero](https://hub.docker.com/r/ankane/pghero)...
 - We can easily support local development in all three major OSes (MacOS, Windows, Linux) and even support developing directly in your Browser through [GitHub Codespaces](https://github.com/features/codespaces).
-- Docker is **way leaner** than spawning a virtual machine (we previously provisioned these local enviroments via [Ansible](https://www.ansible.com/) + [Vagrant](https://www.vagrantup.com/)).
+- Docker is **way leaner** than spawning a virtual machine (we previously provisioned these local environments via [Ansible](https://www.ansible.com/) + [Vagrant](https://www.vagrantup.com/)).
 
 
 For further reading see:
@@ -242,7 +242,7 @@ For further reading see:
 
 📖 Opening our project through [VSCode devContainers](https://code.visualstudio.com/docs/remote/containers) gets explained step-by-step in this section and is relevant for **all host platforms** (Linux, MacOS, Windows).
 
-Setuping a local development environment with Docker containers should typically be straight forward (at least on Linux and MacOS). Enabling [WSL2 on Windows](https://code.visualstudio.com/blogs/2020/07/01/containers-wsl) is not, therefore we provide some guidance here first.
+Setting up a local development environment with Docker containers should typically be straight forward (at least on Linux and MacOS). Enabling [WSL2 on Windows](https://code.visualstudio.com/blogs/2020/07/01/containers-wsl) is not, therefore we provide some guidance here first.
 
 ## WSL2 (Windows only)
 
@@ -319,7 +319,7 @@ However, there may be ways to use other authentication options, see:
 
 ### (Optional) Use the new Windows Terminal
 
-Install the new [Windows Terminal](https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701?activetab=pivot:overviewtab) from the Microsoft Store, it's way userfriendlier to work with.
+Install the new [Windows Terminal](https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701?activetab=pivot:overviewtab) from the Microsoft Store, it's way convenient to work with.
 
 ### (Optional) Provide your own `%USERPROFILE%\.wslconfig`.
 
@@ -418,7 +418,7 @@ Apart from the `development` image layer, we configure additional services, that
 ### PostgreSQL
 
 A [PostgreSQL database](https://hub.docker.com/_/postgres) is automatically started and exposed on `localhost:5432`.
-Feel free to connect with your preferred database client from your host maschine for debugging purposes or just issue `psql` within our development container.
+Feel free to connect with your preferred database client from your host machine for debugging purposes or just issue `psql` within our development container.
 
 ### Swagger-UI
 
@@ -439,9 +439,9 @@ An [IntegreSQL](https://hub.docker.com/r/allaboutapps/integresql) service is aut
 ## What's in your `/migrations`?
 
 We already provide some database models for you to extend, we currently cover: 
-  - auth tokens (access-, refresh-, passwordreset-tokens),
+  - auth tokens (access-, refresh-, password-reset-tokens),
   - a generic auth-related `user` model
-  - an app-specific barebones `app_user_profile` model,
+  - an app-specific bare-bones `app_user_profile` model,
   - push notification tokens and 
   - a health check sequence (for performing writeable checks).
 
@@ -449,7 +449,7 @@ The following diagram was generated via [SchemaCrawler](https://www.schemacrawle
 
 [![schema](https://public.allaboutapps.at/go-starter-wiki/dbschema-go-starter.png)](https://public.allaboutapps.at/go-starter-wiki/dbschema-go-starter.png)
 
-To easily (re-)generate such a pdf/png diagramm on your local host machine, please visit **[`/docs/schemacrawler`](https://github.com/allaboutapps/go-starter/tree/master/docs/schemacrawler)** for the specific `docker run [...]` commands.
+To easily (re-)generate such a pdf/png diagram on your local host machine, please visit **[`/docs/schemacrawler`](https://github.com/allaboutapps/go-starter/tree/master/docs/schemacrawler)** for the specific `docker run [...]` commands.
 
 ## Your `Makefile` is massive, I don't understand.
 
@@ -464,12 +464,12 @@ note: targets flagged with '(opt)' are *internal* and executed as part of anothe
 
 all                                      Runs (pretty much) all targets: make clean, init, build, info and test.
 build                                    Default make target: make build-pre, go-format, go-build and lint.
-build-pre                                (opt) Runs prebuild related targets (sql, swagger, go-generate).
-check-embedded-modules-go-not            (opt) Checks embedded modules in compiled bin/app against go.not, throws on occurance.
+build-pre                                (opt) Runs pre-build related targets (sql, swagger, go-generate).
+check-embedded-modules-go-not            (opt) Checks embedded modules in compiled bin/app against go.not, throws on occurrence.
 check-gen-dirs                           (opt) Ensures internal/models|types only hold generated files.
 check-handlers                           (opt) Checks if implemented handlers match their spec (path).
 clean                                    (opt) Cleans tmp and api/tmp folder.
-force-module-name                        Overwrite occurences of 'allaboutapps.dev/aw/go-starter' with current go module-name.
+force-module-name                        Overwrite occurrences of 'allaboutapps.dev/aw/go-starter' with current go module-name.
 get-embedded-modules-count               (opt) Prints count of embedded modules in the compiled bin/app.
 get-embedded-modules                     (opt) Prints embedded modules in the compiled bin/app.
 get-go-outdated-modules                  (opt) Prints outdated (direct) go modules (from go.mod).
@@ -495,8 +495,8 @@ modules                                  (opt) Cache packages as specified in go
 set-module-name                          Wizard to set a new go module-name.
 sql-boiler                               (opt) Runs sql-boiler introspects the spec db to generate internal/models/*.go.
 sql-check-and-generate                   (opt) Runs make sql-check-structure and sql-boiler.
-sql-check-files                          (opt) Check syntax and unneccessary use of NULL keyword.
-sql-check-migrations-unnecessary-null    (opt) Checks migrations/*.sql for unneccessary use of NULL keywords.
+sql-check-files                          (opt) Check syntax and unnecessary use of NULL keyword.
+sql-check-migrations-unnecessary-null    (opt) Checks migrations/*.sql for unnecessary use of NULL keywords.
 sql-check-structure-default-zero-values  (opt) Ensures spec database objects default values match go zero values.
 sql-check-structure-fk-missing-index     (opt) Ensures spec database objects have FK-indices set.
 sql-check-structure                      (opt) Runs make sql-check-structure-*.
@@ -589,9 +589,9 @@ Additional discussions specific to the golang ecosystem can be found at [Reddit]
 
 ## I want to compare or update my project/fork to the latest go-starter `master`.
 
-> **Note**: Merging with the original go-starter repository through this workflow is only possible if you started your new repository with the full git history (cloned/forked and have not used GitHub template repositories, started with a single commit). Otherwise you need to manually merge (see [Pull changes from a template repository](https://stackoverflow.com/questions/56577184/github-pull-changes-from-a-template-repository/56577320) and [Refusing to merge unrelated histories](https://www.educative.io/edpresso/the-fatal-refusing-to-merge-unrelated-histories-git-error)).
-
 You may use the `make git-*` targets (see our [Makefile](https://github.com/allaboutapps/go-starter/blob/master/Makefile)) to easily merge the upstream go-starter git `master` into your current git `HEAD`.
+
+Merging with the original go-starter repository through this workflow is only possible if you have the full git history of the go-starter project in your own repository. Typically you want to run `make git-merge-go-starter` immediately after setting up your project.
 
 ```bash
 # Note that you typically want to do this on your host maschine, not inside the container
@@ -1102,7 +1102,7 @@ Typically you either:
 
 ## I need to deploy this on top of docker-compose!
 
-We do not include a final `docker-compose.prod.yml` file on purpose as we want you to manually create one for your desired usecase. Here is a starting point (you may want to name this something like `docker-compose.prod.yml`):
+We do not include a final `docker-compose.prod.yml` file on purpose as we want you to manually create one for your desired use-case. Here is a starting point (you may want to name this something like `docker-compose.prod.yml`):
 
 ```yaml
 version: "3.4"
