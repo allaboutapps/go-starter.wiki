@@ -455,7 +455,7 @@ To easily (re-)generate such a pdf/png diagram on your local host machine, pleas
 
 [![makefile visualization](https://public.allaboutapps.at/go-starter-wiki/makefile_commands.png)](https://public.allaboutapps.at/go-starter-wiki/makefile_commands.png)
 
-Please run `make help` to get an overview of all available make targets. This should print something like the following (as of 2020-11-04).
+Please run `make help` to get an overview of all available make targets. This should print something like the following (as of 2020-03-11).
 
 ```bash
 make help
@@ -472,6 +472,7 @@ clean                                    (opt) Cleans tmp and api/tmp folder.
 force-module-name                        Overwrite occurrences of 'allaboutapps.dev/aw/go-starter' with current go module-name.
 get-embedded-modules-count               (opt) Prints count of embedded modules in the compiled bin/app.
 get-embedded-modules                     (opt) Prints embedded modules in the compiled bin/app.
+get-go-ldflags                           (opt) Prints used -ldflags as evaluated in Makefile used in make go-build
 get-go-outdated-modules                  (opt) Prints outdated (direct) go modules (from go.mod).
 get-licenses                             (opt) Prints licenses of embedded modules in the compiled bin/app.
 get-module-name                          (opt) Prints current go module-name (pipeable).
@@ -591,39 +592,29 @@ Additional discussions specific to the golang ecosystem can be found at [Reddit]
 
 You may use the `make git-*` targets (see our [Makefile](https://github.com/allaboutapps/go-starter/blob/master/Makefile)) to easily merge the upstream go-starter git `master` into your current git `HEAD`.
 
-Merging with the original go-starter repository through this workflow is only possible if you have the full git history of the go-starter project in your own repository. Typically you want to run `make git-merge-go-starter` immediately after setting up your project.
+Merging with the original go-starter repository through this workflow is only possible if you have the full git history of the go-starter project in your own repository. Typically you want to run `make git-merge-go-starter` **immediately** after setting up your project (so you can immediately resolve problems with [unrelated git histories](https://www.educative.io/edpresso/the-fatal-refusing-to-merge-unrelated-histories-git-error)).
 
 ```bash
 # Note that you typically want to do this on your host maschine, not inside the container
 you@host:project
 
-make help | grep git
-# git-compare-go-starter                   Compare upstream go-starter master to HEAD displaying commits away and git log.
-# git-fetch-go-starter                     Fetches upstream go-starter master (creating git remote 'go-starter').
-# git-merge-go-starter                     Merges upstream go-starter master into current HEAD.
-
-make git-fetch-go-starter
-# From https://github.com/allaboutapps/go-starter
-#  * branch            master     -> FETCH_HEAD
-
-make git-compare-go-starter
+make git-merge-go-starter
 # [...]
 # Commits away from upstream go-starter master:
 # 133
-
+# [...]
 # Git log:
 # 6315aa3  Wed Sep 23 16:22:35 2020 +0200 (23 hours ago)	 Mario Ranftl: upgrade go.mod deps
 # 5a27598  Wed Sep 23 16:06:32 2020 +0200 (23 hours ago)	 Mario Ranftl: loosen probe internal test to context deadline err or waittime err, better fs util test which err is expected
 # [...]
-
-make git-merge-go-starter
-# [...]
 # Attempting to execute 'git merge --no-commit --no-ff go-starter/master' into your current HEAD.
-# Are you sure? [y/N]y
+# Are you sure? [y/N]
+y
 # git merge --no-commit --no-ff go-starter/master
-
+# [...]
+# Done. We recommend to run 'make force-module-name' now to automatically fix all import paths.
 ```
-You may now go ahead and resolve any git conflicts. If you are overwhelmed simply run `git checkout -f` to undo any merge changes, nothing is commited/pushed yet.
+You may now go ahead and resolve any git conflicts (`make force-module-name` to fix all imports). If you are overwhelmed simply run `git checkout -f` to undo any merge changes, nothing is commited/pushed yet.
 
 ### `make force-module-name`
 
