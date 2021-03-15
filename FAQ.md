@@ -807,10 +807,10 @@ return dbutil.WithTransaction(ctx, db, func(tx boil.ContextExecutor) error {
 })
 ```
 
-Note, that you were not expected to explicitly `db.BeginTx`, `db.Commit` and `db.Rollback` the transaction:
+Note, that you were not expected to explicitly `db.BeginTx`, `db.Commit` and `db.Rollback` the db transaction:
 * `db.BeginTx` happens automatically before the beginning of your `TxFn`, you'll receive a `db.Transaction` as a `tx boil.ContextExecutor` in the scope of the `TxFn.`. Use that to make your db queries!
 * `db.Commit` happens automatically if you return `nil`.
-* `db.Rollback`h appens automatically if you return an `error` **or** if your funcs panics (we will auto-recover and return the `err`).
+* `db.Rollback` happens automatically if you return an `error` **or** if your funcs panics (we will auto-recover and return the `err`).
 
 This helper frees you to manage the lifecycle of the db transaction and is our **recommended practice** for 99% of any db transaction related usecase as:
 * It frees you from the `db.BeginTx`, `db.Commit` and `db.Rollback` boilerplate and thus makes your code more readable.
