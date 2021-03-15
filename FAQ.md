@@ -138,7 +138,7 @@ In the project wiki we guide you though the re-implementation of an API with our
 
 ## How does our dev workflow work?
 
-After forking this project, starting docker-compose (`./docker-helper --up`) and setting the module-name (`make init-module-name`), you are ready to start.
+After forking this project, starting docker-compose (`./docker-helper --up`) and setting the module-name (`make set-module-name`), you are ready to start.
 
 We typically had an initial specification phase prior to starting a new project. Meaning, we have a rough understanding about the general requirements, user stories and required database structure (ERM).
 
