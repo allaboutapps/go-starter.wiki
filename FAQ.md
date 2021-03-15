@@ -63,6 +63,7 @@
     - [The `integresql_*` databases and debugging test state](#the-integresql_-databases-and-debugging-test-state)
     - [The `development` database](#the-development-database)
   - [WTF is IntegreSQL, have you forked PostgreSQL?](#wtf-is-integresql-have-you-forked-postgresql)
+  - [What's `WithTransaction`, shouldn't I use `db.BeginTx`, `db.Commit`, and `db.Rollback`?](#whats-withtransaction-shouldnt-i-use-dbbegintx-dbcommit-and-dbrollback)
   - [Why can't I use a PostgreSQL `boolean DEFAULT true`?](#why-cant-i-use-a-postgresql-boolean-default-true)
   - [Why do I need to add a foreign key index?](#why-do-i-need-to-add-a-foreign-key-index)
   - [I've way too many databases! How can I reset?](#ive-way-too-many-databases-how-can-i-reset)
@@ -782,6 +783,41 @@ Nope, it's just a tiny RESTful JSON server that runs beside a PostgreSQL databas
 You'll never have to worry that one test leaks data into another test.
 
 For further information see [allaboutapps/integresql](https://github.com/allaboutapps/integresql).
+
+## What's `WithTransaction`, shouldn't I use `db.BeginTx`, `db.Commit`, and `db.Rollback`?
+
+Our db utils in [`/internal/util/db`](https://github.com/allaboutapps/go-starter/blob/master/internal/util/db) define various utility functions to work with your PostgreSQL database (based on the stdlib `database/sql` interface). One of these utility functions is [`WithTransaction`](https://github.com/allaboutapps/go-starter/blob/master/internal/util/db/db.go):
+
+```go
+func WithTransaction(ctx context.Context, db *sql.DB, fn TxFn) error
+```
+
+You may use this like the following:
+
+```go
+return dbutil.WithTransaction(ctx, db, func(tx boil.ContextExecutor) error {
+  fixtures := data.Upserts()
+  for _, fixture := range fixtures {
+    if err := fixture.Upsert(ctx, tx, true, nil, boil.Infer(), boil.Infer()); err != nil {
+      return err
+    }
+  }
+  fmt.Printf("Upserted %d fixtures.\n", len(fixtures))
+  return nil
+})
+```
+
+Note, that you were not expected to explicitly `db.BeginTx`, `db.Commit` and `db.Rollback` the transaction:
+* `db.BeginTx` happens automatically before the beginning of your `TxFn`, you'll receive a `db.Transaction` as a `tx boil.ContextExecutor` in the scope of the `TxFn.`. Use that to make your db queries!
+* `db.Commit` happens automatically if you return `nil`.
+* `db.Rollback`h appens automatically if you return an `error` **or** if your funcs panics (we will auto-recover and return the `err`).
+
+This helper frees you to manage the lifecycle of the db transaction and is our **recommended practice** for 99% of any db transaction related usecase as:
+* It frees you from the `db.BeginTx`, `db.Commit` and `db.Rollback` boilerplate and thus makes your code more readable.
+* It ensures you properly handle panics (especially for anything in `/internal/api/handlers`).
+* It puts an emphasis on the `tx` object. 
+  - *Note*: We will enforce using `WithTransaction` instead of manually managing the life-cycle of db transactions through a custom linter in an upcoming change. This linter will also check that you never use `db database/sql` if you already have a `tx` available in your current func scope (which is a pretty common issue).
+  - *Background*: It's currently too easy to mistakenly use a `db database/sql` even though you already spawed a database transaction `tx`. These problems are very hard to spot and even harder to debug - your db operation does not run in the db transaction in a side channel, `.Commit`|`.Rollback` have no effect.
 
 ## Why can't I use a PostgreSQL `boolean DEFAULT true`?
 
