@@ -456,73 +456,34 @@ To easily (re-)generate such a pdf/png diagram on your local host machine, pleas
 
 [![makefile visualization](https://public.allaboutapps.at/go-starter-wiki/makefile_commands.png)](https://public.allaboutapps.at/go-starter-wiki/makefile_commands.png)
 
-Please run `make help` to get an overview of all available make targets. This should print something like the following (as of 2020-03-11).
+Please run `make help` to get an overview of all available make targets. This should print something like the following (as of 2020-03-15).
 
 ```bash
 make help
 usage: make <target>
-note: targets flagged with '(opt)' are *internal* and executed as part of another target.
+note: use 'make help-all' to see all make targets.
 
-all                                      Runs (pretty much) all targets: make clean, init, build, info and test.
-build                                    Default make target: make build-pre, go-format, go-build and lint.
-build-pre                                (opt) Runs pre-build related targets (sql, swagger, go-generate).
-check-embedded-modules-go-not            (opt) Checks embedded modules in compiled bin/app against go.not, throws on occurrence.
-check-gen-dirs                           (opt) Ensures internal/models|types only hold generated files.
-check-handlers                           (opt) Checks if implemented handlers match their spec (path).
-clean                                    (opt) Cleans tmp and api/tmp folder.
-force-module-name                        Overwrite occurrences of 'allaboutapps.dev/aw/go-starter' with current go module-name.
-get-embedded-modules-count               (opt) Prints count of embedded modules in the compiled bin/app.
-get-embedded-modules                     (opt) Prints embedded modules in the compiled bin/app.
-get-go-ldflags                           (opt) Prints used -ldflags as evaluated in Makefile used in make go-build
-get-go-outdated-modules                  (opt) Prints outdated (direct) go modules (from go.mod).
-get-licenses                             (opt) Prints licenses of embedded modules in the compiled bin/app.
-get-module-name                          (opt) Prints current go module-name (pipeable).
-git-compare-go-starter                   Compare upstream go-starter master to HEAD displaying commits away and git log.
-git-fetch-go-starter                     Fetches upstream go-starter master (creating git remote 'go-starter').
-git-merge-go-starter                     Merges upstream go-starter master into current HEAD.
-go-build                                 (opt) Runs go build.
-go-format                                (opt) Runs go format.
-go-generate                              (opt) Generates the internal/api/handlers/handlers.go binding.
-go-lint                                  (opt) Runs golangci-lint.
-go-test-by-name                          (opt) Run tests, output by testname.
-go-test-by-pkg                           (opt) Run tests, output by package.
-go-test-print-coverage                   (opt) Print overall test coverage (must be done after running tests).
-go-test-print-slowest                    (opt) Print slowest running tests (must be done after running tests).
-help                                     Show this help.
-info-module-name                         (opt) Prints current go module-name.
-info                                     Prints database spec, prints handlers, go module-name and current go version.
-init                                     Runs make modules, tools and tidy.
-lint                                     (opt) Runs golangci-lint and make check-*.
-modules                                  (opt) Cache packages as specified in go.mod.
-set-module-name                          Wizard to set a new go module-name.
-sql-boiler                               (opt) Runs sql-boiler introspects the spec db to generate internal/models/*.go.
-sql-check-and-generate                   (opt) Runs make sql-check-structure and sql-boiler.
-sql-check-files                          (opt) Check syntax and unnecessary use of NULL keyword.
-sql-check-migrations-unnecessary-null    (opt) Checks migrations/*.sql for unnecessary use of NULL keywords.
-sql-check-structure-default-zero-values  (opt) Ensures spec database objects default values match go zero values.
-sql-check-structure-fk-missing-index     (opt) Ensures spec database objects have FK-indices set.
-sql-check-structure                      (opt) Runs make sql-check-structure-*.
-sql-check-syntax                         (opt) Checks syntax of all *.sql files.
-sql-drop-all                             Wizard to drop ALL databases: spec, development and tracked by integresql.
-sql-format                               (opt) Formats all *.sql files.
-sql-regenerate                           (opt) Runs sql related checks and finally generates internal/models/*.go.
-sql-reset                                Wizard to drop and create our development database.
-sql                                      Runs sql format, all sql related checks and finally generates internal/models/*.go.
-sql-spec-migrate                         (opt) Applies migrations/*.sql to our spec database.
-sql-spec-reset                           (opt) Drop and creates our spec database.
-swagger-concat                           (opt) Regenerates api/swagger.yml based on api/paths/*.
-swagger                                  (opt) Runs make swagger-concat and swagger-server.
-swagger-server                           (opt) Regenerates internal/types based on api/swagger.yml.
-test-by-name                             Run tests, output by testname, print coverage.
-test                                     Run tests, output by package, print coverage.
-tidy                                     (opt) Tidy our go.sum file.
-tools                                    (opt) Install packages as specified in tools.go.
-watch-sql                                Watches *.sql files in /migrations and runs 'make sql-regenerate' on modifications.
-watch-swagger                            Watches *.yml|yaml|gotmpl files in /api and runs 'make swagger' on modifications.
-watch-tests                              Watches *.go files and runs package tests on modifications.
+all                   Runs (pretty much) all targets: make clean, init, build, info and test.
+build                 'make' default target: sql, swagger, go-generate, go-format, go-build and lint.
+force-module-name     Overwrite occurrences of 'allaboutapps.dev/aw/go-starter' with current go module-name.
+git-merge-go-starter  Merges upstream go-starter master into current HEAD.
+help-all              Show all make targets.
+help                  Show common make targets.
+info                  Prints info about spec db, handlers, and go.mod updates, module-name and current go version.
+init                  Runs make modules, tools and tidy.
+set-module-name       Wizard to set a new go module-name.
+sql-drop-all          Wizard to drop ALL databases: spec, development and tracked by integresql.
+sql-reset             Wizard to drop and create our development database.
+sql                   Runs sql format, all sql related checks and finally generates internal/models/*.go.
+swagger               Runs make swagger-concat and swagger-server.
+test-by-name          Run tests, output by testname, print coverage.
+test                  Run tests, output by package, print coverage.
+watch-sql             Watches *.sql files in /migrations and runs 'make sql-regenerate' on modifications.
+watch-swagger         Watches *.yml|yaml|gotmpl files in /api and runs 'make swagger' on modifications.
+watch-tests           Watches *.go files and runs package tests on modifications.
 ```
 
-Unless you are debugging this `Makefile`, you won't need any command flagged as `(opt)`, as it's already executed by a more general make target like: `make`, `make all`, `make test`, `make test-by-name`, `make init`, ...
+Unless you are debugging this `Makefile`, you won't need any command flagged as `(opt)` (these targets become visible via `make help-all`), as they are already executed by a more general make target like: `make [build]`, `make all`, `make test`, `make test-by-name`, `make init`, ...
 
 ## What's `./docker-helper.sh`?
 
