@@ -454,16 +454,14 @@ To easily (re-)generate such a pdf/png diagram on your local host machine, pleas
 
 ## Your `Makefile` is massive, I don't understand.
 
-[![makefile visualization](https://public.allaboutapps.at/go-starter-wiki/makefile_commands.png)](https://public.allaboutapps.at/go-starter-wiki/makefile_commands.png)
-
-Please run `make help` to get an overview of all available make targets. This should print something like the following (as of 2020-03-15).
+Please run `make help` to get an overview of all available make targets. This should print something like the following (as of 2020-03-16).
 
 ```bash
 make help
 usage: make <target>
 note: use 'make help-all' to see all make targets.
 
-all                   Runs (pretty much) all targets: make clean, init, build, info and test.
+all                   Runs all of our common make targets: clean, init, build and test.
 build                 'make' default target: sql, swagger, go-generate, go-format, go-build and lint.
 force-module-name     Overwrite occurrences of 'allaboutapps.dev/aw/go-starter' with current go module-name.
 git-merge-go-starter  Merges upstream go-starter master into current HEAD.
@@ -483,7 +481,9 @@ watch-swagger         Watches *.yml|yaml|gotmpl files in /api and runs 'make swa
 watch-tests           Watches *.go files and runs package tests on modifications.
 ```
 
-Unless you are debugging this `Makefile`, you won't need any command flagged as `(opt)` (these targets become visible via `make help-all`), as they are already executed by a more general make target like: `make [build]`, `make all`, `make test`, `make test-by-name`, `make init`, ...
+Unless you are debugging this `Makefile`, you won't need any commands flagged as `(opt)` (these targets become visible via `make help-all`), as they are already executed by a more general make target like: `make [build]`, `make all`, `make test`, `make test-by-name`, `make init`, ...
+
+[![makefile visualization](https://public.allaboutapps.at/go-starter-wiki/makefile_commands.png)](https://public.allaboutapps.at/go-starter-wiki/makefile_commands.png)
 
 ## What's `./docker-helper.sh`?
 
