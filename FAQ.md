@@ -857,7 +857,7 @@ These are our commonly used `go test ./...` flags and are set both within the `M
 
 ## Should I use `t.Parallel()` in my tests?
 
-While our `WithTestServer` and all other `WithTest*` helpers are totally safe for *parallel* test execution (you get an isolated server and database for your test), we have run into pretty **high CPU/IO-Load** ~test timeouts~ (`-timeout` actually controls a **whole** test binary execution) when using `t.Parallel()` **excessively** in bigger projects. Furthermore, we use `-race -cover -count=1 -coverprofile` for all of our test runs, which actually puts an additional burden on test performance.
+While our `WithTestServer` and all other `WithTest*` helpers are totally safe for *parallel* test execution (you get an isolated server and database for your test), we have run into pretty **high ~test timeouts~ CPU/IO-Load** (`-timeout` actually controls a **whole** test binary execution) when using `t.Parallel()` **excessively** in bigger projects. Furthermore, we use `-race -cover -count=1 -coverprofile` for all of our test runs, which actually puts an additional burden on test performance.
 
 `make test` (which is nothing more than a supercharged `go test ./...` command) already executes tests **per package** in parallel. It actually compiles a special test executable for each package and runs it. Thus:
 * The parallel execution of these test binaries **per package** is super important for us, and we don't want to ever touch the defaults here. This is controlled by **`-p n`** which by default, is set to the value of `GOMAXPROCS`.
@@ -886,7 +886,7 @@ Hence, we **recommend** the following:
 * Feel free to use `t.Parallel()` in **some** of *your tests* if 
   * its checks are **"heavy" / "slow"** and you actually gain a speed improvement for the whole test package execution (as other tests can run in the meantime) or
   * you specifically want to **ensure** that your implementation / testcode's execution is **actually isolated** from other tests. 
-* **Don't use `t.Parallel()` by default** as it will bite back through ~timeouts~ **high CPU/IO-Load** when your project grows bigger.
+* **Use `t.Parallel()` carefully** as it may bite back through ~timeouts~ **high CPU/IO-Load** when your project grows bigger.
 
 ## Should I use `package pkg` for my `*.test.go` files or `package pkg_test`?
 
