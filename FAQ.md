@@ -69,6 +69,8 @@
   - [I've way too many databases! How can I reset?](#ive-way-too-many-databases-how-can-i-reset)
 - [Testing](#testing)
   - [Most tests use `WithTestServer`, whats that?](#most-tests-use-withtestserver-whats-that)
+  - [What's `-race -cover -count=1 -coverprofile`?](#whats--race--cover--count1--coverprofile)
+  - [Should I use `t.Parallel()` in my tests?](#should-i-use-tparallel-in-my-tests)
   - [Should I use `package pkg` for my `*.test.go` files or `package pkg_test`?](#should-i-use-package-pkg-for-my-testgo-files-or-package-pkg_test)
     - [Blackbox testing](#blackbox-testing)
     - [Whitebox testing](#whitebox-testing)
@@ -840,12 +842,47 @@ Please refer to the [`/internal/test/test_*.go`](https://github.com/allaboutapps
 
 > Don't forget to call **`t.Parallel()`** as first statement!
 
-`WithTestServer` and all other `WithTest*` helpers are totally safe for *parallel* test execution. 
-
 See:
 * [Does go test run unit tests concurrently?](https://stackoverflow.com/questions/24375966/does-go-test-run-unit-tests-concurrently)
 * [Parallel test execution in Go](https://eleni.blog/2019/05/11/parallel-test-execution-in-go/)
 * [`/internal/test/test_server.go`](https://github.com/allaboutapps/go-starter/blob/master/internal/test/test_server.go)
+
+## What's `-race -cover -count=1 -coverprofile`?
+
+These are our commonly used `go test ./...` flags and are set both within the `Makefile` and within the VSCode `.devcontainer/devcontainer.json` configuration.
+
+* `-race`: The [Data Race Detector](https://golang.org/doc/articles/race_detector) is **super important while testing**, even though it put's a significant performance penalty on go test runner.
+* `-cover` and `-coverprofile`: See [Command Cover](https://golang.org/pkg/cmd/cover/), for computing the code coverage of our tests.
+* `-count=1`: See [Package test](https://golang.org/pkg/cmd/go/internal/test/), the idiomatic way to disable test caching explicitly. As our tests are typically integration tests and include database calls, we can't gurantee that cached test results (e.g. only db migration changes, no binary changes) are still valid. Thus, caching tests is always disabled.
+
+## Should I use `t.Parallel()` in my tests?
+
+While our `WithTestServer` and all other `WithTest*` helpers are totally safe for *parallel* test execution (you get an isolated server and database for your test), we have run into test timeouts when using `t.Parallel()` **excessively** in bigger projects (up to the point where we needed to increase the `-timeout` to `120s`). Furthermore, we use `-race -cover -count=1 -coverprofile` for all of our test runs, which actually puts an additional burden on test performance.
+
+`make test` (which is nothing more than a supercharged `go test ./...` command) already executes tests **per package** in parallel. It actually compiles a special test executable for each package and runs it. Thus:
+* The parallel execution of these test binaries **per package** is super important for us, and we don't want to ever touch the defaults here. This is controlled by **`-p n`** which by default, is set to the value of `GOMAXPROCS`.
+* All tests in a specific package run serially by default, unless you explicitly call `t.Parallel()` in this very test. This parallel execution within a test package is furthermore limited by **`-parallel n`** which by default, is set to the value of `GOMAXPROCS`.
+
+> *We don't want to explicitly set a static value to `-parallel n` or change the defaults of `-p n `!*
+> 
+> ```
+>     -parallel n
+>         Allow parallel execution of test functions that call t.Parallel.
+>         The value of this flag is the maximum number of tests to run
+>         simultaneously; by default, it is set to the value of GOMAXPROCS.
+>         Note that -parallel only applies within a single test binary.
+>         The 'go test' command may run tests for different packages
+>         in parallel as well, according to the setting of the -p flag
+>         (see 'go help build').
+> ```
+> [Go: Package `test`](https://golang.org/pkg/cmd/go/internal/test/)
+
+Hence, we **recommend** the following: 
+* Serial test execution within a test is typically **enough for us** and properly prevents test timeouts especially with our `-race -cover -count=1` test flags.
+* Feel free to use `t.Parallel()` in **some** of *your tests* if 
+  * its checks are **"heavy" / "slow"** and you actually gain a speed improvement for the whole test package execution (as other tests can run in the meantime)
+  * you want to specifically want to **ensure** that your implementation / testcode's execution is **actually isolated** from other tests. 
+* **Don't use `t.Parallel()` by default** as it will bite back through timeouts as your project grows bigger.
 
 ## Should I use `package pkg` for my `*.test.go` files or `package pkg_test`?
 
