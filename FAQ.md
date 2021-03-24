@@ -454,31 +454,37 @@ To easily (re-)generate such a pdf/png diagram on your local host machine, pleas
 
 ## Your `Makefile` is massive, I don't understand.
 
-Please run `make help` to get an overview of all available make targets. This should print something like the following (as of 2020-03-16).
+Please run `make help` to get an overview of all available make targets. This should print something like the following (as of 2020-03-24).
 
 ```bash
 make help
 usage: make <target>
 note: use 'make help-all' to see all make targets.
 
-all                   Runs all of our common make targets: clean, init, build and test.
-build                 'make' default target: sql, swagger, go-generate, go-format, go-build and lint.
-force-module-name     Overwrite occurrences of 'allaboutapps.dev/aw/go-starter' with current go module-name.
-git-merge-go-starter  Merges upstream go-starter master into current HEAD.
-help-all              Show all make targets.
-help                  Show common make targets.
-info                  Prints info about spec db, handlers, and go.mod updates, module-name and current go version.
-init                  Runs make modules, tools and tidy.
-set-module-name       Wizard to set a new go module-name.
-sql-drop-all          Wizard to drop ALL databases: spec, development and tracked by integresql.
-sql-reset             Wizard to drop and create our development database.
-sql                   Runs sql format, all sql related checks and finally generates internal/models/*.go.
-swagger               Runs make swagger-concat and swagger-server.
-test-by-name          Run tests, output by testname, print coverage.
-test                  Run tests, output by package, print coverage.
-watch-sql             Watches *.sql files in /migrations and runs 'make sql-regenerate' on modifications.
-watch-swagger         Watches *.yml|yaml|gotmpl files in /api and runs 'make swagger' on modifications.
-watch-tests           Watches *.go files and runs package tests on modifications.
+all                    Runs all of our common make targets: clean, init, build and test.
+build                  Default 'make' target: sql, swagger, go-generate, go-format, go-build and lint.
+clean                  Cleans ./tmp and ./api/tmp folder.
+force-module-name      Overwrite occurrences of 'allaboutapps.dev/aw/go-starter' with current go module-name.
+get-embedded-modules   Prints embedded modules in the compiled bin/app.
+get-licenses           Prints licenses of embedded modules in the compiled bin/app.
+get-module-name        Prints current go module-name (pipeable).
+git-merge-go-starter   Merges upstream go-starter master into current HEAD.
+go-test-print-slowest  Print slowest running tests (must be done after running tests).
+help-all               Show all make targets.
+help                   Show common make targets.
+info                   Prints info about spec db, handlers, and go.mod updates, module-name and current go version.
+init                   Runs make modules, tools and tidy.
+lint                   Runs golangci-lint and make check-*.
+set-module-name        Wizard to set a new go module-name.
+sql-drop-all           Wizard to drop ALL databases: spec, development and tracked by integresql.
+sql-reset              Wizard to drop and create our development database.
+sql                    Runs sql format, all sql related checks and finally generates internal/models/*.go.
+swagger                Runs make swagger-concat and swagger-server.
+test-by-name           Run tests, output by testname, print coverage.
+test                   Run tests, output by package, print coverage.
+watch-sql              Watches *.sql files in /migrations and runs 'make sql-regenerate' on modifications.
+watch-swagger          Watches *.yml|yaml|gotmpl files in /api and runs 'make swagger' on modifications.
+watch-tests            Watches *.go files and runs package tests on modifications.
 ```
 
 Unless you are debugging this `Makefile`, you won't need any commands flagged as `(opt)` (these targets become visible via `make help-all`), as they are already executed by a more general make target like: `make [build]`, `make all`, `make test`, `make test-by-name`, `make init`, ...
