@@ -863,7 +863,7 @@ While our `WithTestServer` and all other `WithTest*` helpers are totally safe fo
 * The parallel execution of these test binaries **per package** is super important for us, and we don't want to ever touch the defaults here. This is controlled by **`-p n`** which by default, is set to the value of `GOMAXPROCS`.
 * All tests in a specific package run serially by default, unless you explicitly call `t.Parallel()` in this very test. This parallel execution within a test package is furthermore limited by **`-parallel n`** which by default, is set to the value of `GOMAXPROCS`.
 
-> *We don't want to explicitly set a static value to `-parallel n` or change the defaults of `-p n `!*
+> *We don't want to explicitly set a static value to `-parallel n`, nor change the defaults of `-p n `! However, we may sometimes want to limit `-timeout`.*
 > 
 > ```
 >     -parallel n
@@ -874,6 +874,10 @@ While our `WithTestServer` and all other `WithTest*` helpers are totally safe fo
 >         The 'go test' command may run tests for different packages
 >         in parallel as well, according to the setting of the -p flag
 >         (see 'go help build').
+>     -timeout d
+>         If a test binary runs longer than duration d, panic.
+>         If d is 0, the timeout is disabled.
+>         The default is 10 minutes (10m).
 > ```
 > [Go: Package `test`](https://golang.org/pkg/cmd/go/internal/test/)
 
