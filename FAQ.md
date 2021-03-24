@@ -882,11 +882,11 @@ While our `WithTestServer` and all other `WithTest*` helpers are totally safe fo
 > [Go: Package `test`](https://golang.org/pkg/cmd/go/internal/test/)
 
 Hence, we **recommend** the following: 
-* Serial test execution within a test is typically **enough for us** and properly prevents test timeouts especially with our `-race -cover -count=1` test flags.
+* Serial test execution within a test is typically **enough for us** ~and properly prevents test timeouts~ especially with our `-race -cover -count=1` test flags.
 * Feel free to use `t.Parallel()` in **some** of *your tests* if 
   * its checks are **"heavy" / "slow"** and you actually gain a speed improvement for the whole test package execution (as other tests can run in the meantime) or
   * you specifically want to **ensure** that your implementation / testcode's execution is **actually isolated** from other tests. 
-* **Don't use `t.Parallel()` by default** as it will bite back through timeouts when your project grows bigger.
+* **Don't use `t.Parallel()` by default** as it will bite back through ~timeouts~ high CPU/IO-Load when your project grows bigger.
 
 ## Should I use `package pkg` for my `*.test.go` files or `package pkg_test`?
 
