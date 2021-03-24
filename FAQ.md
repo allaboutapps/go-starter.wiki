@@ -899,7 +899,7 @@ Regarding **parallel test execution** we *recommend* the following:
 
 Regarding **test timeouts**, we *recommend* the following:
 * Don't mess with the package global test `-timeout` flag combined with `go test ./...` (or `make test` in our case)!
-  * [`-timeout`](https://golang.org/cmd/go/#hdr-Testing_flags) controls a **whole** test binary execution and defaults to `10m`.
+  * [`-timeout`](https://golang.org/cmd/go/#hdr-Testing_flags) controls a **whole package test binary** execution and defaults to `10m`.
   * As you add additional tests to your package, your likelyhood to hit a smaller customly set `-timeout` will increase.
   * Also think about weaker computers / CI systems running the test suite. Test timing target values will vary depending on the system used.
 * **Test progress, not timing.**
