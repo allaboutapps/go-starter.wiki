@@ -146,6 +146,7 @@ After forking this project, starting docker-compose (`./docker-helper --up`) and
 
 We typically had an initial specification phase prior to starting a new project. Meaning, we have a rough understanding about the general requirements, user stories and required database structure (ERM).
 
+> NOTE: This is **not a waterfall process**, try to do steps 1-4 **per feature/epic** and continuously test your product (SCRUM / sprints).
 [![dev workflow](https://public.allaboutapps.at/go-starter-wiki/devworkflow.png)](https://public.allaboutapps.at/go-starter-wiki/devworkflow.png)
 
 ### 1. API specification (_Swagger-first_)
