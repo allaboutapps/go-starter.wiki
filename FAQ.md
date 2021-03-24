@@ -71,6 +71,7 @@
   - [Most tests use `WithTestServer`, whats that?](#most-tests-use-withtestserver-whats-that)
   - [What's `-race -cover -count=1 -coverprofile`?](#whats--race--cover--count1--coverprofile)
   - [Should I use `t.Parallel()` in my tests?](#should-i-use-tparallel-in-my-tests)
+  - [Should I set `-timeout` for `go test ./...`?](#should-i-set--timeout-for-go-test-)
   - [Should I use `package pkg` for my `*.test.go` files or `package pkg_test`?](#should-i-use-package-pkg-for-my-testgo-files-or-package-pkg_test)
     - [Blackbox testing](#blackbox-testing)
     - [Whitebox testing](#whitebox-testing)
@@ -857,13 +858,13 @@ These are our commonly used `go test ./...` flags and are set both within the `M
 
 ## Should I use `t.Parallel()` in my tests?
 
-While our `WithTestServer` and all other `WithTest*` helpers are totally safe for *parallel* test execution (you get an isolated server and database for your test), we have run into pretty **high ~test timeouts~ CPU/IO-Load** (`-timeout` actually controls a **whole** test binary execution) when using `t.Parallel()` **excessively** in bigger projects. Furthermore, we use `-race -cover -count=1 -coverprofile` for all of our test runs, which actually puts an additional burden on test performance.
+While our `WithTestServer` and all other `WithTest*` helpers are totally safe for *parallel* test execution (you get an isolated server and database for your test), we have run into pretty **high ~test timeouts~ CPU/IO-Load** when using `t.Parallel()` **excessively** in bigger projects. Furthermore, we use `-race -cover -count=1 -coverprofile` for all of our test runs, which actually puts an additional burden on test performance.
 
 `make test` (which is nothing more than a supercharged `go test ./...` command) already executes tests **per package** in parallel. It actually compiles a special test executable for each package and runs it. Thus:
 * The parallel execution of these test binaries **per package** is super important for us, and we don't want to ever touch the defaults here. This is controlled by **`-p n`** which by default, is set to the value of `GOMAXPROCS`.
 * All tests in a specific package run serially by default, unless you explicitly call `t.Parallel()` in this very test. This parallel execution within a test package is furthermore limited by **`-parallel n`** which by default, is set to the value of `GOMAXPROCS`.
 
-> *We don't want to explicitly set a static value to `-parallel n`, nor change the defaults of `-p n `! However, we may sometimes want to limit `-timeout`.*
+> *We don't want to explicitly set a static value to `-parallel n`, nor change the default of `-p n`.*
 > 
 > ```
 >     -parallel n
@@ -881,12 +882,34 @@ While our `WithTestServer` and all other `WithTest*` helpers are totally safe fo
 > ```
 > [Go: Package `test`](https://golang.org/pkg/cmd/go/internal/test/)
 
-Hence, we **recommend** the following: 
+Regarding **parallel test execution** we *recommend* the following: 
 * The default serial test execution within a test (while having the default parallel package test execution) is typically **enough for us** and properly prevents **high CPU/IO-Load** especially with our `-race -cover -count=1` test flags.
 * Feel free to use `t.Parallel()` in **some** of *your tests* if 
   * its checks are **"heavy" / "slow"** and you actually gain a speed improvement for the whole test package execution (as other tests can run in the meantime) or
   * you specifically want to **ensure** that your implementation / testcode's execution is **actually isolated** from other tests. 
 * **Use `t.Parallel()` carefully** as it may bite back through ~timeouts~ **high CPU/IO-Load** when your project grows bigger.
+
+## Should I set `-timeout` for `go test ./...`?
+
+> *We typically don't want to change the default `-timeout` (especially think of weaker computers here).*
+> 
+> ```
+>     -timeout d
+>         If a test binary runs longer than duration d, panic.
+>         If d is 0, the timeout is disabled.
+>         The default is 10 minutes (10m).
+> ```
+> [Go: Package `test`](https://golang.org/pkg/cmd/go/internal/test/)
+
+Regarding **test timeouts**, we *recommend* the following:
+* Don't mess with the package global test `-timeout` flag combined with `go test ./...` (or `make test` in our case)!
+  * [`-timeout`](https://golang.org/cmd/go/#hdr-Testing_flags) controls a **whole** test binary execution and defaults to `10m`.
+  * As you add additional tests to your package, your likelyhood to hit a smaller customly set `-timeout` will increase.
+  * Also think about weaker computers / CI systems running the test suite. Test timing target values will vary depending on the system used.
+* **Test progress, not timing.**.
+* If you really need to test timing behaviour, only test for it explicitly inside a test (and not globally for the whole package)!
+  * [Explicitly implement a timeout for specific tests](https://erikwinter.nl/notes/2020/setting-a-timeout-on-golang-unit-tests/) when you really need it. Yes, that's cumbersome to setup, [there is no `t.Timeout()`](https://github.com/golang/go/issues/10529).
+  * Use testifys [`.WithinDuration`](https://pkg.go.dev/github.com/stretchr/testify/require?utm_source=godoc#WithinDuration) or [`.Eventually`](https://pkg.go.dev/github.com/stretchr/testify/require?utm_source=godoc#Eventually) instead.
 
 ## Should I use `package pkg` for my `*.test.go` files or `package pkg_test`?
 
