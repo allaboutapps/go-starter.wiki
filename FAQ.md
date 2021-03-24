@@ -875,10 +875,6 @@ While our `WithTestServer` and all other `WithTest*` helpers are totally safe fo
 >         The 'go test' command may run tests for different packages
 >         in parallel as well, according to the setting of the -p flag
 >         (see 'go help build').
->     -timeout d
->         If a test binary runs longer than duration d, panic.
->         If d is 0, the timeout is disabled.
->         The default is 10 minutes (10m).
 > ```
 > [Go: Package `test`](https://golang.org/pkg/cmd/go/internal/test/)
 
