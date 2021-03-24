@@ -857,7 +857,7 @@ These are our commonly used `go test ./...` flags and are set both within the `M
 
 ## Should I use `t.Parallel()` in my tests?
 
-While our `WithTestServer` and all other `WithTest*` helpers are totally safe for *parallel* test execution (you get an isolated server and database for your test), we have run into test timeouts when using `t.Parallel()` **excessively** in bigger projects (up to the point where we needed to increase the `-timeout` to `120s`). Furthermore, we use `-race -cover -count=1 -coverprofile` for all of our test runs, which actually puts an additional burden on test performance.
+While our `WithTestServer` and all other `WithTest*` helpers are totally safe for *parallel* test execution (you get an isolated server and database for your test), ~we have run into test timeouts when using `t.Parallel()` **excessively** in bigger projects (up to the point where we needed to increase the `-timeout` to `120s`)~ (TODO: recheck, actually `-timeout` controls the whole test binary execution). Furthermore, we use `-race -cover -count=1 -coverprofile` for all of our test runs, which actually puts an additional burden on test performance.
 
 `make test` (which is nothing more than a supercharged `go test ./...` command) already executes tests **per package** in parallel. It actually compiles a special test executable for each package and runs it. Thus:
 * The parallel execution of these test binaries **per package** is super important for us, and we don't want to ever touch the defaults here. This is controlled by **`-p n`** which by default, is set to the value of `GOMAXPROCS`.
