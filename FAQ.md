@@ -906,7 +906,7 @@ Regarding **test timeouts**, we *recommend* the following:
   * [`-timeout`](https://golang.org/cmd/go/#hdr-Testing_flags) controls a **whole** test binary execution and defaults to `10m`.
   * As you add additional tests to your package, your likelyhood to hit a smaller customly set `-timeout` will increase.
   * Also think about weaker computers / CI systems running the test suite. Test timing target values will vary depending on the system used.
-* **Test progress, not timing.**.
+* **Test progress, not timing.**
 * If you really need to test timing behaviour, only test for it explicitly inside a test (and not globally for the whole package)!
   * [Explicitly implement a timeout for specific tests](https://erikwinter.nl/notes/2020/setting-a-timeout-on-golang-unit-tests/) when you really need it. Yes, that's cumbersome to setup, [there is no `t.Timeout()`](https://github.com/golang/go/issues/10529).
   * Use testifys [`.WithinDuration`](https://pkg.go.dev/github.com/stretchr/testify/require?utm_source=godoc#WithinDuration) or [`.Eventually`](https://pkg.go.dev/github.com/stretchr/testify/require?utm_source=godoc#Eventually) instead.
