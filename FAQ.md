@@ -3,6 +3,8 @@
 > *I didn't have time to write a short letter, so I wrote a long one instead.*  
 > [Blaise Pascal / Mark Twain](https://www.quora.com/Who-wrote-the-quote-If-I-had-more-time-I-would-have-written-you-a-shorter-letter)
 
+> Please use **[go-starter/discussions](https://github.com/allaboutapps/go-starter/discussions)** if you have any questions.
+
 ---
 ---
 

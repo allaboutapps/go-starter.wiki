@@ -1,8 +1,9 @@
 # Welcome to the go-starter wiki!
 
+> Please use **[go-starter/discussions](https://github.com/allaboutapps/go-starter/discussions)** if you have any questions.
 ### [FAQ](https://github.com/allaboutapps/go-starter/wiki/FAQ)
 
-Until we (or you, file an [issue](https://github.com/allaboutapps/go-starter/issues)) decide what's on top of the wiki please just look at our [FAQ](https://github.com/allaboutapps/go-starter/wiki/FAQ)!
+Until we decide what's on top of the wiki please just look at our [FAQ](https://github.com/allaboutapps/go-starter/wiki/FAQ)!
 
 ### [Random training material](https://github.com/allaboutapps/go-starter/wiki/Random-training-material)
 
