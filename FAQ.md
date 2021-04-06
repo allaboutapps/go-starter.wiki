@@ -142,7 +142,8 @@ You may want to visit **[majodev/go-beer-punk-proxy](https://github.com/majodev/
 
 In the project wiki we guide you though the re-implementation of an API with our typical dev workflow: **[WIKI: majodev/go-beer-punk-proxy](https://github.com/majodev/go-beer-punk-proxy/wiki)**.
 
-Watch the following video to get a glimpse on how our setup *feels*: [![Watch the video](https://public.allaboutapps.at/go-starter-wiki/go-starter-setup_opt.png)](https://public.allaboutapps.at/go-starter-wiki/go-starter-setup_opt.mp4).
+Watch the following video to get a glimpse on how our setup *feels*:  
+[![Watch the video](https://public.allaboutapps.at/go-starter-wiki/go-starter-setup_opt.png)](https://public.allaboutapps.at/go-starter-wiki/go-starter-setup_opt.mp4)
 
 ## How does our dev workflow work?
 
