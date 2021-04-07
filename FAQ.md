@@ -650,9 +650,35 @@ postgres:
 
 ## How can I write Swagger v2 schemas?
 
-> An detailed look into supported schema features by [go-swagger](https://github.com/go-swagger) is available here: **[Schema Generation Rules](https://github.com/go-swagger/go-swagger/blob/master/docs/use/models/schemas.md)**.
+**TL;DR**: Use the [official swagger v2 spec](https://swagger.io/specification/v2/) and [go-swagger: Schema Generation Rules](https://github.com/go-swagger/go-swagger/blob/master/docs/use/models/schemas.md) as your primary information source.
 
-Anything in the [official spec](https://swagger.io/specification/v2/) is supported. Specifically have a look at the YAML examples in [Basic Structure](https://swagger.io/docs/specification/2-0/basic-structure/) and [Paths and Operations](https://swagger.io/docs/specification/2-0/paths-and-operations/). Just ensure you are still using v2 syntax ([go-swagger](https://github.com/go-swagger/go-swagger) does not support Swagger/OpenAPI v3). 
+Anything in the [official swagger v2 spec](https://swagger.io/specification/v2/) is supported. Specifically have a look at the YAML examples in [Basic Structure](https://swagger.io/docs/specification/2-0/basic-structure/) and [Paths and Operations](https://swagger.io/docs/specification/2-0/paths-and-operations/). Just ensure you are still using **v2 syntax** ([go-swagger](https://github.com/go-swagger/go-swagger) does not support Swagger/OpenAPI v3). 
+
+A detailed look into supported schema features by [go-swagger](https://github.com/go-swagger) is available here: [go-swagger: Schema Generation Rules](https://github.com/go-swagger/go-swagger/blob/master/docs/use/models/schemas.md).
+
+> Swagger types are rendered as follows by `go-swagger`:
+> 
+> | Swagger type                | go type  |
+> |-----------------------------|----------|
+> | `string` (no format)        | `string` |
+> | `boolean`                   | `bool`   |
+> | `number`                    | `float64`|
+> | `number format double`      | `float64`|
+> | `number format float`       | `float32`|
+> | `integer`                   | `int64`  |
+> | `integer format int64`      | `int64`  |
+> | `integer format int32`      | `int32`  |
+> | `integer format uint64`     | `uint64` |
+> | `integer format uint32`     | `uint32` |
+> | `file`                      | `io.ReadCloser`(server) or `io.Writer` (client)|
+> | `string format binary`      | `io.ReadCloser`or `io.Writer`|
+> | `string` with other formats | corresponding type exported by `go-openapi/strfmt` |
+> 
+> The `file` type is exposed as a `io.ReadCloser` (or `io.Writer`) interface. The actual implementation in a runtime server or client is provided by the [`go-openapi/runtime/File` type][File].
+> 
+> via [go-swagger: Schema generation rules](https://github.com/go-swagger/go-swagger/blob/master/docs/use/models/schemas.md#primitive-types)
+
+An overview about additional supported `string` formats (for usage in the `format` property) can be obtained here: [goswagger strfmt README](https://github.com/go-openapi/strfmt/blob/master/README.md).
 
 ## Most RESTful JSON payloads use `camelCase` identifiers, but OAuth2 is `snake_case`?
 
