@@ -91,6 +91,7 @@
   - [Should I use `sql-migrate up` or `app db migrate` or `app server --migrate`?](#should-i-use-sql-migrate-up-or-app-db-migrate-or-app-server---migrate)
     - [Locally (stage `development` or `builder`)](#locally-stage-development-or-builder)
     - [Remote (stage `app`)](#remote-stage-app)
+  - [How can I automatically insert seed data?](#how-can-i-automatically-insert-seed-data)
   - [Should I use `distroless/base` or `debian:buster-slim` in the Dockerfile `app` stage?](#should-i-use-distrolessbase-or-debianbuster-slim-in-the-dockerfile-app-stage)
   - [My final image fails with `\"CMD\": executable file not found in $PATH"` or file not found?](#my-final-image-fails-with-cmd-executable-file-not-found-in-path-or-file-not-found)
   - [I need to deploy this on top of docker-compose!](#i-need-to-deploy-this-on-top-of-docker-compose)
@@ -961,10 +962,10 @@ Golden files can be created by using the `Snapshoter.Save(t TestingT, data ...in
 
 Our [`Snapshoter`](https://github.com/allaboutapps/go-starter/blob/master/internal/test/helper_snapshot.go) can be configured to force an update, use a different replacer function or to set a different file location and suffix for the snaphot.
 It can be updated by either:
-* calling the `Update(true)` method or
-* by using the global override by setting the environment variable **`TEST_UPDATE_GOLDEN`** to `true`.
-
-To update **all** snapshots the call might look like this: `TEST_UPDATE_GOLDEN=true make test`.
+* Calling the `Update(true)` method.
+* Using the global override to update **all** snapshots by either:
+  * Using `make test-update-golden` or,
+  * setting the environment variable **`TEST_UPDATE_GOLDEN`** to `true` and running the appropriate commands (e.g. `TEST_UPDATE_GOLDEN=true make test`).
 
 Snapshots / `.golden` files should **always** be checked into your git repository!
 
@@ -1156,6 +1157,12 @@ Use may use `sql-migrate` to migrate up the development database. This is especi
 `sql-migrate` is no longer available, instead the database commands are baked into the final `app` executable for you to use (refer to the `app db` subcommands).
 
 As your final image may not even provide a shell, you may want to automatically migrate up the database before the server starts. This is our default command: `app server --migrate`. 
+
+## How can I automatically insert seed data?
+
+You may add `--seed` to your docker entrypoint (change `CMD ["server", "--migrate"]` to `CMD ["server", "--migrate", "--seed"]`). Don't forget to:
+* Update the `ApplyTestFixtures` function within `internal/test/test_database.go` to **upsert** your seed data (=fixtures) into your test databases (`make test`).
+* Update the `applyFixtures` function within `cmd/db_seed.go` to add your actual fixtures **upserts** into live databases (`make build && app server --migrate --seed`).
 
 ## Should I use `distroless/base` or `debian:buster-slim` in the Dockerfile `app` stage?
 
@@ -1351,7 +1358,7 @@ spec:
 
 ## What does your deployment flow look like?
 
-This will be very different depending on what infrastructure your are planning or already have available. Generally at all about apps our deployment flow looks like this:
+This will be very different depending on what infrastructure you have available. Generally at all about apps our deployment flow looks like this:
 
 [![go-starter recommended deployment flow](https://public.allaboutapps.at/go-starter-wiki/go-starter_deployment_flow.png)](https://public.allaboutapps.at/go-starter-wiki/go-starter_deployment_flow.png)
 
