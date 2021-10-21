@@ -98,6 +98,8 @@
   - [I need to deploy this on top of Kubernetes!](#i-need-to-deploy-this-on-top-of-kubernetes)
   - [What does your deployment flow look like?](#what-does-your-deployment-flow-look-like)
   - [I need to (remotely) pprof my running service!](#i-need-to-remotely-pprof-my-running-service)
+- [Maintenance](#maintenance)
+  - [What's the process of a new go-starter release?](#whats-the-process-of-a-new-go-starter-release)
 
 ---
 ---
@@ -1410,3 +1412,20 @@ See:
 * https://software.intel.com/content/www/us/en/develop/blogs/debugging-performance-issues-in-go-programs.html
 * https://jvns.ca/blog/2017/09/24/profiling-go-with-pprof/
 * https://blog.golang.org/pprof
+
+
+# Maintenance
+
+📖 This section is most likely only relevant for go-starter repository contributors.
+
+## What's the process of a new go-starter release?
+
+First make sure that you have updated our `CHANGELOG.md` within the `Unreleased` section and submit your PR. The repository maintainers may ask you do to the following (or do it on their own):
+* Explicitly mark **BREAKING** changes
+* Create a new `YYYY-MM-DD` entry within the CHANGELOG with your changes.
+* After your changes got merged into our `master`, we will also create a new git tag referencing the above in the format `go-starter-YYYY-MM-DD`.
+
+```bash
+git tag -a go-starter-YYYY-MM-DD -m "go-starter-YYYY-MM-DD, see CHANGELOG.md"
+git push <origin> go-starter-YYYY-MM-DD
+```
