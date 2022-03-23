@@ -32,6 +32,7 @@
   - [Docker for Desktop (Windows / MacOS only)](#docker-for-desktop-windows--macos-only)
   - [File ownership issues (Linux only)](#file-ownership-issues-linux-only)
   - [How does our VSCode setup work?](#how-does-our-vscode-setup-work)
+  - [My VSCode extensions error out / are broken.](#my-vscode-extensions-error-out--are-broken)
 - [Code](#code)
   - [I don't understand the projects' directory layout!](#i-dont-understand-the-projects-directory-layout)
   - [What's in your `docker-compose.yml`?](#whats-in-your-docker-composeyml)
@@ -398,6 +399,16 @@ To check if everything works, you may run a specific test directly in VSCode or 
 Try to open a terminal inside VSCode, you are automatically attached to the docker container.
 
 ![vscode devcontainer](https://public.allaboutapps.at/go-starter-wiki/vscode-devcontainers_05.png)
+
+## My VSCode extensions error out / are broken.
+
+All VSCode go-related extensions install their binaries into `<your_project>/bin` (with is `.gitignore`d) if you work within VSCode Remote-Containers (which you should!).
+
+If you encounter issues with installing / upgrading your go-related VSCode extensions (especially if it's been a while working within this project), try this:
+1. Remove the `<your_project>/bin` folder (don't worry, it will be regenerated)!
+2. Open the command palette (`CMD+SHIFT+P`) and choose `Go: Install/Update Tools`
+3. Reload VSCode (and cross your fingers). Extension-related problems within VSCode should now be gone.
+4. Don't forget to run `make all` again, your compiled `app` binary is also written into the `<your_project>/bin` folder.
 
 ---
 ---
