@@ -402,13 +402,14 @@ Try to open a terminal inside VSCode, you are automatically attached to the dock
 
 ## My VSCode extensions error out / are broken.
 
-All VSCode go-related extensions install their binaries into `<your_project>/bin` (with is `.gitignore`d) if you work within VSCode Remote-Containers (which you should!).
+If you work within VSCode Remote-Containers (which you should!), all VSCode go-related extensions install their binaries into `<your_project>/bin` (which is `.gitignore`d).
 
-If you encounter issues with installing / upgrading your go-related VSCode extensions (especially if it's been a while working within this project), try this:
+If you encounter issues with installing / upgrading your go-related VSCode extensions (especially if it's been a while working within your project), try this:
 1. Remove the `<your_project>/bin` folder (don't worry, it will be regenerated)!
-2. Open the command palette (`CMD+SHIFT+P`) and choose `Go: Install/Update Tools`
-3. Reload VSCode (and cross your fingers). Extension-related problems within VSCode should now be gone.
-4. Don't forget to run `make all` again, your compiled `app` binary is also written into the `<your_project>/bin` folder.
+2. Open the command palette in VSCode (`CMD+SHIFT+P`) and choose `Go: Install/Update Tools`.
+3. Let all go-related extensions finish their reinstall (binaries will reappear within `<your_project>/bin`)...
+4. Reload VSCode (cross your fingers). Extension-related problems within VSCode should now be gone.
+5. Don't forget to run `make all` again, your compiled `app` binary is also written into the `<your_project>/bin` folder.
 
 ---
 ---
