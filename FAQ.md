@@ -100,6 +100,7 @@
   - [What does your deployment flow look like?](#what-does-your-deployment-flow-look-like)
   - [I need to (remotely) pprof my running service!](#i-need-to-remotely-pprof-my-running-service)
 - [Maintenance](#maintenance)
+  - [Where can I find special `CHANGELOG` upgrade notes?](#where-can-i-find-special-changelog-upgrade-notes)
   - [What's the process of a new go-starter release?](#whats-the-process-of-a-new-go-starter-release)
 
 ---
@@ -1429,6 +1430,12 @@ See:
 # Maintenance
 
 📖 This section is most likely only relevant for go-starter repository contributors.
+
+## Where can I find special `CHANGELOG` upgrade notes?
+
+Some `CHANGELOG` entries may be flagged as **BREAKING** and require special attention for applying. Thus they come with their own WIKI page, see here:
+
+* [BREAKING 2022-02-28](https://github.com/allaboutapps/go-starter/wiki/2022-02-28): Manual migration for `user.username`, which must be free of spaces and lowercased now!
 
 ## What's the process of a new go-starter release?
 
