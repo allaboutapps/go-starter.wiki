@@ -9,3 +9,6 @@ Until we decide what's on top of the wiki please just look at our [FAQ](https://
 
 If you are new to Go, you may find some training material [here](https://github.com/allaboutapps/go-starter/wiki/Random-training-material).
 
+### Special `CHANGELOG` instructions
+
+* [BREAKING 2022-02-28](https://github.com/allaboutapps/go-starter/wiki/2022-02-28): `user.username` must be free of spaces and lowercased.
