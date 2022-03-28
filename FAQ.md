@@ -53,6 +53,7 @@
     - [`make force-module-name`](#make-force-module-name)
     - [`./docker-helper.sh --rebuild`](#docker-helpersh---rebuild)
     - [New PostgreSQL versions](#new-postgresql-versions)
+  - [I just want to update / upgrade my project!](#i-just-want-to-update--upgrade-my-project)
 - [Swagger](#swagger)
   - [How can I authenticate my user though Swagger-UI?](#how-can-i-authenticate-my-user-though-swagger-ui)
   - [How can I write Swagger v2 schemas?](#how-can-i-write-swagger-v2-schemas)
@@ -635,6 +636,24 @@ The easiest way to do so, is to explicitly check for changes within the `docker-
 postgres:
   image: postgres:12.4-alpine # should be the same version as used in .drone.yml, .github/workflows, Dockerfile and live
 ```
+
+## I just want to update / upgrade my project!
+
+> For initial setup and caveats, see `I want to compare or update my project/fork to the latest go-starter master` above.
+
+If you have set up everything, the next stable tag is just a command away. Choose [a tag](https://github.com/allaboutapps/go-starter/tags) like `go-starter-YYYY-MM-DD` and run:
+
+```bash
+GIT_GO_STARTER_TARGET=go-starter-YYYY-MM-DD make git-merge-go-starter
+```
+
+This will try to merge with the upstream git tag without committing anything. After it is done it will yield:
+
+```
+Done. We recommend to run 'make force-module-name' to automatically fix all import paths.
+```
+
+Do so. Run `make force-module-name` within your development container, then continue to fix other merge conflicts and that a look at the [`CHANGELOG`](https://github.com/allaboutapps/go-starter/blob/master/CHANGELOG.md) again, especially for **BREAKING** changes. Finally try `make build`, rebuild your development container `./docker-helper.sh --rebuild` and try `make all` from a fresh new container again.
 
 
 ---
