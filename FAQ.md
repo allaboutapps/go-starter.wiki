@@ -54,6 +54,10 @@
     - [`./docker-helper.sh --rebuild`](#docker-helpersh---rebuild)
     - [New PostgreSQL versions](#new-postgresql-versions)
   - [I just want to update / upgrade my project!](#i-just-want-to-update--upgrade-my-project)
+    - [Option a: Upgrade to a tag like `go-starter-YYYY-MM-DD`](#option-a-upgrade-to-a-tag-like-go-starter-yyyy-mm-dd)
+    - [Option b: Upgrade to the current go-starter `master`](#option-b-upgrade-to-the-current-go-starter-master)
+    - [Option c: Merge with a specific go-starter branch or commit](#option-c-merge-with-a-specific-go-starter-branch-or-commit)
+    - [Post merge](#post-merge)
 - [Swagger](#swagger)
   - [How can I authenticate my user though Swagger-UI?](#how-can-i-authenticate-my-user-though-swagger-ui)
   - [How can I write Swagger v2 schemas?](#how-can-i-write-swagger-v2-schemas)
@@ -641,19 +645,51 @@ postgres:
 
 > For initial setup and caveats, see `I want to compare or update my project/fork to the latest go-starter master` above.
 
-If you have set up everything, the next stable tag is just a command away. Choose [a tag](https://github.com/allaboutapps/go-starter/tags) like `go-starter-YYYY-MM-DD` and run:
+If you have set up everything, merging the next go-starter stable tag into your own project is just a command away!
+
+### Option a: Upgrade to a tag like `go-starter-YYYY-MM-DD`
+
+We recommend to upgrade in small steps, merging the next available go-starter git tag into your project is the way to go. So [choose a `go-starter-YYYY-MM-DD` tag](https://github.com/allaboutapps/go-starter/tags) and run:
 
 ```bash
+# merge with the go-starter git tag `go-starter-YYYY-MM-DD`
 GIT_GO_STARTER_TARGET=go-starter-YYYY-MM-DD make git-merge-go-starter
 ```
 
-This will try to merge with the upstream git tag without committing anything. After it is done it will yield:
+### Option b: Upgrade to the current go-starter `master`
+
+If you simply want to upgrade your project to the latest go-starter `master` run:
+
+```bash
+# merge with the go-starter git master
+make git-merge-go-starter
+```
+
+### Option c: Merge with a specific go-starter branch or commit
+
+If you want to merge a specific (pre-release) go-starter branch or commit into your project, you can do so by :
+
+```bash
+# merge with a specific branch (heads up! it's `go-starter/<branchname>`, e.g. `go-starter/mr/housekeeping`):
+GIT_GO_STARTER_TARGET=go-starter/mr/housekeeping make git-merge-go-starter
+
+# merge with a specific go-starter commit (e.g. `e85bedb94c3562602bc23d2bfd09fca3b13d1e02`)
+GIT_GO_STARTER_TARGET=e85bedb94c3562602bc23d2bfd09fca3b13d1e02 make git-merge-go-starter
+```
+
+### Post merge
+
+Regardless if you chose option a or b or c, this will try to merge the upstream go-starter changes into your project **without committing anything**. After this is done the command will yield:
 
 ```
 Done. We recommend to run 'make force-module-name' to automatically fix all import paths.
 ```
 
-Do so. Run `make force-module-name` within your development container, then continue to fix other merge conflicts and that a look at the [`CHANGELOG`](https://github.com/allaboutapps/go-starter/blob/master/CHANGELOG.md) again, especially for **BREAKING** changes. Finally try `make build`, rebuild your development container `./docker-helper.sh --rebuild` and try `make all` from a fresh new container again.
+1. Do so. Run `make force-module-name` within your development container.
+2. Continue to fix other git merge conflicts (`git status`).
+3. Take a look at the [`CHANGELOG`](https://github.com/allaboutapps/go-starter/blob/master/CHANGELOG.md) again, especially for **BREAKING** changes.
+4. Finally try `make build`, rebuild your development container `./docker-helper.sh --rebuild` and try `make all` from a fresh new container again.
+5. After everything works again within your local dev container (it builds and tests), feel free to commit.
 
 
 ---
