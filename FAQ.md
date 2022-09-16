@@ -1453,26 +1453,41 @@ You will want to run `pprof` directly out of our development image, as this has 
 Examples:
 
 ```bash
-# The pprof tool to look at the heap profile: 
-go tool pprof "http://localhost:8080/debug/pprof/heap?mgmt-secret=mgmtpass"
+# -----------------------
+# Inspect profiling results **within the CLI**:
+# Note: If you want to try out profiling your application within your development container, simply exchange "YOUR-TARGET-SERVER" with "localhost:8080".
 
-# Visualize (Graphviz) the above via '-png' redirecting to a file "out.png"
-go tool pprof -png "http://localhost:8080/debug/pprof/heap?mgmt-secret=mgmtpass" > out.png
+# The pprof tool to look at the heap profile: 
+go tool pprof "https://YOUR-TARGET-SERVER/debug/pprof/heap?mgmt-secret=mgmtpass"
+
+# Visualize heap (Graphviz) the above via '-png' redirecting to a file "out.png"
+go tool pprof -png "https://YOUR-TARGET-SERVER/debug/pprof/heap?mgmt-secret=mgmtpass" > out.png
 
 # Or to look at a 30-second CPU profile:
-go tool pprof "http://localhost:8080/debug/pprof/profile?seconds=30&mgmt-secret=mgmtpass"
+go tool pprof "https://YOUR-TARGET-SERVER/debug/pprof/profile?seconds=30&mgmt-secret=mgmtpass"
 
 # Or to look at the goroutine blocking profile, after calling runtime.SetBlockProfileRate in your program:
 # SERVER_PPROF_RUNTIME_BLOCK_PROFILE_RATE=1 app server
-go tool pprof "http://localhost:8080/debug/pprof/block?mgmt-secret=mgmtpass"
+go tool pprof "https://YOUR-TARGET-SERVER/debug/pprof/block?mgmt-secret=mgmtpass"
 
 # Or to look at the holders of contended mutexes, after calling runtime.SetMutexProfileFraction in your program:
 # SERVER_PPROF_RUNTIME_MUTEX_PROFILE_FRACTION=1 app server
-go tool pprof "http://localhost:8080/debug/pprof/mutex?mgmt-secret=mgmtpass"
+go tool pprof "https://YOUR-TARGET-SERVER/debug/pprof/mutex?mgmt-secret=mgmtpass"
 
 # The package also exports a handler that serves execution trace data for the "go tool trace" command. To collect a 5-second execution trace:
-wget -O trace.out "http://localhost:8080/debug/pprof/trace?seconds=5&mgmt-secret=mgmtpass"
+wget -O trace.out "https://YOUR-TARGET-SERVER/debug/pprof/trace?seconds=5&mgmt-secret=mgmtpass"
 go tool trace trace.out
+
+# ---------------------------------------------------------
+# Inspect profiling results on a locally started webserver:
+# Note: We typically recommend running this result pprof server on port 0.0.0.0:8080 within your go-starter development container, as this port is already auto-exposed to your local host. This of course only make sense if you profile a remote service, not the development service (which is also typically running on port 8080).
+
+# 30-second CPU profile:
+go tool pprof -http=0.0.0.0:8080 'https://YOUR-TARGET-SERVER/debug/pprof/profile?seconds=30&mgmt-secret=mgmtpass'
+
+# 30-second execution trace:
+wget -O trace.out "https://YOUR-TARGET-SERVER/debug/pprof/trace?seconds=30&mgmt-secret=mgmtpass"
+go tool trace -http=0.0.0.0:8080 trace.out
 ```
 
 See:
