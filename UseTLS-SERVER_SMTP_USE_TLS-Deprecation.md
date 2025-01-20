@@ -1,0 +1,1 @@
+With the recent update to mailer the option `UseTLS` (Env: `SERVER_SMTP_USE_TLS`) was deprecated in favour of the option `Encryption` (Env: `SERVER_SMTP_ENCRYPTION`). If you were using the `SERVER_SMTP_USE_TLS` flag before to enable TLS, you'll need to migrate to the `SERVER_SMTP_ENCRYPTION` setting of `tls`.
