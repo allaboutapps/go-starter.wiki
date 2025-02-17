@@ -1503,9 +1503,7 @@ See:
 
 ## Where can I find special `CHANGELOG` upgrade notes?
 
-Some `CHANGELOG` entries may be flagged as **BREAKING** and require special attention for applying. Thus they come with their own WIKI page, see here:
-
-* [BREAKING 2022-02-28](https://github.com/allaboutapps/go-starter/wiki/2022-02-28): Manual migration for `user.username`, which must be free of spaces and lowercased now!
+Some `CHANGELOG` entries may be flagged as **BREAKING** and require special attention for applying. Thus they come with their own WIKI page, see here: https://github.com/allaboutapps/go-starter/wiki#special-changelog-instructions
 
 ## What's the process of a new go-starter release?
 
