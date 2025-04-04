@@ -14,3 +14,4 @@ If you are new to Go, you may find some training material [here](https://github.
 * [BREAKING 2022-02-28](https://github.com/allaboutapps/go-starter/wiki/2022-02-28): Manual migration for `user.username`, which must be free of spaces and lowercased now!
 * [BREAKING 2025-01-17](https://github.com/allaboutapps/go-starter/wiki/Migration-Guide-Command-Restructuring): Cobra Command Restructuring
 * [DEPRECATION 2025-02-17](https://github.com/allaboutapps/go-starter/wiki/Mailer-UseTLS-SERVER_SMTP_USE_TLS-Deprecation): Mailer UseTLS `SERVER_SMTP_USE_TLS` Deprecation
+* [BREAKING 2025-04-04](https://github.com/allaboutapps/go-starter/wiki/Service-Restructuring-&-Package-for-data-test-fixtures): Service Restructuring & Package for data test fixtures
