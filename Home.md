@@ -15,3 +15,6 @@ If you are new to Go, you may find some training material [here](https://github.
 * [BREAKING 2025-01-17](https://github.com/allaboutapps/go-starter/wiki/Migration-Guide-Command-Restructuring): Cobra Command Restructuring
 * [DEPRECATION 2025-02-17](https://github.com/allaboutapps/go-starter/wiki/Mailer-UseTLS-SERVER_SMTP_USE_TLS-Deprecation): Mailer UseTLS `SERVER_SMTP_USE_TLS` Deprecation
 * [BREAKING 2025-04-04](https://github.com/allaboutapps/go-starter/wiki/Service-Restructuring-&-Package-for-data-test-fixtures): Service Restructuring & Package for data test fixtures
+* [BREAKING 2025-10-16](https://github.com/allaboutapps/go-starter/blob/go-starter-2025-10-16/docs/server-initialization.md): Init logic refactoring
+
+
